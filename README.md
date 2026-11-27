@@ -1,0 +1,62 @@
+# WarmteWinkel: oefenrepo Agentic Programming
+
+Oefenmateriaal voor de 1-daagse training *Agentic Programming*. Alle data is synthetisch:
+WarmteWinkel B.V. bestaat niet.
+
+- **Deck:** wordt via GitHub Pages gepubliceerd vanuit `docs/`
+- **Scoreboard:** `docs/scoreboard.html`
+
+## Vooraf (±45–60 min, uiterlijk een week voor de training)
+
+1. **Fork** deze repo naar je eigen GitHub-account en clone je fork.
+2. Installeer: [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com),
+   [uv](https://docs.astral.sh/uv/) (regelt Python voor je) en de [GitHub CLI](https://cli.github.com).
+   Doe daarna `gh auth login`.
+3. Maak gratis accounts en API-keys aan:
+   - [Groq](https://console.groq.com) (standaard). Zet onder *Settings → Data Controls* **Zero Data Retention** aan.
+   - [OpenRouter](https://openrouter.ai) (uitwijkroute, verplicht).
+4. `cp .env.example .env` en vul je keys en `TRAINING_REPO` in (krijg je van de trainer).
+5. Coding agent werkend krijgen: **Copilot** in VS Code (route A, als je een Copilot-licentie krijgt)
+   en/of **[OpenCode](https://opencode.ai)** met de ingebouwde gratis modellen (route B, en uitwijk bij route A).
+6. Draai `uv run check_setup.py`. Alles groen?
+7. Vraag je coding agent: *"Draai `uv run check_setup.py --agent` en vertel me de uitkomst."*
+   Hij moet het commando zelf uitvoeren. Daarmee claimt hij `setup-ok`, en weet de trainer dat je klaar bent.
+8. Open je fork één keer in een **Codespace** (knop *Code → Codespaces*) en draai daar `uv run check_setup.py`.
+   Dat is je uitwijk als je laptop op de dag niet meewerkt.
+
+## Structuur
+
+| Pad | Wat | Blok |
+| --- | --- | --- |
+| `llm.py` | Provider-agnostische laag: provider en model uit `.env`, retries, traces zonder inhoud, offline-modus | 2 |
+| `exercises/ex02_api/` | Eerste API-call, structured output, modellen vergelijken | 2 |
+| `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | 3 |
+| `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | 3 |
+| `exercises/ex04_opdrachtkaart/` | Opdrachtkaart, AGENTS.md-voorbeeld, mini-skill | 4 |
+| `exercises/ex05_review/` | Werkende maar foute code reviewen en herstellen | 5 |
+| `exercises/ex06_sprint/` | De vijf sprint-tracks | 6 |
+| `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
+| `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |
+| `fixtures/` | Opgeslagen antwoorden voor offline-modus | |
+| `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
+| `claim.py`, `scoreboard/` | Scoreboard: claims als GitHub-issue, telling via een Action | |
+
+## Handige commando's
+
+```bash
+uv run exercises/ex03_agent/agent.py "Hoeveel klanten zijn er?"   # jouw agent
+uv run evals/evals.py                                             # evals op jouw agent
+uv run claim.py bug-caught --evidence "uitleg of link"             # punten claimen
+uv run llm.py                                                     # tokenverbruik per oefening
+uv run pytest -q                                                  # tests
+```
+
+**Provider wisselen:** zet `LLM_PROVIDER=openrouter` in `.env`. Dat werkt via configuratie, mits het
+gekozen model de functies ondersteunt die je gebruikt (tool calling, JSON-output).
+
+**Alle providers onbereikbaar:** zet `LLM_OFFLINE=1`. Opgenomen oefeningen spelen dan opgeslagen
+antwoorden af; zie ook `traces/`.
+
+## Na de training
+
+Je kunt gratis door met Copilot Free, OpenCode en Groq. De belangrijkste next step: doen.

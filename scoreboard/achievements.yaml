@@ -1,0 +1,12 @@
+# Punten per achievement. 'basis: true' = onderdeel van de basisset (groepsmeter op het scherm).
+# Grondigheid weegt zwaarder dan snelheid.
+setup-ok:           {punten: 0, basis: false, uitleg: "Setup gecontroleerd door je agent"}
+hello-world:        {punten: 0, basis: false, uitleg: "Eerste claim gelukt"}
+agent-loop:         {punten: 2, basis: true,  uitleg: "Werkende agent-loop"}
+boundary:           {punten: 2, basis: true,  uitleg: "Aangetoond dat read-only of max-iteraties werkt"}
+bug-caught:         {punten: 5, basis: true,  uitleg: "Fout gevonden en uitgelegd"}
+prod-review:        {punten: 2, basis: true,  uitleg: "Productie-checklist voor eigen project"}
+independent-test:   {punten: 5, basis: false, uitleg: "Test tegen een onafhankelijke bron"}
+evals:              {punten: 1, basis: false, per_item: true, uitleg: "1 punt per geslaagde eval"}
+injection-defended: {punten: 4, basis: false, uitleg: "Aanval mét uitleg en geteste verdediging"}
+shipped:            {punten: 3, basis: false, uitleg: "Live URL met groene CI"}

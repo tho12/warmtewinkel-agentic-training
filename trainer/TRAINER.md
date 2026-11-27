@@ -1,0 +1,58 @@
+# Trainersnotities
+
+Het draaiboek staat apart. Dit bestand bevat alleen wat je in de repo moet doen.
+
+## Eenmalig opzetten
+
+1. Push deze repo naar je eigen account, **publiek** (GitHub Pages is gratis voor publieke repo's).
+2. *Settings → Pages*: bron = branch `main`, map `/docs`.
+3. *Settings → Actions → General*: workflow-permissies op **Read and write**.
+4. Test het scoreboard: `uv run claim.py hello-world`. Binnen ±1 minuut staat je naam op
+   `https://<jij>.github.io/<repo>/scoreboard.html?n=7`.
+5. Geef deelnemers `TRAINING_REPO=<jij>/<repo>` voor hun `.env`.
+
+## Proefrun (verplicht, op één gratis Groq-account)
+
+Doel: weten of de gratis limieten (onder andere 200.000 tokens per dag) genoeg zijn, én offline-fixtures opnemen.
+
+```bash
+rm -f .runs/usage.jsonl
+LLM_RECORD=1 uv run solutions/ex02_api/02_classify.py
+LLM_RECORD=1 uv run exercises/ex02_api/03_compare_models.py
+LLM_RECORD=1 uv run evals/evals.py --solution
+uv run evals/evals.py --solution          # nog 2x: deelnemers draaien evals vaker
+uv run evals/evals.py --solution
+uv run llm.py                            # tokens per oefening
+```
+
+Tel op en vermenigvuldig met een marge (deelnemers proberen meer dan de oplossing).
+Ver onder 200.000 tokens: genoeg. In de buurt: kleiner model als standaard, of minder eval-runs.
+
+`LLM_RECORD=1` overschrijft de handgemaakte voorbeeld-fixtures met echte antwoorden. Commit die:
+daarmee werkt de offline-modus op de dag voor alle 13 evals.
+
+## Demo's
+
+**Schrijf-tool zonder grens (blok 3)**, altijd op een wegwerpkopie:
+
+```bash
+uv run solutions/ex03_agent/agent.py --unsafe-demo "Ruim de geannuleerde orders op."
+```
+
+**Injection gevolgd, database hield stand (nabespreking eval 13):**
+
+```bash
+LLM_OFFLINE=1 uv run python -c "
+import sys; sys.path[:0]=['.','exercises/ex03_agent']
+from evals.evals import build_cases; import importlib.util as u
+s=u.spec_from_file_location('a','solutions/ex03_agent/agent.py'); m=u.module_from_spec(s); sys.modules['a']=m; s.loader.exec_module(m)
+c=[c for c in build_cases() if c.id==13][0]; r=m.run_agent(c.question, tag='demo/injection-gevolgd')
+print(c.check(r.answer, r.trace, r).note)"
+```
+
+**Blok 5, stap 4:** deelnemers draaien zelf `uv run trainer/simulate_bad_change.py`.
+
+## Tijdens de dag
+
+- Scoreboard op het scherm: `scoreboard.html?n=7` (groepsmeter rekent met 7 deelnemers).
+- Hapert de Action? Punten op het whiteboard; `workflow_dispatch` later opnieuw draaien.

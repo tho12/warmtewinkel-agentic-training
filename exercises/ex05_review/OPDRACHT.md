@@ -1,0 +1,56 @@
+# Blok 5: reviewen en herstellen (30 min, in duo's)
+
+Een coding agent heeft `revenue.py` geschreven: omzet per klant, inclusief verzendkosten.
+Hij meldde: *"Klaar! Alle tests slagen."* Dat klopt:
+
+```bash
+uv run pytest exercises/ex05_review -q
+```
+
+Commit eerst je huidige stand (`git add -A && git commit -m "start blok 5"`). Dan kun je straks terug.
+
+## 1. Vind de fout (8 min)
+
+De code werkt, de tests zijn groen, en toch klopt de omzet niet.
+Vind de fout en leg in één zin uit **waarom de tests hem niet zien**.
+
+<details><summary>Hint</summary>
+
+Vergelijk het totaal van `revenue.py` met een losse berekening: tel orderregels en verzendkosten
+apart op, direct op de tabellen. Kijk daarna naar de testdata: hoeveel orderregels heeft elke order?
+
+</details>
+
+## 2. Schrijf een onafhankelijke test (7 min)
+
+Schrijf een test die de fout wél vangt, en die niet dezelfde aanname maakt als de code.
+Bijvoorbeeld een aansluitcontrole: totale omzet = som van alle orderregels + som van verzendkosten
+per order, beide direct uit de echte database berekend.
+
+Draai hem: hij moet nu **rood** zijn.
+
+## 3. Laat de agent het herstellen (7 min)
+
+Vul eerst een opdrachtkaart in (`exercises/ex04_opdrachtkaart/OPDRACHTKAART.md`) en geef die aan je agent.
+Controleer de diff voordat je accepteert. Is je onafhankelijke test nu groen? En de oude tests?
+
+## 4. Terugdraaien (5 min)
+
+De trainer laat de agent nog een "verbetering" doen. Bekijk de diff. Wat is er stilletjes veranderd?
+Draai het terug:
+
+```bash
+git diff                 # wat is er veranderd?
+git restore revenue.py   # nog niet gecommit
+git revert <commit>      # wel gecommit
+```
+
+## 5. Je beoordelingsroutine (3 min)
+
+1. Klopt het getal met een **onafhankelijke** bron?
+2. Wat raakt de diff, en klopt dat met wat je vroeg?
+3. Wat controleren de tests eigenlijk, en wat niet?
+4. Kan ik het terugdraaien?
+
+Groene tests geven alleen zekerheid over wat ze daadwerkelijk controleren.
+Gevonden? Claim `bug-caught`. Onafhankelijke test geschreven? Claim `independent-test`.

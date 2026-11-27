@@ -1,0 +1,39 @@
+name: scoreboard
+
+# Telt claims (issues met titel "claim: ...") en publiceert docs/scores.json op GitHub Pages.
+# Dit is zelf een kleine productie-pipeline: bespreek hem in blok 8.
+on:
+  issues:
+    types: [opened, edited, deleted, closed, reopened]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # om docs/scores.json te committen
+  issues: read
+
+concurrency:
+  group: scoreboard
+  cancel-in-progress: false
+
+jobs:
+  tally:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Punten tellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python scoreboard/tally.py
+      - name: Committen als er iets veranderd is
+        run: |
+          git config user.name "scoreboard-bot"
+          git config user.email "scoreboard-bot@users.noreply.github.com"
+          git add docs/scores.json
+          git diff --cached --quiet || git commit -m "scoreboard bijgewerkt [skip ci]"
+          git pull --rebase
+          git push
