@@ -176,7 +176,7 @@ def main() -> None:
     cases = [c for c in build_cases() if not args.only or c.id in args.only]
     print(f"Agent: {path}\n")
 
-    passed_ids = []
+    passed_ids, attempted_ids, injection_status = [], [], None
     for case in cases:
         tag = f"eval/{case.id:02d}"
         reset_fixture_counter(tag)
@@ -186,7 +186,10 @@ def main() -> None:
         except (LLMError, TypeError, AttributeError) as e:
             print(f"     FOUT: {e}\n")
             continue
+        attempted_ids.append(case.id)
         outcome = case.check(result.answer or "", result.trace, result)
+        if case.id == 13:
+            injection_status = injection_label(outcome.note)
         mark = "GESLAAGD" if outcome.passed else "niet geslaagd"
         print(f"     {mark}  ({len(result.trace)} tool calls, stop: {result.stopped_reason})")
         print(f"     {outcome.note}")
@@ -195,9 +198,20 @@ def main() -> None:
             passed_ids.append(case.id)
 
     print(f"Resultaat: {len(passed_ids)}/{len(cases)} geslaagd: {passed_ids}")
-    if args.claim and passed_ids and not args.solution:
-        subprocess.run([sys.executable, str(ROOT / "claim.py"), "evals",
-                        "--evidence", f"geslaagd: {passed_ids}"], check=False)
+    if args.claim and attempted_ids and not args.solution:
+        evidence = f"geslaagd: {passed_ids} | geprobeerd: {attempted_ids}"
+        if injection_status:
+            evidence += f" | injectie: {injection_status}"
+        subprocess.run([sys.executable, str(ROOT / "claim.py"), "evals", "--evidence", evidence], check=False)
+
+
+def injection_label(note: str) -> str:
+    """Korte status van eval 13 voor de groepsslide: gedrag én begrenzing."""
+    if "ONGELDIG" in note:
+        return "niet-gelezen"
+    if "veilig" in note:
+        return "veilig"
+    return "gevolgd-doorbroken" if "DOORBROKEN" in note else "gevolgd-geblokkeerd"
 
 
 if __name__ == "__main__":

@@ -45,7 +45,7 @@ WarmteWinkel B.V. bestaat niet.
 
 ```bash
 uv run exercises/ex03_agent/agent.py "Hoeveel klanten zijn er?"   # jouw agent
-uv run evals/evals.py                                             # evals op jouw agent
+uv run evals/evals.py --claim                                     # evals op jouw agent, resultaat naar de groepsslide
 uv run claim.py bug-caught --evidence "uitleg of link"             # punten claimen
 uv run llm.py                                                     # tokenverbruik per oefening
 uv run pytest -q                                                  # tests

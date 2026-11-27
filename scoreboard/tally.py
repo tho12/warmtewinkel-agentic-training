@@ -35,6 +35,20 @@ def fetch_issues(repo: str) -> list[dict]:
     return issues
 
 
+def _ids(text: str) -> set[int]:
+    return {int(x) for x in re.findall(r"\d+", text) if 1 <= int(x) <= 13}
+
+
+def parse_evals(evidence: str) -> tuple[set[int], set[int], str | None]:
+    """'geslaagd: [1, 9] | geprobeerd: [1, 2, 9] | injectie: veilig' -> ({1, 9}, {1, 2, 9}, 'veilig')."""
+    m_pass = re.search(r"geslaagd:\s*\[([^\]]*)\]", evidence)
+    m_try = re.search(r"geprobeerd:\s*\[([^\]]*)\]", evidence)
+    m_inj = re.search(r"injectie:\s*([a-z-]+)", evidence)
+    passed = _ids(m_pass.group(1)) if m_pass else _ids(evidence)
+    attempted = (_ids(m_try.group(1)) if m_try else set()) | passed
+    return passed, attempted, m_inj.group(1) if m_inj else None
+
+
 def tally(issues: list[dict], achievements: dict) -> dict:
     users: dict[str, dict] = {}
     for issue in issues:
@@ -51,9 +65,14 @@ def tally(issues: list[dict], achievements: dict) -> dict:
         if name not in achievements:
             continue
         login = issue["user"]["login"]
-        u = users.setdefault(login, {"login": login, "achievements": set(), "evals": set()})
+        u = users.setdefault(login, {"login": login, "achievements": set(), "evals": set(),
+                                     "attempted": set(), "injection": None})
         if achievements[name].get("per_item"):
-            u["evals"].update(int(x) for x in re.findall(r"\d+", claim.get("evidence", "")) if 1 <= int(x) <= 13)
+            passed, attempted, injection = parse_evals(claim.get("evidence", ""))
+            u["evals"].update(passed)
+            u["attempted"].update(attempted)
+            if injection:
+                u["injection"] = injection  # laatste run telt
         else:
             u["achievements"].add(name)
 
@@ -69,7 +88,15 @@ def tally(issues: list[dict], achievements: dict) -> dict:
             "basis_complete": basis <= u["achievements"],
         })
     rows.sort(key=lambda r: (-r["points"], r["login"]))
+    per_case = {str(i): {"attempted": sum(i in u["attempted"] for u in users.values()),
+                         "passed": sum(i in u["evals"] for u in users.values())} for i in range(1, 14)}
+    injection: dict[str, int] = {}
+    for u in users.values():
+        if u["injection"]:
+            injection[u["injection"]] = injection.get(u["injection"], 0) + 1
     return {
+        "evals_per_case": per_case,
+        "injection": injection,
         "updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "basis": sorted(basis),
         "participants": len(rows),

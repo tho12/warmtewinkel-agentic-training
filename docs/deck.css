@@ -109,3 +109,20 @@ textarea, .input { width: 100%; font: 18px var(--body); padding: 12px 14px; bord
 .msg.out { opacity: .25; text-decoration: line-through; }
 .msg.sys { background: var(--lightlime); }
 aside.notes { display: none; }
+
+.form { display: flex; flex-direction: column; gap: 14px; }
+.form label { font-size: 19px; font-weight: 600; color: var(--dark); display: flex; flex-direction: column; gap: 6px; }
+.cardform { gap: 8px; }
+.cardform label { font-size: 17px; }
+.cardform textarea { font-size: 16px; padding: 8px 12px; }
+.prices { font-size: 18px; }
+.prices input { width: 72px; font: 18px var(--body); padding: 4px 8px; border: 2px solid #cfcabb; border-radius: 8px; }
+.card.dark .prices input { background: var(--cream); }
+.prices small { color: var(--soft); }
+.card.dark .prices small { color: #9dbfae; }
+.bars.small .row { margin-bottom: 7px; font-size: 18px; grid-template-columns: 290px 1fr 60px; }
+.bars.small .bar { height: 22px !important; }
+label.card.check { cursor: pointer; position: relative; padding-left: 62px; }
+label.card.check input { position: absolute; left: 22px; top: 28px; width: 24px; height: 24px; accent-color: var(--mid); }
+#groupmeter { position: fixed; top: 10px; left: 14px; z-index: 10; display: none; gap: 6px; align-items: center; font: 13px var(--body); color: #9dbfae; }
+#groupmeter b { color: var(--lime); font-size: 15px; }
