@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoreboard · Agentic Programming</title>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --dark:#063C2A; --mid:#026447; --lime:#8CF458; --lightlime:#E5FFD0; --cream:#FFFAEF; --grey:#F0EFEB; --soft:#3D5A4F; }
+  body { margin:0; background:var(--dark); color:var(--cream); font-family:"Hanken Grotesk",system-ui,sans-serif; padding:40px 56px; }
+  h1 { font-family:"Funnel Display",sans-serif; font-size:44px; margin:0 0 6px; }
+  .meta { color:#9dbfae; font-size:14px; }
+  .meter { margin:28px 0 34px; }
+  .meter .label { font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--lime); }
+  .meter .big { font-family:"Funnel Display",sans-serif; font-size:56px; }
+  .dots { display:flex; gap:12px; margin-top:10px; }
+  .dot { width:44px; height:44px; border-radius:50%; border:3px solid var(--lime); }
+  .dot.on { background:var(--lime); }
+  table { width:100%; border-collapse:collapse; font-size:20px; }
+  th { text-align:left; color:#9dbfae; font-size:13px; letter-spacing:.1em; text-transform:uppercase; padding:8px 12px; }
+  td { padding:12px; border-top:1px solid #1d5a43; vertical-align:middle; }
+  td.pts { font-family:"Funnel Display",sans-serif; font-size:30px; color:var(--lime); width:90px; }
+  .chip { display:inline-block; font-size:13px; padding:3px 9px; border-radius:999px; margin:2px; background:#11553c; }
+  .chip.basis { background:var(--lime); color:var(--dark); font-weight:700; }
+  .empty { color:#9dbfae; padding:30px 0; }
+</style>
+</head>
+<body>
+  <h1>Scoreboard</h1>
+  <div class="meta">Grondigheid wint van snelheid · ververst elke 30 s · <span id="updated">nog geen claims</span></div>
+  <div class="meter">
+    <div class="label">Groepsmeter: basisset compleet</div>
+    <div class="big"><span id="done">0</span> van <span id="total">7</span></div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <table><thead><tr><th>Punten</th><th>Deelnemer</th><th>Achievements</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+  const n = parseInt(new URLSearchParams(location.search).get("n") || "7", 10);
+  document.getElementById("total").textContent = n;
+  async function load() {
+    try {
+      const r = await fetch(`scores.json?t=${Date.now()}`); const d = await r.json();
+      document.getElementById("done").textContent = d.basis_complete;
+      document.getElementById("dots").innerHTML = Array.from({length: n}, (_, i) => `<div class="dot ${i < d.basis_complete ? "on" : ""}"></div>`).join("");
+      if (d.updated) document.getElementById("updated").textContent = `bijgewerkt ${new Date(d.updated).toLocaleTimeString("nl-NL")}`;
+      const basis = new Set(d.basis);
+      document.getElementById("rows").innerHTML = d.users.length ? d.users.map(u =>
+        `<tr><td class="pts">${u.points}</td><td>${u.login}</td><td>${u.achievements.map(a => `<span class="chip ${basis.has(a) ? "basis" : ""}">${a}</span>`).join("")}</td></tr>`).join("")
+        : `<tr><td colspan="3" class="empty">Nog geen claims. Probeer: <code>uv run claim.py hello-world</code></td></tr>`;
+    } catch (e) { document.getElementById("updated").textContent = "scores.json niet bereikbaar"; }
+  }
+  load(); setInterval(load, 30000);
+</script>
+</body>
+</html>
