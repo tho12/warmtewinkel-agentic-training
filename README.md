@@ -15,7 +15,7 @@ WarmteWinkel B.V. bestaat niet.
 3. Maak gratis accounts en API-keys aan:
    - [Groq](https://console.groq.com) (standaard). Zet onder *Settings → Data Controls* **Zero Data Retention** aan.
    - [OpenRouter](https://openrouter.ai) (uitwijkroute, verplicht).
-4. `cp .env.example .env` en vul je keys en `TRAINING_REPO` in (krijg je van de trainer).
+4. `cp .env.example .env` en vul je keys in (`TRAINING_REPO` staat al goed).
 5. Coding agent werkend krijgen: **Copilot** in VS Code (route A, als je een Copilot-licentie krijgt)
    en/of **[OpenCode](https://opencode.ai)** met de ingebouwde gratis modellen (route B, en uitwijk bij route A).
 6. Draai `uv run check_setup.py`. Alles groen?

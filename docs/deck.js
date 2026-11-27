@@ -1,5 +1,5 @@
 // Navigatie: pijltjes/spatie, N = sprekersnotities, #12 in de URL = slide 12.
-const REPO_URL = document.body.dataset.repo || "https://github.com/OWNER/warmtewinkel-agentic-training";
+const REPO_URL = document.body.dataset.repo || "https://github.com/tho12/warmtewinkel-agentic-training";
 const slides = [...document.querySelectorAll(".slide")];
 let current = 0;
 
