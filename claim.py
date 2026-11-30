@@ -32,15 +32,14 @@ def training_repo() -> str:
     repo = os.getenv("TRAINING_REPO", "").strip()
     if repo:
         return repo
-    # Geen TRAINING_REPO? Dan is dit waarschijnlijk een fork: gebruik de 'parent'.
+    # Geen TRAINING_REPO? Dan is dit waarschijnlijk een fork: gebruik de 'parent' (via de REST-API).
     try:
-        out = subprocess.run(["gh", "repo", "view", "--json", "parent,nameWithOwner"],
-                             capture_output=True, text=True, check=True, cwd=ROOT).stdout
-        data = json.loads(out)
-        parent = data.get("parent") or {}
-        if parent:
-            return f"{parent['owner']['login']}/{parent['name']}"
-        return data["nameWithOwner"]
+        url = subprocess.run(["git", "remote", "get-url", "origin"], capture_output=True, text=True,
+                             check=True, cwd=ROOT).stdout.strip()
+        own = url.rstrip("/").removesuffix(".git").split("github.com")[-1].lstrip(":/")
+        parent = subprocess.run(["gh", "api", f"repos/{own}", "--jq", ".parent.full_name // .full_name"],
+                                capture_output=True, text=True, check=True).stdout.strip()
+        return parent
     except Exception:
         sys.exit("Kan de trainingsrepo niet bepalen. Zet TRAINING_REPO in je .env.")
 
@@ -59,8 +58,8 @@ def main() -> None:
     payload = {"achievement": args.achievement, "evidence": args.evidence}
     body = f"{args.evidence or '(geen toelichting)'}\n\n<!-- claim:{json.dumps(payload, ensure_ascii=False)} -->"
     try:
-        subprocess.run(["gh", "issue", "create", "--repo", repo,
-                        "--title", f"claim: {args.achievement}", "--body", body], check=True)
+        subprocess.run(["gh", "api", f"repos/{repo}/issues", "--silent",
+                        "-f", f"title=claim: {args.achievement}", "-f", f"body={body}"], check=True)
     except FileNotFoundError:
         sys.exit("GitHub CLI (gh) niet gevonden. Installeer gh en doe `gh auth login`.")
     except subprocess.CalledProcessError:
