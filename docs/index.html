@@ -694,6 +694,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 
 <section data-script-id="s52" class="slide"><div class="label">Vaste werkomgeving</div><h2>Copilot in VS Code</h2><div class="grid g2" style="margin-top:24px"><div class="card"><h3>Eerst plannen</h3><p>Open de oefenmap en Copilot Chat. Gebruik Plan of /plan. Vraag eerst een voorstel en beoordeel de scope.</p></div><div class="card lime"><h3>Dan uitvoeren</h3><p>Kies Agent. Bekijk commando’s en wijzigingen. Controleer de diff en voer de afgesproken test uit.</p></div></div><p>Handmatige goedkeuringen blijven aan. De trainer helpt als jouw interface afwijkt.</p><aside class="notes">13:05:30–13:07:30 · 2 min · Plan beoordelen, dan Agent. UI-benamingen vooraf op trainingsversie testen.</aside></section>
 
+<section data-script-id="s52b" class="slide"><div class="label">Copilot bij Valcon</div><h2>Wat mag, hoe kom je eraan, en wat kost het?</h2><p class="lead">Bij Valcon werk je met GitHub Copilot. Dezelfde werkwijze geldt in elke coding agent: context geven, plannen, laten uitvoeren, controleren.</p><div class="grid g3 tight" style="margin-top:4px"><div class="card"><h3>Wat mag</h3><p>GitHub Copilot is de Valcon-standaard. Andere coding agents, zoals Claude Code in de praktijkvoorbeelden van vandaag, alleen als een klant ze toestaat en zelf de licentie levert.</p></div><div class="card"><h3>Licentie</h3><p>Klantproject: de klant levert de licentie (meestal). Geen licentie bij de klant: Valcon kan helpen, met schriftelijke toestemming. Intern werk: aanvragen via je landenorganisatie.</p></div><div class="card dark"><h3>Kosten</h3><p>Copilot rekent per gebruik: AI Credits (1 credit = $0,01), per token en per model. Agent-loops kosten het meest. Standaard een licht model; zwaar alleen als het vastloopt.</p></div></div><aside class="notes">13:07:30–13:09:30 · 2 min · Beleid, licentieroute en kosten. Verwijs voor details naar de Valcon Copilot-training. Controleer vóór de dag het trainingsbudget aan AI Credits.</aside></section>
+
 <section data-script-id="s53" class="slide" id="vaag">
   <div class="predict">Voorspel eerst: hoeveel tickets telt de vage versie op?</div>
   <div class="label">Klachtenrapport · aannames vergelijken</div>
@@ -704,7 +706,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="mode" data-show="spec" style="display:none"><div class="card lime"><p style="font-size:21px">"Groepeer de tickets volgens <code>categories.yaml</code>, toon aantallen en ticket-ID's als onderbouwing, gebruik uitsluitend <code>warmtewinkel.db</code>, en controleer dat de totalen aansluiten op het aantal tickets. Stop en vraag het als een ticket in geen enkele categorie past."</p></div>
     <p style="margin-top:20px">Nu is "klaar" meetbaar: de som moet 301 zijn, en elke categorie heeft bewijs.</p></div>
 
-<aside class="notes">13:07:30–13:13:30 · 6 min · Vergelijk aannames en controleerbaarheid; forceer geen mislukte demo.</aside></section>
+<aside class="notes">13:09:30–13:15:30 · 6 min · Vergelijk aannames en controleerbaarheid; forceer geen mislukte demo.</aside></section>
 
 <section data-script-id="s54" class="slide">
   <div class="label">De opdrachtkaart</div>
@@ -719,7 +721,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <p class="sub" style="margin-top:24px">Bij een nieuwe taak of wezenlijke scopewijziging invullen; bij vervolgvragen is het je referentie.</p>
   <p><b>Oefening (15 min, duo's):</b> <a data-repo="exercises/ex04_opdrachtkaart/OPDRACHT.md" target="_blank">kaart invullen</a> → plan mode → plan beoordelen → uitvoeren → controleren met punt 4 → kaarten ruilen.</p>
 
-<aside class="notes">13:13:30–13:15:30 · 2 min · Vijf vragen introduceren. Oefentijd staat bij de volgende slide.</aside></section>
+<aside class="notes">13:15:30–13:17:30 · 2 min · Vijf vragen introduceren. Oefentijd staat bij de volgende slide.</aside></section>
 
 <section data-script-id="s55" class="slide" id="cardbuilder">
   <div class="label">Opdrachtkaart-builder · gebruik hem de hele middag</div>
@@ -739,13 +741,13 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     </div>
   </div>
 
-<aside class="notes">13:15:30–13:32:30 · 17 min · 2 min builder, 13 min duo-oefening, 2 min uitwisselen.</aside></section>
+<aside class="notes">13:17:30–13:34:30 · 17 min · 2 min builder, 13 min duo-oefening, 2 min uitwisselen.</aside></section>
 
-<section data-script-id="s56" class="slide"><div class="label">Oefening · 8 min</div><h2>Projectregels die je niet wilt herhalen</h2><div class="grid g2" style="margin-top:24px"><div class="card"><h3>AGENTS.md</h3><p>Projectafspraken: commando’s, conventies, grenzen. Houd ze kort en controleer hoe jouw agent ze inlaadt.</p></div><div class="card lime"><h3>Probeer één regel</h3><p>“Noem bij elke SQL-query de gebruikte tabellen.” Start een nieuwe sessie en inspecteer context en gedrag.</p></div></div><p>Een gevolgde regel is een aanwijzing. Kijk ook welke instructiebestanden zijn gebruikt.</p><aside class="notes">13:32:30–13:40:30 · 8 min · Iedereen één projectregel.</aside></section>
+<section data-script-id="s56" class="slide"><div class="label">Oefening · 10 min</div><h2>Projectregels die je niet wilt herhalen</h2><div class="grid g3 tight" style="margin-top:20px"><div class="card"><h3>AGENTS.md</h3><p>In de hoofdmap. Gelezen door Copilot, Codex, Claude Code en anderen: één bestand voor elke agent.</p></div><div class="card"><h3>.github/copilot-instructions.md</h3><p>Alleen Copilot. Altijd aan in deze repo, bij chat en agent (niet bij autocomplete).</p></div><div class="card"><h3>*.instructions.md + applyTo</h3><p>Regels voor alleen bepaalde bestanden, zoals SQL. Laden alleen als zo’n bestand in de context zit.</p></div></div><div class="card lime" style="margin-top:14px"><p><b>Voor en na:</b> vraag Copilot om een query voor omzet per maand. Zet dan één regel in een van de drie bestanden (voorbeelden in <code>exercises/ex04_opdrachtkaart</code>), start een nieuwe chat en stel exact dezelfde vraag. Wat veranderde? Welke instructiebestanden toont Copilot als gebruikt?</p></div><aside class="notes">13:34:30–13:44:30 · 10 min · 2 min uitleg drie soorten bestanden, 6 min voor-en-na, 2 min nabespreken. Iedereen één regel, in één bestand naar keuze.</aside></section>
 
-<section data-script-id="s57" class="slide"><div class="label">Vercel-skillcatalogus · 3 min</div><h2>Een skill vinden op skills.sh</h2><p class="lead"><a href="https://skills.sh" target="_blank">skills.sh</a> · de catalogus van Vercel, met skills van verschillende makers</p><div class="grid g3"><div class="card"><h3>Vind</h3><p>Zoek op je taak. Vandaag: web-design-guidelines van vercel-labs.</p></div><div class="card"><h3>Lees</h3><p>Welke instructies en bestanden krijgt de agent erbij? Past dit bij je taak?</p></div><div class="card lime"><h3>Gebruik en controleer</h3><p>Test op de oefenpagina. Bevestig één bevinding zelf.</p></div></div><p style="font-size:18px">Populariteit en scans helpen zoeken; ze vervangen je eigen beoordeling niet.</p><aside class="notes">13:40:30–13:43:30 · 3 min · Iedereen opent skills.sh; gezamenlijke skill voorkomt zoekwerk zonder eindpunt.</aside></section>
+<section data-script-id="s57" class="slide"><div class="label">Vercel-skillcatalogus · 3 min</div><h2>Een skill vinden op skills.sh</h2><p class="lead"><a href="https://skills.sh" target="_blank">skills.sh</a> · de catalogus van Vercel, met skills van verschillende makers</p><div class="grid g3"><div class="card"><h3>Vind</h3><p>Zoek op je taak. Vandaag: web-design-guidelines van vercel-labs.</p></div><div class="card"><h3>Lees</h3><p>Welke instructies en bestanden krijgt de agent erbij? Past dit bij je taak?</p></div><div class="card lime"><h3>Gebruik en controleer</h3><p>Test op de oefenpagina. Bevestig één bevinding zelf.</p></div></div><p style="font-size:18px">Populariteit en scans helpen zoeken; ze vervangen je eigen beoordeling niet.</p><aside class="notes">13:44:30–13:47:30 · 3 min · Iedereen opent skills.sh; gezamenlijke skill voorkomt zoekwerk zonder eindpunt.</aside></section>
 
-<section data-script-id="s58" class="slide"><div class="label">Iedereen · 20 min</div><h2>Gebruik de skill en toets één bevinding</h2><pre style="font-size:18px">Gebruik web-design-guidelines voor exercises/ex04_opdrachtkaart/skill_demo.html. Wijzig niets. Geef maximaal drie bevindingen met de richtlijn en de locatie in de code.</pre><div class="grid g2" style="margin-top:18px"><div class="card"><h3>Voor je begint</h3><p>Lees SKILL.md. Voeg alleen deze skill toe aan je project voor GitHub Copilot.</p></div><div class="card lime"><h3>Bewijs</h3><p>Welke instructie zag je terug? Klopt één bevinding? Welke fout miste de agent?</p></div></div><aside class="notes">13:43:30–14:03:30 · 20 min · Verplicht, geen A/B-keuze. Bewijs opslaan; skill lokaal voor Copilot, niet globaal.</aside></section>
+<section data-script-id="s58" class="slide"><div class="label">Iedereen · 16 min</div><h2>Gebruik de skill en toets één bevinding</h2><pre style="font-size:18px">Gebruik web-design-guidelines voor exercises/ex04_opdrachtkaart/skill_demo.html. Wijzig niets. Geef maximaal drie bevindingen met de richtlijn en de locatie in de code.</pre><div class="grid g2" style="margin-top:18px"><div class="card"><h3>Voor je begint</h3><p>Lees SKILL.md. Voeg alleen deze skill toe aan je project voor GitHub Copilot.</p></div><div class="card lime"><h3>Bewijs</h3><p>Welke instructie zag je terug? Klopt één bevinding? Welke fout miste de agent?</p></div></div><aside class="notes">13:47:30–14:03:30 · 16 min · Verplicht, geen A/B-keuze. Bewijs opslaan; skill lokaal voor Copilot, niet globaal.</aside></section>
 
 <section data-script-id="s59" class="slide">
   <div class="label">Voorbeeld en uitleg</div>
@@ -801,7 +803,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="grid g3 tight" style="margin-top:4px">
     <div class="card"><h3>Prompt en context</h3><ul><li>Vaste systeemprompt vooraan, variabel deel achteraan: dan werkt <b>prompt caching</b> (herhaalde tokens vaak 50% of meer goedkoper)</li><li>Alleen relevante stukken meesturen (zoeken of RAG), niet alles</li><li>Weinig, maar goede voorbeelden</li></ul></div>
     <div class="card"><h3>Output</h3><ul><li>Output-tokens kosten vaak 4 tot 8&times; zoveel als input</li><li>Vraag om JSON met labels, geen uitleg</li><li>Zet <code>max_tokens</code></li><li>Redeneermodellen denken eerst in tokens die je als output betaalt: zet de <em>reasoning effort</em> laag bij simpele taken</li><li>Cache resultaten: hetzelfde ticket nooit twee keer</li></ul></div>
-    <div class="card dark"><h3>Agents en skills</h3><ul><li>Maximum aan stappen</li><li>Tools geven compacte resultaten (<code>LIMIT</code>, alleen nodige kolommen)</li><li>Zoekwerk naar een subagent met een klein model</li><li>Skills laden pas als ze nodig zijn: alleen naam en beschrijving (&plusmn;100 tokens) staan altijd in de context</li><li>Houd AGENTS.md kort: die betaal je elke sessie</li></ul></div>
+    <div class="card dark"><h3>Agents en skills</h3><ul><li>Maximum aan stappen</li><li>Tools geven compacte resultaten (<code>LIMIT</code>, alleen nodige kolommen)</li><li>Zoekwerk naar een subagent met een klein model</li><li>Skills laden pas als ze nodig zijn: alleen naam en beschrijving (&plusmn;100 tokens) staan altijd in de context</li><li>Houd AGENTS.md kort: die betaal je elke sessie</li><li>Copilot: nieuw onderwerp, nieuwe chat (scheelt AI Credits)</li></ul></div>
   </div>
   <div class="danger-banner"><b>&#9888; Gevaar</b><span>Te zuinig is ook duur: een te klein model dat fout zit, kost meer dan het verschil in tokens. Bespaar pas als je evals laten zien dat de kwaliteit gelijk blijft.</span></div>
 
@@ -1089,6 +1091,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <section data-script-id="s88" class="slide dark">
   <div class="label">Next steps</div>
   <div class="statement">Schrijf op wat je maandag doet. De belangrijkste next step is: <em>doen</em>.</div>
+  <p style="margin-top:22px;font-size:20px">Daarna: de <b>Valcon-training GitHub Copilot</b> (Copilot-functies op een tweede case) en de <b>GitHub Copilot Community</b> op SharePoint.</p>
   <div class="footer"><span>Eindstand: <a href="scoreboard.html?n=7" target="_blank">scoreboard</a></span><span>Bedankt!</span></div>
 
 <aside class="notes">16:49–16:50 · 1 min · Schrijf één voornemen op. Daarna 16:50–17:00 buffer en afronden.</aside></section>
@@ -1098,7 +1101,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <h2>Tools van nu (verandert snel)</h2>
   <table style="margin-top:16px">
     <tr><th>Soort</th><th>Voorbeelden</th><th>Vandaag gebruikt</th></tr>
-    <tr><td>Coding agents (terminal/IDE)</td><td>Claude Code, Copilot (agent mode + CLI), OpenCode, Codex, Cursor</td><td>Copilot in VS Code voor demo en oefeningen</td></tr>
+    <tr><td>Coding agents (terminal/IDE)</td><td>Claude Code, Copilot (agent mode + CLI), OpenCode, Codex, Cursor</td><td>Copilot in VS Code voor demo en oefeningen (Valcon-standaard)</td></tr>
     <tr><td>Model-API's met gratis tier (zonder creditcard)</td><td>Groq, Gemini API, OpenRouter (:free), Cloudflare Workers AI, NVIDIA NIM</td><td>Groq, uitwijk Gemini of OpenRouter</td></tr>
     <tr><td>Lokaal draaien</td><td>Ollama</td><td>demo</td></tr>
     <tr><td>Context-standaarden</td><td>AGENTS.md, skills, MCP</td><td>blok 4 en sprint</td></tr>

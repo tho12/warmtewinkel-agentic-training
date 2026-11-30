@@ -12,13 +12,22 @@ Handmatige goedkeuringen blijven aan. Bekijk commando's en wijzigingsvoorstellen
 
 Dertien minuten werken, daarna twee minuten vergelijken: welke aanname moest je verduidelijken? Wat bewijst jouw controle?
 
-## 2 Eén projectregel testen
+## 2 Eén projectregel testen: voor en na
 
-Neem acht minuten. Schrijf één nuttige projectafspraak in `AGENTS.md` in de hoofdmap, bijvoorbeeld:
+Neem tien minuten. Copilot kent drie plekken voor vaste regels:
 
-> Noem bij elke SQL-query de gebruikte tabellen.
+| Bestand | Voor wie | Wanneer gebruikt |
+|---|---|---|
+| `AGENTS.md` in de hoofdmap | Copilot, Codex, Claude Code en andere agents | Bij elke chat- en agentvraag |
+| `.github/copilot-instructions.md` | Alleen Copilot | Altijd in deze repo (chat en agent, niet autocomplete) |
+| `.github/instructions/*.instructions.md` met `applyTo` | Alleen Copilot | Alleen als er een bestand van dat type in de context zit |
 
-Start een nieuwe sessie en test met een kleine databasevraag. Bekijk waar mogelijk de gebruikte instructiebestanden. Gedrag alleen bewijst niet dat het bestand automatisch geladen is. Laat het zo nodig expliciet lezen en noteer het verschil. Voorbeeld: `AGENTS.example.md`.
+Voorbeelden: `AGENTS.example.md`, `copilot-instructions.example.md` en `sql.instructions.example.md`.
+
+1. Nieuwe chat in Agent: `Schrijf een SQL-query voor de omzet per maand.` Bewaar het resultaat.
+2. Zet één regel in een van de drie bestanden, bijvoorbeeld: *Noem bij elke SQL-query de gebruikte tabellen.*
+3. Nieuwe chat, exact dezelfde vraag. Wat veranderde?
+4. Bekijk waar mogelijk welke instructiebestanden Copilot als gebruikt toont. Gedrag alleen bewijst niet dat het bestand geladen is.
 
 ## 3 Iedereen gebruikt een skill
 

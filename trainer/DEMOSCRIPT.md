@@ -72,7 +72,7 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
 **Wat ze moeten zien:** het juiste stuk vinden is het halve werk; een gevonden stuk kan ook een aanval zijn.
 **Als het misgaat:** stap 1 en 2 werken zonder LLM; sla stap 3 over.
 
-## D6 · Vaag vs. specifiek (slide 53, 6 min)
+## D6 · Vaag vs. specifiek (slide 54, 6 min)
 
 1. Vraag de zaal eerst: "Welke twee keuzes laat ik open?"
 2. Nieuwe Copilot-chat, **Agent**. Typ: `Maak een klachtenrapport van de tickets.` Of gebruik het opgeslagen resultaat.
@@ -82,16 +82,20 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
 
 **Als het misgaat:** gebruik de opname of het opgeslagen resultaat.
 
-## D7 · AGENTS.md: geladen of niet? (slide 56, 3 min)
+## D7 · Projectregels: voor en na (slide 57, 3 min)
 
-1. Zet in `AGENTS.md` in de hoofdmap: `Noem bij elke SQL-query welke tabellen je gebruikt.`
-2. Nieuwe Copilot-chat. Vraag: `Hoeveel orders per status?`
-3. Volgt hij de regel? Kijk waar de interface de gebruikte instructiebestanden toont.
-   "Gedrag is een aanwijzing, geen bewijs. Daarom kijken we ook wat er geladen is."
+**Doel:** laten zien dat een regel in een instructiebestand het gedrag verandert, en hoe je controleert of het bestand gebruikt is.
+
+1. Nieuwe Copilot-chat, **Agent**. Vraag: `Schrijf een SQL-query voor de omzet per maand.` Wijs de stijl aan.
+2. Kopieer `exercises/ex04_opdrachtkaart/sql.instructions.example.md` naar `.github/instructions/sql.instructions.md`.
+   (Of zet de regel `Noem bij elke SQL-query welke tabellen je gebruikt.` in `AGENTS.md`.)
+3. Nieuwe chat, exact dezelfde vraag. Wat veranderde: hoofdletters, CTE, de tabellen genoemd?
+4. Kijk waar Copilot de gebruikte instructiebestanden toont. "Gedrag is een aanwijzing, geen bewijs. Daarom kijken we ook wat er geladen is."
 
 **Als het misgaat:** volgt hij de regel niet, dan is dat precies de les: een bestand schrijven is nog geen bewijs dat het gebruikt wordt.
+Haal het bestand na de demo weer weg, zodat het de volgende oefeningen niet beïnvloedt.
 
-## D8 · Een skill via skills.sh (slide 57–58, 5 min, vóór de deelnemers beginnen)
+## D8 · Een skill via skills.sh (slide 58–59, 5 min, vóór de deelnemers beginnen)
 
 **Doel:** één keer de hele route voordoen: vinden, lezen, toevoegen, laden, gebruiken, controleren.
 
@@ -103,7 +107,7 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
 
 **Als het misgaat:** gebruik de lokale reserveskill `exercises/ex04_opdrachtkaart/fallback-skill/` (instructie in de oefening). Benoem dat je dan expliciete context gebruikt.
 
-## D9 · De "refactor" van de agent (slide 66, blok 5 stap 4)
+## D9 · De "refactor" van de agent (slide 67, blok 5 stap 4)
 
 Deelnemers draaien zelf `uv run trainer/simulate_bad_change.py`, ná hun herstelcommit. Doe op je eigen scherm mee:
 
@@ -111,7 +115,7 @@ Deelnemers draaien zelf `uv run trainer/simulate_bad_change.py`, ná hun herstel
 2. Draai de onafhankelijke test: rood.
 3. `git revert HEAD`: groen.
 
-## D10 · Het scoreboard als pipeline (slide 73, 2 min)
+## D10 · Het scoreboard als pipeline (slide 74, 2 min)
 
 1. Open op GitHub het tabblad **Actions** en de laatste run van `scoreboard`.
 2. Volg de stappen: issue aangemaakt, Action telt, `scores.json` gecommit, Pages ververst.
