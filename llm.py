@@ -32,6 +32,7 @@ load_dotenv(ROOT / ".env")
 PROVIDERS = {
     "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
     "openrouter": {"base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY"},
+    "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "key_env": "GEMINI_API_KEY"},
     # Lokaal, alleen voor de trainer-demo: niets verlaat je laptop.
     "ollama": {"base_url": "http://localhost:11434/v1", "key_env": None},
 }
@@ -77,6 +78,7 @@ def current_model(size: str = "small") -> str:
     defaults = {
         "groq": {"small": "openai/gpt-oss-20b", "large": "openai/gpt-oss-120b"},
         "openrouter": {"small": "openrouter/free", "large": "openrouter/free"},
+        "gemini": {"small": "gemini-3.8-flash", "large": "gemini-3.8-flash"},
         "ollama": {"small": "qwen3:8b", "large": "qwen3:8b"},
     }
     env_name = "LLM_MODEL_LARGE" if size == "large" else "LLM_MODEL"
@@ -190,6 +192,12 @@ def chat(
             print(f"  [rate limit] {provider}/{model}: wacht {wait:.1f}s (poging {attempt + 1}/{MAX_RETRIES})")
         except APIStatusError as e:
             last_error = e
+            if e.status_code == 400 and "response_format" in kwargs:
+                # Niet elke provider kent JSON-modus. Laat hem vallen; de prompt vraagt al om JSON
+                # en de aanroeper valideert. Model-agnostisch bouwen in het klein.
+                print(f"  [{provider} weigert JSON-modus] opnieuw zonder response_format")
+                kwargs.pop("response_format")
+                continue
             if e.status_code < 500:
                 raise LLMError(f"{provider} gaf fout {e.status_code}: {e.message}") from e
             wait = 2 ** attempt + random.random()

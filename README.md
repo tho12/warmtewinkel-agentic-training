@@ -14,14 +14,17 @@ WarmteWinkel B.V. bestaat niet.
    Doe daarna `gh auth login`.
 3. Maak gratis accounts en API-keys aan:
    - [Groq](https://console.groq.com/keys) (standaard). Zet onder *Settings → Data Controls* **Zero Data Retention** aan.
-   - [OpenRouter](https://openrouter.ai/settings/keys) (uitwijkroute, verplicht). Zet de kredietlimiet van je key op 0:
-     de gratis modellen hebben geen tegoed nodig, en zo kan er nooit geld af.
+   - **Eén uitwijk (verplicht):** [Google AI Studio](https://aistudio.google.com) voor een gratis Gemini-key
+     (let op: op de gratis tier mag Google je prompts gebruiken; met onze verzonnen data is dat geen probleem),
+     of [OpenRouter](https://openrouter.ai/settings/keys) (geen credits kopen nodig voor de gratis modellen).
 
    **Lukt aanmelden niet** ("Invalid session token" of "try again later")?
    - Gebruik een **persoonlijk e-mailadres**. Zakelijke mail scant links vaak vooraf (bijv. Outlook Safe Links),
      waardoor een eenmalige inloglink al verbruikt is voordat jij klikt.
    - Open de inloglink in **dezelfde browser** waar je begon, liefst een privévenster zonder extensies.
    - Bedrijfsnetwerk of VPN? Probeer het via de hotspot van je telefoon.
+   - **Apple-gebruikers:** zet *iCloud Private Relay* tijdelijk uit en gebruik geen *Hide My Email*-adres.
+     Bot-controles bij het aanmelden weigeren die vaak ("Unable to verify… For your security").
 4. `cp .env.example .env` en vul je keys in (`TRAINING_REPO` staat al goed).
 5. Coding agent werkend krijgen: **Copilot** in VS Code (route A, als je een Copilot-licentie krijgt)
    en/of **[OpenCode](https://opencode.ai)** met de ingebouwde gratis modellen (route B, en uitwijk bij route A).

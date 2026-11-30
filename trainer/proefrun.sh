@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Proefrun: oefeningen en evals met echte modellen, plus opnames voor de offline-modus.
 #   PROVIDER=groq       volledige run (standaard)
-#   PROVIDER=openrouter beperkte run die binnen 50 verzoeken/dag past
+#   PROVIDER=gemini|openrouter  beperkte run (±20 verzoeken) voor lage gratis limieten
 # Lokaal:  bash trainer/proefrun.sh      (met keys in .env)
 # CI:      .github/workflows/proefrun.yml (met repository-secrets)
 set -uo pipefail
@@ -11,7 +11,7 @@ rm -f .runs/usage.jsonl
 RAPPORT=.runs/rapport.md
 EVAL_RUNS="${EVAL_RUNS:-3}"
 PROVIDER="${PROVIDER:-groq}"
-KEYVAR=$([ "$PROVIDER" = "openrouter" ] && echo OPENROUTER_API_KEY || echo GROQ_API_KEY)
+case "$PROVIDER" in openrouter) KEYVAR=OPENROUTER_API_KEY;; gemini) KEYVAR=GEMINI_API_KEY;; *) KEYVAR=GROQ_API_KEY;; esac
 RUN="uv run --python 3.12"
 
 if [ -z "${!KEYVAR:-}" ] && ! grep -q "^${KEYVAR}=.\+" .env 2>/dev/null; then
@@ -26,7 +26,7 @@ endsec()  { printf "\`\`\`\n" >> "$RAPPORT"; }
 printf "# Proefrun %s (provider: %s)\n" "$(date -u +%Y-%m-%dT%H:%MZ)" "$PROVIDER" > "$RAPPORT"
 section "Setup-check"; $RUN check_setup.py >> "$RAPPORT" 2>&1; endsec
 
-if [ "$PROVIDER" = "openrouter" ]; then
+if [ "$PROVIDER" != "groq" ]; then
   # ±20 verzoeken: past ruim binnen het gratis plan
   section "Blok 2: classificatie (5 tickets)"; LLM_RECORD=1 $RUN solutions/ex02_api/02_classify.py --n 5 >> "$RAPPORT" 2>&1; endsec
   section "Blok 3: evals 1, 9, 12, 13"; $RUN evals/evals.py --solution --only 1 9 12 13 >> "$RAPPORT" 2>&1; endsec

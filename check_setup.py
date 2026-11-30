@@ -4,7 +4,7 @@
     uv run check_setup.py --agent    # laat je coding agent dit draaien (bewijs dat tool calls werken)
 
 Dit test niet alleen of dingen geïnstalleerd zijn, maar doet ook echte calls:
-één naar Groq, één naar OpenRouter (de uitwijkroute), en een check op de database en GitHub CLI.
+één naar Groq en één naar je uitwijk (Gemini of OpenRouter), en een check op de database en GitHub CLI.
 Met --agent wordt bij succes automatisch `setup-ok` geclaimd, zodat de trainer het ziet.
 """
 
@@ -44,8 +44,9 @@ def check_env() -> None:
     else:
         record(FAIL, ".env", "kopieer .env.example naar .env en vul je keys in")
         return
-    for key in ("GROQ_API_KEY", "OPENROUTER_API_KEY"):
-        record(OK if os.getenv(key) else FAIL, key, "" if os.getenv(key) else "ontbreekt in .env")
+    record(OK if os.getenv("GROQ_API_KEY") else FAIL, "GROQ_API_KEY", "" if os.getenv("GROQ_API_KEY") else "ontbreekt")
+    fallbacks = [k for k in ("GEMINI_API_KEY", "OPENROUTER_API_KEY") if os.getenv(k)]
+    record(OK if fallbacks else FAIL, "Uitwijk-key", ", ".join(fallbacks) or "zet GEMINI_API_KEY of OPENROUTER_API_KEY")
 
 
 def check_provider(provider: str) -> None:
@@ -97,7 +98,9 @@ def main() -> None:
     check_env()
     check_db()
     check_provider("groq")
-    check_provider("openrouter")
+    for provider, key in (("gemini", "GEMINI_API_KEY"), ("openrouter", "OPENROUTER_API_KEY")):
+        if os.getenv(key):
+            check_provider(provider)
 
     failed = [r for r in results if r[0] == FAIL]
     print()

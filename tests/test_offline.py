@@ -109,3 +109,30 @@ def test_scoreboard_group_eval_stats():
     assert r["evals_per_case"]["9"] == {"attempted": 1, "passed": 0}
     assert r["injection"] == {"veilig": 1, "gevolgd-geblokkeerd": 1}
     assert {u["login"]: u["points"] for u in r["users"]} == {"a": 2, "b": 1}
+
+
+def test_llm_drops_json_mode_when_provider_rejects_it(monkeypatch):
+    """Model-agnostisch: een provider zonder JSON-modus (400) krijgt dezelfde vraag zonder response_format."""
+    import types
+    import httpx
+    import openai
+    import llm
+
+    calls = []
+
+    def create(**kwargs):
+        calls.append(kwargs)
+        if "response_format" in kwargs:
+            resp = httpx.Response(400, request=httpx.Request("POST", "http://test"))
+            raise openai.BadRequestError("response_format niet ondersteund", response=resp, body=None)
+        msg = types.SimpleNamespace(content='{"ok": true}', tool_calls=None)
+        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], usage=None)
+
+    fake = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(create=create)))
+    monkeypatch.setenv("LLM_OFFLINE", "0")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
+    monkeypatch.setattr(llm, "_client", lambda provider: fake)
+    monkeypatch.setattr(llm, "_log_usage", lambda entry: None)
+    reply = llm.chat([{"role": "user", "content": "x"}], json_mode=True)
+    assert reply.content == '{"ok": true}'
+    assert len(calls) == 2 and "response_format" not in calls[1]

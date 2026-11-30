@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       provider:
-        description: "groq = volledige proefrun; openrouter = beperkte run (gratis plan: 50 verzoeken/dag)"
+        description: "groq = volledige proefrun; gemini/openrouter = beperkte run (lage gratis limieten)"
         type: choice
-        options: [groq, openrouter]
+        options: [groq, gemini, openrouter]
         default: groq
       eval_runs:
         description: "Hoe vaak de evals draaien (alleen bij groq; deelnemers draaien ze ook vaker)"
@@ -30,6 +30,7 @@ jobs:
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           EVAL_RUNS: ${{ inputs.eval_runs }}
           PROVIDER: ${{ inputs.provider }}
         run: bash trainer/proefrun.sh
