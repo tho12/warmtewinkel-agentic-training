@@ -1,6 +1,6 @@
 # Trainersnotities
 
-Het volledige [script](SCRIPT.md) en de [dagplanning](DAGPLANNING.md) staan nu in deze repo. Dit bestand bevat de operationele voorbereiding. Het deck bevat alle uitleg in de bijbehorende blokken en drie naslagslides achteraan.
+Het volledige [script](SCRIPT.md), de [dagplanning](DAGPLANNING.md) en het [demoscript](DEMOSCRIPT.md) staan nu in deze repo. Dit bestand bevat de operationele voorbereiding. Het deck bevat alle uitleg in de bijbehorende blokken en drie naslagslides achteraan.
 
 ## Eenmalig opzetten
 
