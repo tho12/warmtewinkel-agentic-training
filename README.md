@@ -8,6 +8,7 @@ WarmteWinkel B.V. bestaat niet.
 - **Word-script:** [Trainerscript Agentic Programming.docx](trainer/Trainerscript%20Agentic%20Programming.docx)
 - **Dagplanning:** [trainer/DAGPLANNING.md](trainer/DAGPLANNING.md)
 - **Demoscript:** [trainer/DEMOSCRIPT.md](trainer/DEMOSCRIPT.md), alle live demo's met vangnet
+- **Proefrun met een deelnemersaccount:** [trainer/CHECK_TESTACCOUNT.md](trainer/CHECK_TESTACCOUNT.md)
 - **Standaard:** GitHub Copilot in **Visual Studio Code (VS Code)**; niet de aparte Visual Studio IDE
 - **Scoreboard:** `docs/scoreboard.html`
 
@@ -22,6 +23,13 @@ WarmteWinkel B.V. bestaat niet.
    gh repo fork tho12/warmtewinkel-agentic-training --clone   # eigen kopie op GitHub + naar je laptop
    cd warmtewinkel-agentic-training
    git remote -v                                              # origin = jouw fork, upstream = trainer
+   ```
+
+   Nog nooit gecommit op deze laptop? Vertel git eenmalig wie je bent:
+
+   ```bash
+   git config --global user.name "Voornaam Achternaam"
+   git config --global user.email "jij@voorbeeld.nl"
    ```
 
    Open daarna de map in VS Code (*File → Open Folder*). Wat er gebeurde: `fork` maakt een eigen kopie
@@ -74,9 +82,9 @@ WarmteWinkel B.V. bestaat niet.
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
 | `claim.py`, `scoreboard/` | Scoreboard: claims als GitHub-issue, telling via een Action | |
 
-## Git-spiekbriefje (uitleg in de opening, veel nodig vanaf blok 4)
+## Git-spiekbriefje
 
-Nog niet veel met git gewerkt? Geen probleem: we leggen het in de opening uit. Deze acht commando's zijn genoeg voor vandaag.
+Nog niet veel met git gewerkt? We leggen het in de opening uit; vanaf blok 4 gebruik je het veel. Deze acht commando's zijn genoeg voor vandaag.
 
 | Commando | Wat het doet | Wanneer |
 |---|---|---|
@@ -88,6 +96,8 @@ Nog niet veel met git gewerkt? Geen probleem: we leggen het in de opening uit. D
 | `git revert <commit>` | Maak één commit ongedaan met een nieuwe commit | Als een wijziging fout blijkt (blok 5) |
 | `git switch -c mijn-branch` | Maak een eigen kopie (branch) en ga erop werken | Bij de sprint |
 | `git restore <bestand>` | Gooi niet-vastgelegde wijzigingen in een bestand weg | Als de agent een bestand verprutste |
+
+Windows: gebruik in VS Code de terminal *Git Bash* of PowerShell 7. In de oude Windows PowerShell werkt `&&` niet; typ de commando's dan los na elkaar.
 
 Vuistregel: **commit vóór je de agent iets laat wijzigen**. Dan kun je altijd terug.
 
