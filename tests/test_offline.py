@@ -114,7 +114,6 @@ def test_scoreboard_group_eval_stats():
 def test_llm_drops_json_mode_when_provider_rejects_it(monkeypatch):
     """Model-agnostisch: een provider zonder JSON-modus (400) krijgt dezelfde vraag zonder response_format."""
     import types
-    import httpx
     import openai
     import llm
 
@@ -123,8 +122,9 @@ def test_llm_drops_json_mode_when_provider_rejects_it(monkeypatch):
     def create(**kwargs):
         calls.append(kwargs)
         if "response_format" in kwargs:
-            resp = httpx.Response(400, request=httpx.Request("POST", "http://test"))
-            raise openai.BadRequestError("response_format niet ondersteund", response=resp, body=None)
+            err = Exception.__new__(openai.BadRequestError)  # zonder HTTP-object; alleen wat llm.py leest
+            err.status_code, err.message = 400, "response_format niet ondersteund"
+            raise err
         msg = types.SimpleNamespace(content='{"ok": true}', tool_calls=None)
         return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], usage=None)
 
