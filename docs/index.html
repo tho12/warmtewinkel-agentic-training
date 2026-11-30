@@ -805,14 +805,14 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="label">Uit de praktijk · Robin Moffatt, maart 2026</div>
   <h2>Alles groen, en toch fout</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
-    <div class="card"><p>Volgens een samenvatting van dit experiment bouwde een coding agent een complete, werkende dbt-project. Maar hij haalde ongemerkt maar een deel van een gepagineerde bron op, liet kolommen vallen, en paste change tracking toe op maar één van de twee entiteiten die het nodig hadden. De build bleef groen.</p></div>
+    <div class="card"><p>Robin Moffatt liet een agent in één keer een dbt-project bouwen op een open API: staging, dimensies en feiten, SCD2-snapshots, tests en documentatie. Resultaat: 0 fouten en 38 geslaagde tests. Maar de loader liep tegen een stille limiet van de API aan en laadde 1.493 van de ±5.458 meetstations. Ook vielen er kolommen weg en ontbraken velden in de change tracking. Hij vond het pas bij review: feiten zonder bijbehorende dimensie.</p></div>
     <div class="grid" style="gap:14px">
-      <div class="card dark"><div class="label">Model en werkwijze</div><p>Een coding agent (volgens de titel Claude Code) die een complete dbt-pipeline bouwde.</p></div>
-      <div class="card lime"><div class="label">De les</div><p>Een data engineer mét een agent is beter dan een data engineer alleen. Maar een agent alleen kun je geen productiepipeline in één keer laten bouwen: fout is erger dan afwezig.</p></div>
+      <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Code met Opus 4.6, plus de dbt-agent-skills van dbt Labs. Eén uitgebreide prompt, met de opdracht <code>dbt build</code> te draaien en fouten te herstellen tot het slaagde.</p></div>
+      <div class="card lime"><div class="label">De les</div><p>"Wrong is worse than absent." Een data engineer mét AI is beter dan zonder, maar laat een agent nooit in één keer een project opleveren zonder aansluitcontrole. En volgens hem: de prompt en de skills doen er meer toe dan het model.</p></div>
     </div>
   </div>
-  <p class="src">Bron: <a href="https://rmoff.net/2026/03/11/claude-code-isnt-going-to-replace-data-engineers-yet/" target="_blank">Robin Moffatt, &quot;Claude Code isn't going to replace data engineers (yet)&quot; (11 maart 2026), via een samenvatting</a></p>
-  <aside class="notes">2 min. Precies het patroon van onze omzet-oefening. Trainer: lees het originele artikel vóór de training; de details hier komen uit een samenvatting.</aside>
+  <p class="src">Bron: <a href="https://rmoff.net/2026/03/11/claude-code-isnt-going-to-replace-data-engineers-yet/" target="_blank">Robin Moffatt, &quot;Claude Code isn't going to replace data engineers (yet)&quot; (11 maart 2026)</a></p>
+  <aside class="notes">2 min. Precies het patroon van onze omzet-oefening: groene build, foute aantallen. Hoe vond hij het? Feiten zonder bijbehorende dimensie: een aansluitcontrole. Bijkomend punt voor blok 4: hij gebruikte skills van dbt Labs, en zegt dat prompt en skills meer uitmaken dan het model.</aside>
 </section>
 
 <section class="slide lime">
