@@ -8,6 +8,11 @@ De loop:
                                         -> nee: dat is het antwoord, klaar
     ... tot het model antwoordt of de grens MAX_ITERATIONS bereikt is.
 
+Waarom dit model? We gebruiken het GROTE model (size="large", standaard gpt-oss-120b).
+Tool calling over meerdere stappen is gevoeliger voor fouten dan één classificatie: een groter
+model kiest betrouwbaarder de juiste tool en herstelt beter van fouten. Kies het kleine model
+als dat de evals ook haalt: probeer het met LLM_MODEL_LARGE=openai/gpt-oss-20b in .env.
+
 Al geregeld voor je (bewust, dit zijn de grenzen):
 - read-only database (tools.py)
 - MAX_ITERATIONS
@@ -62,7 +67,7 @@ def run_agent(question: str, *, toolbox: Toolbox | None = None, tag: str | None 
 
     for iteration in range(1, MAX_ITERATIONS + 1):
         # TODO 1: vraag het model om de volgende stap.
-        #         Gebruik chat(messages, tools=TOOL_DEFINITIONS, tag=tag).
+        #         Gebruik chat(messages, tools=TOOL_DEFINITIONS, size="large", tag=tag).
         reply = ...
 
         # TODO 2: geen tool calls? Dan is reply.content het eindantwoord.

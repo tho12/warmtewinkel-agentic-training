@@ -18,16 +18,13 @@ Kies een kleine wijziging in deze repo, bijvoorbeeld:
 3. Laat hem uitvoeren. Controleer met punt 4 van je kaart.
 4. Ruil kaarten met het andere duo: is die van hen duidelijk genoeg voor iemand anders?
 
-## Stap 3. Context die blijft: AGENTS.md (10 min)
+## Stap 3. Context die blijft: kies A of B (10 min)
 
-Welke regels moest je in stap 2 herhalen of achteraf corrigeren? Die horen in `AGENTS.md`
-in de root van de repo. Kijk naar `AGENTS.example.md` voor de vorm, en schrijf je eigen versie.
+**A. AGENTS.md.** Welke regels moest je in stap 2 herhalen of achteraf corrigeren? Die horen in `AGENTS.md`
+in de root van de repo. Kijk naar `AGENTS.example.md` voor de vorm.
+Controleer of hij echt geladen wordt: zet er een herkenbare regel in, bijvoorbeeld
+*"Noem bij elke SQL-query welke tabellen je gebruikt."* Start een **nieuwe sessie** en kijk of de agent die regel volgt.
 
-**Controleer of hij echt geladen wordt.** Een bestand schrijven is nog geen bewijs.
-Zet er een herkenbare regel in, bijvoorbeeld *"Noem bij elke SQL-query welke tabellen je gebruikt."*
-Start een **nieuwe sessie** en kijk of de agent die regel volgt.
-
-## Stap 4. Skills (optioneel, of in het Skill-bouwer-track)
-
-Een skill is een map met een `SKILL.md` (instructies) en eventueel scripts, die de agent laadt
-als hij relevant is. Zie `AGENTS.example.md` onderaan voor een mini-voorbeeld.
+**B. Een skill voor jouw rol.** Zoek een skill die past bij je werk als consultant, data engineer of data scientist.
+Beoordeel hem met `SKILLS_BEOORDELEN.md` en besluit: overnemen, aanpassen of zelf schrijven.
+Deel in één zin wat je vond.

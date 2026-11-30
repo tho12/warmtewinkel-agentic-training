@@ -263,3 +263,45 @@ show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   }
   boxes.forEach((b) => b.addEventListener("change", render)); render();
 })();
+
+// ---------- Mini-neuraal netwerk (één neuron, logistische regressie) ----------
+(function () {
+  const el = document.getElementById("neuron"); if (!el) return;
+  const feats = ["bevat 'storing' of 'lek'", "bevat 'factuur'", "bevat een uitroepteken"];
+  // verzonnen voorbeeldtickets: [kenmerken], urgent?
+  const data = [
+    [[1, 0, 1], 1, "Ketel geeft storing!"], [[1, 0, 0], 1, "Lekkage onder de ketel"],
+    [[0, 1, 1], 0, "Factuur klopt niet!"], [[0, 1, 0], 0, "Factuur op bedrijfsnaam"],
+    [[0, 0, 1], 0, "Top service!"], [[0, 0, 0], 0, "Openingstijden showroom"],
+    [[1, 1, 0], 1, "Storing én factuurvraag"], [[0, 0, 1], 1, "Niemand gekomen, koud huis!"],
+  ];
+  const start = [0, 0, 0, 0];
+  let w = [...start];
+  const rows = el.querySelector(".nn-rows"), out = el.querySelector(".nn-out"), acc = el.querySelector(".nn-acc");
+  const sig = (z) => 1 / (1 + Math.exp(-z));
+  const pred = (x) => sig(w[3] + x[0] * w[0] + x[1] * w[1] + x[2] * w[2]);
+  rows.innerHTML = feats.map((f, i) => `<div class="nnrow"><span>${f}</span><input type="range" min="-6" max="6" step="0.1" data-i="${i}"><b class="wv"></b></div>`).join("")
+    + `<div class="nnrow"><span>startwaarde (bias)</span><input type="range" min="-6" max="6" step="0.1" data-i="3"><b class="wv"></b></div>`;
+  const sliders = [...rows.querySelectorAll("input")];
+  function render() {
+    sliders.forEach((s) => { s.value = w[+s.dataset.i]; s.nextElementSibling.textContent = (+w[+s.dataset.i]).toFixed(1); });
+    let loss = 0, ok = 0;
+    const trs = data.map(([x, y, t]) => {
+      const p = pred(x); loss += -(y * Math.log(p + 1e-9) + (1 - y) * Math.log(1 - p + 1e-9)); ok += (p >= 0.5) === (y === 1);
+      return `<tr><td>${t}</td><td>${y ? "ja" : "nee"}</td><td style="color:${(p >= 0.5) === (y === 1) ? "var(--mid)" : "#c0392b"};font-weight:700">${Math.round(p * 100)}%</td></tr>`;
+    }).join("");
+    out.innerHTML = `<table><tr><th>Ticket</th><th>Echt urgent?</th><th>Netwerk zegt</th></tr>${trs}</table>`;
+    acc.textContent = `Goed: ${ok} van ${data.length} · fout (loss): ${(loss / data.length).toFixed(2)}`;
+  }
+  sliders.forEach((s) => s.addEventListener("input", () => { w[+s.dataset.i] = parseFloat(s.value); render(); }));
+  el.querySelector(".train").addEventListener("click", () => {
+    for (let step = 0; step < 20; step++) {
+      const g = [0, 0, 0, 0];
+      data.forEach(([x, y]) => { const e = pred(x) - y; x.forEach((xi, i) => (g[i] += e * xi)); g[3] += e; });
+      w = w.map((wi, i) => Math.max(-6, Math.min(6, wi - 0.8 * g[i] / data.length)));
+    }
+    render();
+  });
+  el.querySelector(".reset").addEventListener("click", () => { w = [...start]; render(); });
+  render();
+})();

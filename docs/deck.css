@@ -126,3 +126,10 @@ label.card.check { cursor: pointer; position: relative; padding-left: 62px; }
 label.card.check input { position: absolute; left: 22px; top: 28px; width: 24px; height: 24px; accent-color: var(--mid); }
 #groupmeter { position: fixed; top: 10px; left: 14px; z-index: 10; display: none; gap: 6px; align-items: center; font: 13px var(--body); color: #9dbfae; }
 #groupmeter b { color: var(--lime); font-size: 15px; }
+.src { margin-top: auto; font-size: 14px; color: var(--soft); }
+.src a { font-weight: 600; }
+.why .card p { font-size: 22px; }
+.nn-rows .nnrow { display: grid; grid-template-columns: 210px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 8px; font-size: 18px; }
+.nn-out { margin-top: 10px; font-size: 18px; }
+.nn-out table { font-size: 16px; }
+.nn-out td, .nn-out th { padding: 5px 10px; }

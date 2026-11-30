@@ -3,6 +3,11 @@
 Draai:   uv run exercises/ex02_api/02_classify.py
 Offline: LLM_OFFLINE=1 uv run exercises/ex02_api/02_classify.py
 
+WAAROM DIT MODEL?
+  Standaard het KLEINE model (gpt-oss-20b via Groq): classificeren vraagt geen diep redeneren,
+  het is snel, gratis en open-weight. Of het goed genoeg is, meet je in 03_compare_models.py.
+  Kies groter als de nauwkeurigheid te laag is; lokaal als de tekst het bedrijf niet uit mag.
+
 BASIS
   Vul de TODO's in, zodat 20 tickets worden geclassificeerd naar categorie, urgentie en sentiment.
 

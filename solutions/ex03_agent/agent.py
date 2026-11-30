@@ -38,7 +38,7 @@ def run_agent(question: str, *, toolbox: Toolbox | None = None, tag: str | None 
     ]
 
     for iteration in range(1, MAX_ITERATIONS + 1):
-        reply = chat(messages, tools=TOOL_DEFINITIONS, tag=tag)
+        reply = chat(messages, tools=TOOL_DEFINITIONS, size="large", tag=tag)
 
         if not reply.tool_calls:
             return AgentResult(answer=reply.content or "", trace=toolbox.trace, iterations=iteration)
