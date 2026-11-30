@@ -75,7 +75,8 @@ def classify(ticket_id: str, subject: str, body: str, size: str = "small") -> di
 
 
 def main() -> None:
-    for ticket_id, subject, body in load_tickets():
+    n = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 20
+    for ticket_id, subject, body in load_tickets(n):
         result = classify(ticket_id, subject, body)
         print(f"{ticket_id}  {subject[:40]:40s} -> {result}")
 

@@ -36,11 +36,14 @@ def check_python() -> None:
 
 
 def check_env() -> None:
-    if not (ROOT / ".env").exists():
+    from dotenv import load_dotenv
+    if (ROOT / ".env").exists():
+        load_dotenv(ROOT / ".env")
+    elif os.getenv("GROQ_API_KEY") or os.getenv("OPENROUTER_API_KEY"):
+        record(WARN, ".env", "niet gevonden; keys komen uit de omgeving (bijv. GitHub Actions)")
+    else:
         record(FAIL, ".env", "kopieer .env.example naar .env en vul je keys in")
         return
-    from dotenv import load_dotenv
-    load_dotenv(ROOT / ".env")
     for key in ("GROQ_API_KEY", "OPENROUTER_API_KEY"):
         record(OK if os.getenv(key) else FAIL, key, "" if os.getenv(key) else "ontbreekt in .env")
 

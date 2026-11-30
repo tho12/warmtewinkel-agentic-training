@@ -7,8 +7,13 @@ name: proefrun
 on:
   workflow_dispatch:
     inputs:
+      provider:
+        description: "groq = volledige proefrun; openrouter = beperkte run (gratis plan: 50 verzoeken/dag)"
+        type: choice
+        options: [groq, openrouter]
+        default: groq
       eval_runs:
-        description: "Hoe vaak de evals draaien (deelnemers draaien ze ook vaker)"
+        description: "Hoe vaak de evals draaien (alleen bij groq; deelnemers draaien ze ook vaker)"
         default: "3"
 
 permissions:
@@ -26,6 +31,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           EVAL_RUNS: ${{ inputs.eval_runs }}
+          PROVIDER: ${{ inputs.provider }}
         run: bash trainer/proefrun.sh
       - name: Samenvatting
         if: always()

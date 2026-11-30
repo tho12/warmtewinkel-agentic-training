@@ -13,8 +13,15 @@ WarmteWinkel B.V. bestaat niet.
    [uv](https://docs.astral.sh/uv/) (regelt Python voor je) en de [GitHub CLI](https://cli.github.com).
    Doe daarna `gh auth login`.
 3. Maak gratis accounts en API-keys aan:
-   - [Groq](https://console.groq.com) (standaard). Zet onder *Settings → Data Controls* **Zero Data Retention** aan.
-   - [OpenRouter](https://openrouter.ai) (uitwijkroute, verplicht).
+   - [Groq](https://console.groq.com/keys) (standaard). Zet onder *Settings → Data Controls* **Zero Data Retention** aan.
+   - [OpenRouter](https://openrouter.ai/settings/keys) (uitwijkroute, verplicht). Zet de kredietlimiet van je key op 0:
+     de gratis modellen hebben geen tegoed nodig, en zo kan er nooit geld af.
+
+   **Lukt aanmelden niet** ("Invalid session token" of "try again later")?
+   - Gebruik een **persoonlijk e-mailadres**. Zakelijke mail scant links vaak vooraf (bijv. Outlook Safe Links),
+     waardoor een eenmalige inloglink al verbruikt is voordat jij klikt.
+   - Open de inloglink in **dezelfde browser** waar je begon, liefst een privévenster zonder extensies.
+   - Bedrijfsnetwerk of VPN? Probeer het via de hotspot van je telefoon.
 4. `cp .env.example .env` en vul je keys in (`TRAINING_REPO` staat al goed).
 5. Coding agent werkend krijgen: **Copilot** in VS Code (route A, als je een Copilot-licentie krijgt)
    en/of **[OpenCode](https://opencode.ai)** met de ingebouwde gratis modellen (route B, en uitwijk bij route A).
