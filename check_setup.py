@@ -87,12 +87,12 @@ def check_gh_auth() -> None:
 def check_node() -> None:
     """Node is nodig voor de gezamenlijke skills.sh-installatie."""
     if not shutil.which("node"):
-        record(FAIL, "Node.js", "installeer Node.js 22.20+ voor de skills-oefening")
+        record(FAIL, "Node.js", "installeer Node.js 18+ voor de skills-oefening")
         return
     try:
         r = subprocess.run(["node", "--version"], capture_output=True, text=True, check=True)
         version = tuple(int(x) for x in r.stdout.strip().lstrip("v").split(".")[:3])
-        record(OK if version >= (22, 20, 0) else FAIL, "Node.js", r.stdout.strip() + " (minimaal 22.20.0)")
+        record(OK if version >= (18, 0, 0) else FAIL, "Node.js", r.stdout.strip() + " (minimaal 18.0.0)")
     except (ValueError, subprocess.SubprocessError) as e:
         record(FAIL, "Node.js", str(e))
     check_tool("npx", True, "installeer Node.js met npm/npx")

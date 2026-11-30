@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 import check_setup
 
-@pytest.mark.parametrize('version, status', [('v22.19.0', check_setup.FAIL), ('v22.20.0', check_setup.OK), ('v24.0.0', check_setup.OK)])
+@pytest.mark.parametrize('version, status', [('v17.9.1', check_setup.FAIL), ('v18.0.0', check_setup.OK), ('v24.0.0', check_setup.OK)])
 def test_node_minimum(monkeypatch, version, status):
     monkeypatch.setattr(check_setup, 'results', [])
     monkeypatch.setattr(check_setup.shutil, 'which', lambda name: '/test/' + name)

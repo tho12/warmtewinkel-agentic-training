@@ -3,18 +3,18 @@
 | Start | Onderdeel | Minuten |
 | --- | --- | --- |
 | 09:00 | 0 · Ervaringen, Copilot-demo en zelf proberen | 30 |
-| 09:30 | 1 · Mijlpalen, tokens en context | 30 |
-| 10:00 | Pauze | 15 |
-| 10:15 | 2 · API, JSON en modelkeuze | 45 |
-| 11:00 | 3 · Agent-loop, evals en grenzen | 60 |
-| 12:00 | Lunch | 45 |
-| 12:45 | 4 · Opdrachtkaart, projectregels en skills.sh | 75 |
-| 14:00 | 5 · Reviewen en herstellen | 35 |
-| 14:35 | Pauze | 15 |
-| 14:50 | 6 · Sprint | 60 |
+| 09:30 | 1 · Mijlpalen, tokens en context | 50 |
+| 10:20 | Pauze | 15 |
+| 10:35 | 2 · API, JSON en modelkeuze | 45 |
+| 11:20 | 3 · Agent-loop, evals en grenzen | 60 |
+| 12:20 | Lunch | 45 |
+| 13:05 | 4 · Opdrachtkaart, projectregels en skills.sh | 70 |
+| 14:15 | 5 · Reviewen en herstellen | 35 |
+| 14:50 | Pauze | 15 |
+| 15:05 | 6 · Sprint | 45 |
 | 15:50 | 7 · Show & tell | 15 |
 | 16:05 | 8 · Productie-review en eindcheck | 30 |
-| 16:35 | 9 · Waar gaat dit heen? | 20 |
-| 16:55 | Buffer en afronden | 5 |
+| 16:35 | 9 · Waar gaat dit heen? | 15 |
+| 16:50 | Buffer en afronden tot 17:00 | 10 |
 
-De tijden zijn inclusief instructie, oefeningen en nabespreking. Verdiepingsslides zijn niet ingeroosterd.
+Alle tijden zijn inclusief oefenen en bespreken. Korte praktijkcases krijgen één minuut. Bij tijdgebrek alleen de les noemen; behoud de oefentijd. De drie naslagslides zijn niet ingepland.

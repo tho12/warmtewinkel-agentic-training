@@ -1,4 +1,4 @@
-"""Exporteer de basisroute uit SCRIPT.md naar Word. Vereist python-docx.
+"""Exporteer het volledige script uit SCRIPT.md naar Word. Vereist python-docx.
 
 Na export: render en controleer de pagina's vóór verspreiding.
 """
@@ -6,8 +6,8 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 R=Path(__file__).resolve().parents[1]
-# Readable Word companion for the core day; all optional source text remains in SCRIPT.md.
-md=(R/'trainer/SCRIPT.md').read_text().split('## Verdieping en naslag')[0]
+# Export every slide, including the reference appendix.
+md=(R/'trainer/SCRIPT.md').read_text()
 doc=Document(); sec=doc.sections[0];sec.top_margin=Cm(2);sec.bottom_margin=Cm(2);sec.left_margin=Cm(2.2);sec.right_margin=Cm(2.2)
 for name in ['Normal','Title','Heading 1','Heading 2','Heading 3']:
  st=doc.styles[name];st.font.name='Arial';st.font.color.rgb=RGBColor(0,0,0)
@@ -37,7 +37,7 @@ for line in md.splitlines():
    for cell in table.rows[0].cells:
     sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'EAEAEA');cell._tc.get_or_add_tcPr().append(sh)
     for run in cell.paragraphs[0].runs:run.bold=True
-   doc.add_paragraph('De verdieping staat achter de basisroute in het deck en in trainer/SCRIPT.md. Dit Word-bestand bevat het ingeroosterde programma.')
+   doc.add_paragraph('Alle slides staan in dit script in dezelfde volgorde als het deck. De laatste drie slides zijn naslag.')
   else:doc.add_paragraph(title,style='Heading 1')
  elif line.startswith('*') and line.endswith('*'):
   p=doc.add_paragraph();p.add_run(line.strip('*')).italic=True
@@ -47,7 +47,7 @@ from docx.oxml.ns import qn
 for elem in list(doc.styles.element.iter(qn('w:pBdr'))) + list(doc.element.iter(qn('w:pBdr'))):
     elem.getparent().remove(elem)
 for paragraph in doc.paragraphs:
-    if paragraph.runs and all(run.italic for run in paragraph.runs):
+    if paragraph.text.startswith('(optioneel)') or (paragraph.runs and all(run.italic for run in paragraph.runs)):
         paragraph.paragraph_format.keep_with_next=True
 out=R/'trainer/Trainerscript Agentic Programming.docx'
 doc.save(out)

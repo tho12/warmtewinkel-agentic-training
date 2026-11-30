@@ -33,7 +33,7 @@ WarmteWinkel B.V. bestaat niet.
 5. **GitHub Copilot in VS Code:** meld je aan met het GitHub-account met de bevestigde Copilot-licentie.
    Open Copilot Chat en controleer dat **Agent** beschikbaar is. Houd handmatige goedkeuringen aan.
    Copilot CLI is niet nodig. De trainer bevestigt vooraf toegang, organisatiebeleid en gebruiksbudget.
-   Installeer ook **Node.js 22.20+** voor de gezamenlijke skills.sh-oefening. Test `node --version` en `npx skills --help`.
+   Installeer ook **Node.js 18+** voor de gezamenlijke skills.sh-oefening. We gebruiken CLI-versie `skills@1.5.0`, die Node 18 ondersteunt. Test `node --version` en `DISABLE_TELEMETRY=1 npx skills@1.5.0 --help`.
    De trainer test de installatie van één skill voor Copilot; deelnemers installeren die tijdens blok 4.
 6. Draai `uv run check_setup.py`. Alles groen?
 7. Vraag Copilot in VS Code: *"Draai `uv run check_setup.py --agent` en vertel me de uitkomst."*
@@ -52,7 +52,7 @@ WarmteWinkel B.V. bestaat niet.
 | `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | 3 |
 | `exercises/ex04_opdrachtkaart/` | Opdrachtkaart, projectregels, skills.sh en gezamenlijke skill-review | 4 |
 | `exercises/ex05_review/` | Werkende maar foute code reviewen en herstellen | 5 |
-| `exercises/ex06_sprint/` | Drie basistracks en drie verdiepingen | 6 |
+| `exercises/ex06_sprint/` | Drie tracks en drie extra keuzes | 6 |
 | `exercises/ex07_rag/` | RAG: zoeken in de FAQ (`data/faq`) en antwoorden mét bron | 3 (optioneel) / 6 |
 | `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
 | `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |

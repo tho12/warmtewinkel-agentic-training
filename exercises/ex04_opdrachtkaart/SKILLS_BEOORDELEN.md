@@ -4,7 +4,7 @@ Een skill biedt herbruikbare instructies, soms met referentiebestanden en script
 
 ## Gezamenlijke oefening van twintig minuten
 
-Voorbereiding: Node.js 22.20 of hoger, werkende Copilot in VS Code, eigen fork geopend. De trainer heeft deze route vooraf met de trainingsversie getest.
+Voorbereiding: Node.js 18 of hoger, werkende Copilot in VS Code, eigen fork geopend. De trainer test deze route vooraf met de trainingsversie. We zetten skills vast op 1.5.0: die ondersteunt Node 18; de nieuwste CLI kan een hogere Node-versie vereisen.
 
 ### 1 Lezen en kiezen — vier minuten
 
@@ -23,14 +23,16 @@ Installatieaantallen en scans zijn geen bewijs dat de skill goed of veilig is vo
 Voer in de VS Code-terminal, vanuit de hoofdmap van je fork, uit:
 
 ```bash
-npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines
+DISABLE_TELEMETRY=1 npx skills@1.5.0 add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines --agent github-copilot --copy
 ```
 
-Selecteer **GitHub Copilot** en **project scope**, niet global. Selecteer alleen deze skill.
+GitHub Copilot en de skill zijn al geselecteerd. Bevestig **project scope**, niet global.
 Bekijk daarna `git status`: welke bestanden zijn toegevoegd? Open de geïnstalleerde `SKILL.md`.
-Start een nieuwe Copilot-chat. Gebruik de skillselectie of **Chat: Configure Skills** als jouw versie die toont; anders inspecteer de beschikbare skills via de chat en de werkelijk gelezen bestanden.
+De CLI 1.5.0 installeert voor GitHub Copilot in `.agents/skills/web-design-guidelines/`. De officiële VS Code-documentatie noemt voor de Copilot-harness `.github/skills/`; oudere Local-sessies lezen ook `.agents/skills/`. Verplaats daarom vóór de nieuwe chat de **hele map** `web-design-guidelines` via de VS Code Explorer naar `.github/skills/web-design-guidelines/` (maak `.github/skills` zo nodig aan). Bewaar eventuele referenties en scripts mee. Houd één exemplaar, zodat er geen dubbele skillnaam is.
 
-Copilot ondersteunt onder meer `.github/skills/<naam>/SKILL.md`. Installatie alleen bewijst niet dat een skill is gebruikt. Noem hem expliciet en kijk welke instructies en referenties worden gelezen.
+Open `.github/skills/web-design-guidelines/SKILL.md` en controleer de skill in Copilot. Installatie alleen bewijst niet dat hij is gebruikt: noem hem expliciet en kijk welke instructies en referenties worden gelezen.
+
+Start een nieuwe Copilot-chat. Gebruik de skillselectie of **Chat: Configure Skills** als jouw versie die toont; anders inspecteer de beschikbare skills via de chat en de werkelijk gelezen bestanden.
 
 ### 3 Toepassen en controleren — acht minuten
 
@@ -57,3 +59,5 @@ Dit is een lokale trainingsskill, geen kopie of validatie van Vercels skill. De 
 Zoek voor je eigen rol, bijvoorbeeld op SQL-review, notebook-reproduceerbaarheid of documentatie. Vergelijk doel, instructies, bron, licentie, onderhoud en resultaat. Overnemen, aanpassen of zelf schrijven zijn alle drie geldige keuzes.
 
 Bronnen: [Vercel CLI](https://github.com/vercel-labs/skills), [VS Code skills](https://code.visualstudio.com/docs/agent-customization/agent-skills). Controleer de installatie vooraf; catalogusinhoud kan veranderen.
+
+Versie en paden: [skills 1.5.0 package-metadata](https://registry.npmjs.org/skills/1.5.0), [VS Code skill-locaties per harness](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#skill-locations). CLI-installatie gecontroleerd met Node 18.20.8; automatisch laden moet de trainer in de eigen Copilot-versie controleren.

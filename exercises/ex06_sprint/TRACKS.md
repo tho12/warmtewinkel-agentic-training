@@ -1,8 +1,8 @@
-# Creatieve sprint — zestig minuten
+# Creatieve sprint — vijfenveertig minuten
 
 Gebruik **Copilot in VS Code**. Werk alleen, in een duo of in één trio. Wissel in een duo halverwege de rollen: één bedient Copilot, de ander reviewt.
 
-Tijd: 5 minuten afbakenen, 45 minuten bouwen, 10 minuten controleren en de demo voorbereiden. Begin met een opdrachtkaart; eindig met één werkend onderdeel en bewijs.
+Tijd: 3 minuten afbakenen, 35 minuten bouwen, 7 minuten controleren en de demo voorbereiden. Begin met een opdrachtkaart; eindig met één werkend onderdeel en bewijs.
 
 | Basis | Opdracht | Bewijs |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Tijd: 5 minuten afbakenen, 45 minuten bouwen, 10 minuten controleren en de demo 
 | Skills | Vind op skills.sh een skill voor je werk, beoordeel en gebruik hem. Pas hem zo nodig aan; zelf schrijven is extra. | Collega bevestigt één resultaat en noemt één beperking. |
 | Shipper | Maak een kleine HTML-rapportage. Gebruik de UI-reviewskill en laat één wijziging controleren. Publiceren via Pages is extra. | Werkende lokale pagina, bevestigde reviewbevinding en test of controle. |
 
-## Verdieping
+## Extra keuzes
 
 Alleen als je basis werkt: een kleine read-only MCP-tool; RAG verbeteren met de bestaande `ex07_rag`-startcode; of een prompt-injection onderzoeken. Kies één kleine wijziging, geen compleet systeem.
 
