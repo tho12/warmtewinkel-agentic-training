@@ -167,3 +167,15 @@ ul.small li { font-size: 18px; margin-bottom: 6px; }
 .gcard em { font-style: normal; font-size: 13px; font-weight: 700; color: var(--mid); margin-top: auto; }
 .gcard.warn { background: #fbe9e6; }
 .statement.small { font-size: 26px; line-height: 1.35; margin-top: 22px; }
+
+/* ---- fase 9: productieroute, begrippen ---- */
+.flow-row.wrap { flex-wrap: wrap; row-gap: 10px; margin-top: 18px; }
+.flow-row .step small { display: block; font-size: 13px; font-weight: 400; color: var(--soft); margin-top: 2px; }
+.term { border-bottom: 1.5px dotted currentColor; cursor: help; }
+.dark .term, .card.dark .term { border-bottom-color: var(--lime); }
+.tip { position: absolute; z-index: 50; max-width: 340px; background: var(--dark); color: #fff; font-family: var(--body); font-size: 16px; line-height: 1.4; font-weight: 400; padding: 10px 14px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.25); pointer-events: none; text-transform: none; letter-spacing: 0; }
+.tip b { color: var(--lime); display: block; margin-bottom: 2px; }
+.gterms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px 22px; margin-top: 10px; }
+.gterm { font-size: 13px; line-height: 1.28; }
+.gterm b { font-family: var(--title); color: var(--dark); font-size: 15px; display: block; }
+.gterm span { color: var(--soft); }

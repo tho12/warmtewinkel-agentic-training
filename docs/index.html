@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261130c">
+<link rel="stylesheet" href="deck.css?v=20261130e">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-agentic-training/blob/main">
@@ -20,7 +20,7 @@
   <h1 style="margin-top:120px;max-width:1000px">Agentic Programming</h1>
   <p class="sub" style="font-size:26px">Van API-call tot productie, in één dag</p>
   <div style="margin-top:auto;display:flex;gap:10px"><span class="chip">LLM's</span><span class="chip">agents</span><span class="chip">best practices</span><span class="chip">gevaren</span><span class="chip">productie</span></div>
-  <div class="footer"><span>Pijltjes = navigeren · N = notities</span><span>Alle data in de oefeningen is verzonnen</span></div>
+  <div class="footer"><span>Pijltjes = navigeren · N = notities · stippellijn = uitleg</span><span>Alle data in de oefeningen is verzonnen</span></div>
   <aside class="notes">9:00 · blok 0. Welkom. Start direct met de wow-demo (volgende slide), uitleg komt daarna.</aside>
 </section>
 
@@ -248,7 +248,7 @@ uv run claim.py hello-world</pre>
     <div class="card">
       <h3>Budget: <span class="wval"></span> tokens</h3>
       <input type="range" min="40" max="170" step="5" value="110">
-      <p style="margin-top:12px">Het model onthoudt niets tussen calls. Jij stuurt de hele conversatie elke keer opnieuw mee. Past het niet, dan valt het oudste eruit.</p>
+      <p style="margin-top:12px">Het model onthoudt niets tussen calls. Jij stuurt de hele conversatie elke keer opnieuw mee. Te vol? Dan weigert de API; apps knippen het oudste weg of vatten samen.</p>
       <p style="margin-top:12px"><b>Kijk:</b> bij een klein budget weet de assistent niet meer welke ketels er waren.</p>
     </div>
   </div>
@@ -377,7 +377,7 @@ if problems:
     return {"error": problems}</pre>
     <div class="grid" style="gap:14px">
       <div class="card"><h3>Waarom</h3><p>Tekst is voor mensen; JSON is voor de volgende stap in je pipeline. Dit is waar LLM's sterk zijn: ongestructureerde tekst structureren.</p></div>
-      <div class="card danger"><h3>Model ≠ contract</h3><p>Ook in JSON-modus kan een veld ontbreken of een onbekende categorie terugkomen. Valideer, en bepaal wat je dan doet.</p></div>
+      <div class="card danger"><h3>Model ≠ contract</h3><p>JSON-modus garandeert geldige JSON, niet de juiste velden. Een strikt schema dwingt velden af, niet of de inhoud klopt. Valideer altijd.</p></div>
       <div class="card lime"><p><b>Oefening:</b> <a data-repo="exercises/ex02_api/02_classify.py" target="_blank">02_classify.py</a>: maak de TODO's af.</p></div>
     </div>
   </div>
@@ -412,6 +412,20 @@ if problems:
   </table>
   <p style="margin-top:14px"><b>Oefening:</b> <a data-repo="exercises/ex02_api/03_compare_models.py" target="_blank">03_compare_models.py</a>: klein vs. groot model. Kies, en onderbouw met een getal.</p>
   <aside class="notes">12 min incl. 03_compare_models.py. Vraag: is nauwkeurigheid tegen ónze labels hetzelfde als goed? Wie maakte die labels?</aside>
+</section>
+
+<section class="slide">
+  <div class="label">Uit de praktijk · Simon Willison, juli 2026</div>
+  <h2>Modelkeuze bínnen de agent</h2>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
+    <div class="card"><p>Simon Willison liet het grootste deel van sqlite-utils 4.0rc2 schrijven door een duur topmodel, voor ongeveer $149. Om tokens te sparen gaf hij één extra instructie: laat simpel programmeerwerk over aan een goedkoper model in een subagent, en houd ontwerp en review bij het sterke model.</p></div>
+    <div class="grid" style="gap:14px">
+      <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Fable in Claude Code, met de prompt: <i>&quot;For all coding tasks use your judgement to decide an appropriate lower power model and run that in a subagent&quot;</i>.</p></div>
+      <div class="card lime"><div class="label">De les</div><p>Modelkeuze is geen eenmalige beslissing. Ook binnen één taak kies je per stap: groot model voor ontwerp en review, klein model voor uitvoering.</p></div>
+    </div>
+  </div>
+  <p class="src">Bron: <a href="https://simonwillison.net/2026/Jul/5/sqlite-utils-fable/" target="_blank">Simon Willison, &quot;sqlite-utils 4.0rc2, mostly written by Claude Fable&quot; (5 juli 2026)</a></p>
+  <aside class="notes">2 min. Brug naar de kostencalculator (volgende slide): wat kost dit op schaal, en wat levert kiezen per stap op?</aside>
 </section>
 
 <section class="slide" id="cost">
@@ -451,19 +465,6 @@ if problems:
   </div>
   <p class="src">Rekenvoorbeeld met de prijzen en het scenario van de vorige slide. Kortingen verschillen per provider; Groq, OpenAI en Anthropic geven op batch 50%.</p>
   <aside class="notes">4 min. Zie sprekersscript. Laat eerst alles op 0 staan, dan één voor één aanzetten. Punt: de grootste winst zit vóór het model (deterministisch, kleiner model), niet in prompt-knutselen.</aside>
-</section>
-
-<section class="slide">
-  <div class="label">Goedkoper maken · tokens en skills</div>
-  <h2>Elke token telt, en vaak meer dan eens</h2>
-  <p class="lead">In een agent-loop gaat de hele context bij elke stap opnieuw mee. Wat je weglaat, bespaar je dus meerdere keren.</p>
-  <div class="grid g3 tight" style="margin-top:4px">
-    <div class="card"><h3>Prompt en context</h3><ul><li>Vaste systeemprompt vooraan, variabel deel achteraan: dan werkt <b>prompt caching</b> (herhaalde tokens vaak 50% of meer goedkoper)</li><li>Alleen relevante stukken meesturen (zoeken of RAG), niet alles</li><li>Weinig, maar goede voorbeelden</li></ul></div>
-    <div class="card"><h3>Output</h3><ul><li>Output-tokens kosten vaak 4 tot 8&times; zoveel als input</li><li>Vraag om JSON met labels, geen uitleg</li><li>Zet <code>max_tokens</code></li><li>Cache resultaten: hetzelfde ticket nooit twee keer</li></ul></div>
-    <div class="card dark"><h3>Agents en skills</h3><ul><li>Maximum aan stappen</li><li>Tools geven compacte resultaten (<code>LIMIT</code>, alleen nodige kolommen)</li><li>Zoekwerk naar een subagent met een klein model</li><li>Skills laden pas als ze nodig zijn: alleen naam en beschrijving (&plusmn;100 tokens) staan altijd in de context</li><li>Houd AGENTS.md kort: die betaal je elke sessie</li></ul></div>
-  </div>
-  <div class="danger-banner"><b>&#9888; Gevaar</b><span>Te zuinig is ook duur: een te klein model dat fout zit, kost meer dan het verschil in tokens. Bespaar pas als je evals laten zien dat de kwaliteit gelijk blijft.</span></div>
-  <aside class="notes">4 min. Zie sprekersscript. Koppel terug aan Simon Willison (subagent met goedkoper model) en aan skills in blok 4.</aside>
 </section>
 
 <section class="slide">
@@ -509,20 +510,6 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
   <aside class="notes">3 min. Echt voorbeeld: deze training draaide eerst op GitHub Models, opgeheven per 30 juli 2026. Gevaren-moment blok 2.</aside>
 </section>
 
-<section class="slide">
-  <div class="label">Uit de praktijk · Simon Willison, juli 2026</div>
-  <h2>Modelkeuze bínnen de agent</h2>
-  <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
-    <div class="card"><p>Simon Willison liet het grootste deel van sqlite-utils 4.0rc2 schrijven door een duur topmodel, voor ongeveer $149. Om tokens te sparen gaf hij één extra instructie: laat simpel programmeerwerk over aan een goedkoper model in een subagent, en houd ontwerp en review bij het sterke model.</p></div>
-    <div class="grid" style="gap:14px">
-      <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Fable in Claude Code, met de prompt: <i>&quot;For all coding tasks use your judgement to decide an appropriate lower power model and run that in a subagent&quot;</i>.</p></div>
-      <div class="card lime"><div class="label">De les</div><p>Modelkeuze is geen eenmalige beslissing. Ook binnen één taak kies je per stap: groot model voor ontwerp en review, klein model voor uitvoering.</p></div>
-    </div>
-  </div>
-  <p class="src">Bron: <a href="https://simonwillison.net/2026/Jul/5/sqlite-utils-fable/" target="_blank">Simon Willison, &quot;sqlite-utils 4.0rc2, mostly written by Claude Fable&quot; (5 juli 2026)</a></p>
-  <aside class="notes">2 min. Brug naar de kostencalculator: wat als je dit op schaal doet?</aside>
-</section>
-
 <section class="slide lime">
   <div class="label">Wat betekent dit voor jou? · blok 2</div>
   <h2>Van de training naar je werk</h2>
@@ -539,8 +526,8 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
 <section class="slide dark">
   <div class="chapter-num">3</div>
   <h1>Bouw je eigen agent</h1>
-  <p class="sub">Een agent is een LLM met tools in een loop. En soms betekent goed gedrag: níet antwoorden.</p>
-  <aside class="notes">11:10 · blok 3, 60 min. Compacte oefening: doel is het mechanisme zien, niet een perfecte agent bouwen.</aside>
+  <p class="sub">Een agent is een LLM met tools in een loop. En soms betekent goed gedrag: níet antwoorden. Daarna: RAG, antwoorden uit je eigen documenten.</p>
+  <aside class="notes">11:10 · blok 3, 70 min (incl. 12 min RAG). Compacte oefening: doel is het mechanisme zien, niet een perfecte agent bouwen.</aside>
 </section>
 
 <section class="slide" id="agentloop">
@@ -653,6 +640,18 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 </section>
 
 <section class="slide">
+  <div class="label">Toen vs. nu</div>
+  <h2>Agents</h2>
+  <div class="then-now" style="margin-top:30px">
+    <div><div class="yr">2023</div><h3>AutoGPT-hype</h3><p>Agents in eindeloze loops, zonder grenzen of metingen.</p></div>
+    <div><div class="yr">2025</div><h3>Coding agents in je IDE</h3><p>Plannen, bestanden lezen, commando's draaien, met jou erbij.</p></div>
+    <div><div class="yr">nu</div><h3>Uren zelfstandig</h3><p>Langere taken, op de achtergrond, met evals, checkpoints en grenzen als vangrail.</p></div>
+  </div>
+  <div class="danger-banner"><b>⚠ Gevaren</b><span>Te veel rechten · eindeloze loops · injection via gelezen data · kosten die oplopen per iteratie</span></div>
+  <aside class="notes">2 min. Toen vs nu + gevaren blok 3. Sluit het agent-deel af; daarna RAG.</aside>
+</section>
+
+<section class="slide">
   <div class="label">RAG · retrieval-augmented generation</div>
   <h2>Laat het model antwoorden uit jullie eigen documenten</h2>
   <p class="lead">Het model kent jullie handleidingen, contracten en FAQ niet, en vult gaten liever op dan dat het zwijgt. RAG zoekt eerst de relevante stukken op en geeft die mee in de prompt.</p>
@@ -728,23 +727,11 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="label">Wat betekent dit voor jou? · blok 3</div>
   <h2>Van de training naar je werk</h2>
   <div class="grid g3" style="margin-top:22px">
-    <div class="card" style="background:var(--white)"><h3>AI-consultant</h3><p>Vraagt een klant om 'een agent'? Ontwerp eerst de grenzen, de rechten en de evals. Vaak is een vaste workflow met één LLM-stap genoeg, en goedkoper.</p></div>
-    <div class="card" style="background:var(--white)"><h3>Data engineer</h3><p>Agents op data: read-only verbinding, de query zichtbaar, max-iteraties, en traces zonder gevoelige inhoud.</p></div>
-    <div class="card" style="background:var(--white)"><h3>Data scientist</h3><p>Evals zijn een testset met een metriek, inclusief moeilijke gevallen. Meet gedrag (deed hij iets wat niet mocht?), niet alleen de output.</p></div>
+    <div class="card" style="background:var(--white)"><h3>AI-consultant</h3><p>Vraagt een klant om 'een agent'? Ontwerp eerst de grenzen, de rechten en de evals. Vaak is een vaste workflow met één LLM-stap genoeg. En &lsquo;chat met onze documenten&rsquo; is RAG: begin bij de rechten en de bronnen.</p></div>
+    <div class="card" style="background:var(--white)"><h3>Data engineer</h3><p>Agents op data: read-only verbinding, de query zichtbaar, max-iteraties, traces zonder gevoelige inhoud. Bij RAG: de index is een pipeline met versheid en toegangsrechten.</p></div>
+    <div class="card" style="background:var(--white)"><h3>Data scientist</h3><p>Evals zijn een testset met een metriek, inclusief moeilijke gevallen. Meet gedrag (deed hij iets wat niet mocht?), niet alleen de output. Bij RAG: zoeken (recall@k) en antwoord apart.</p></div>
   </div>
-  <aside class="notes">2 min. Vraag één deelnemer per rol: herken je dit? Wat zou jij maandag anders doen?</aside>
-</section>
-
-<section class="slide">
-  <div class="label">Toen vs. nu</div>
-  <h2>Agents</h2>
-  <div class="then-now" style="margin-top:30px">
-    <div><div class="yr">2023</div><h3>AutoGPT-hype</h3><p>Agents in eindeloze loops, zonder grenzen of metingen.</p></div>
-    <div><div class="yr">2025</div><h3>Coding agents in je IDE</h3><p>Plannen, bestanden lezen, commando's draaien, met jou erbij.</p></div>
-    <div><div class="yr">nu</div><h3>Uren zelfstandig</h3><p>Langere taken, op de achtergrond, met evals, checkpoints en grenzen als vangrail.</p></div>
-  </div>
-  <div class="danger-banner"><b>⚠ Gevaren</b><span>Te veel rechten · eindeloze loops · injection via gelezen data · kosten die oplopen per iteratie</span></div>
-  <aside class="notes">2 min. Toen vs nu + gevaren blok 3. Brug naar de lunch: na de lunch gaan we bouwen mét een agent.</aside>
+  <aside class="notes">2 min. Vraag één deelnemer per rol: herken je dit? Wat zou jij maandag anders doen? Brug naar de lunch: daarna gaan we bouwen mét een agent.</aside>
 </section>
 
 <!-- ============================== 4. OPDRACHT ============================== -->
@@ -910,6 +897,19 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <aside class="notes">5 min. Toen vs nu + gevaren blok 4. Supply chain: een MCP-server of skill draait met jouw rechten.</aside>
 </section>
 
+<section class="slide">
+  <div class="label">Goedkoper met agents · tokens, context en skills</div>
+  <h2>Elke token telt, en vaak meer dan eens</h2>
+  <p class="lead">In een agent-loop gaat de hele context bij elke stap opnieuw mee. Wat je weglaat, bespaar je dus meerdere keren.</p>
+  <div class="grid g3 tight" style="margin-top:4px">
+    <div class="card"><h3>Prompt en context</h3><ul><li>Vaste systeemprompt vooraan, variabel deel achteraan: dan werkt <b>prompt caching</b> (herhaalde tokens vaak 50% of meer goedkoper)</li><li>Alleen relevante stukken meesturen (zoeken of RAG), niet alles</li><li>Weinig, maar goede voorbeelden</li></ul></div>
+    <div class="card"><h3>Output</h3><ul><li>Output-tokens kosten vaak 4 tot 8&times; zoveel als input</li><li>Vraag om JSON met labels, geen uitleg</li><li>Zet <code>max_tokens</code></li><li>Redeneermodellen denken eerst in tokens die je als output betaalt: zet de <em>reasoning effort</em> laag bij simpele taken</li><li>Cache resultaten: hetzelfde ticket nooit twee keer</li></ul></div>
+    <div class="card dark"><h3>Agents en skills</h3><ul><li>Maximum aan stappen</li><li>Tools geven compacte resultaten (<code>LIMIT</code>, alleen nodige kolommen)</li><li>Zoekwerk naar een subagent met een klein model</li><li>Skills laden pas als ze nodig zijn: alleen naam en beschrijving (&plusmn;100 tokens) staan altijd in de context</li><li>Houd AGENTS.md kort: die betaal je elke sessie</li></ul></div>
+  </div>
+  <div class="danger-banner"><b>&#9888; Gevaar</b><span>Te zuinig is ook duur: een te klein model dat fout zit, kost meer dan het verschil in tokens. Bespaar pas als je evals laten zien dat de kwaliteit gelijk blijft.</span></div>
+  <aside class="notes">4 min. Zie sprekersscript. Hoort bij blok 4: nu kennen ze skills, subagents en AGENTS.md. Koppel terug aan de besparingsslide van blok 2 en aan Simon Willison (subagent met goedkoper model).</aside>
+</section>
+
 <section class="slide lime">
   <div class="label">Wat betekent dit voor jou? · blok 4</div>
   <h2>Van de training naar je werk</h2>
@@ -952,7 +952,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="label">Uit de praktijk · Robin Moffatt, maart 2026</div>
   <h2>Alles groen, en toch fout</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
-    <div class="card"><p>Robin Moffatt liet een agent in één keer een dbt-project bouwen op een open API: staging, dimensies en feiten, SCD2-snapshots, tests en documentatie. Resultaat: 0 fouten en 38 geslaagde tests. Maar de loader liep tegen een stille limiet van de API aan en laadde 1.493 van de ±5.458 meetstations. Ook vielen er kolommen weg en ontbraken velden in de change tracking. Hij vond het pas bij review: feiten zonder bijbehorende dimensie.</p></div>
+    <div class="card"><p>Robin Moffatt liet een agent in één keer een dbt-project bouwen op een open API: een compleet datamodel van ruwe data tot rapportagetabellen, met historie, tests en documentatie. Resultaat: 0 fouten en 38 geslaagde tests. Maar de loader liep tegen een stille limiet van de API aan en laadde 1.493 van de ±5.458 meetstations. Ook vielen er kolommen weg en ontbraken velden in de change tracking. Hij vond het pas bij review: metingen zonder bijbehorend meetstation.</p></div>
     <div class="grid" style="gap:14px">
       <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Code met Opus 4.6, plus de dbt-agent-skills van dbt Labs. Eén uitgebreide prompt, met de opdracht <code>dbt build</code> te draaien en fouten te herstellen tot het slaagde.</p></div>
       <div class="card lime"><div class="label">De les</div><p>"Wrong is worse than absent." Een data engineer mét AI is beter dan zonder, maar laat een agent nooit in één keer een project opleveren zonder aansluitcontrole. En volgens hem: de prompt en de skills doen er meer toe dan het model.</p></div>
@@ -1007,35 +1007,18 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <aside class="notes">15:55 · blok 8, 35 min.</aside>
 </section>
 
-<section class="slide" id="prodcheck">
-  <div class="label">De checklist · vink af voor je eigen project</div>
-  <h2>Van demo naar productie</h2>
-  <p class="lead">Zes dingen die geregeld moeten zijn voordat iets met een LLM erin echt draait. Vink af wat jouw sprint-project al heeft.</p>
-  <div class="grid g3 tight" style="margin-top:4px">
-    <label class="card check"><input type="checkbox"><h3>Werkwijze</h3><p>Branch → PR → review door een mens → CI → merge. Agents openen PR's; ze mergen niet zelf.</p></label>
-    <label class="card check"><input type="checkbox"><h3>Kwaliteit</h3><p>Tests én evals in CI, inclusief moeilijke gevallen. Opnieuw bij elke model- of promptwijziging.</p></label>
-    <label class="card check"><input type="checkbox"><h3>Guardrails in twee lagen</h3><p>Agentgedrag én technische begrenzing: minste rechten, secrets in een vault, validatie.</p></label>
-    <label class="card check"><input type="checkbox"><h3>Traces</h3><p>Wat je nodig hebt om te debuggen (tool, stap, tokens, latency, kosten); gevoelige inhoud afgeschermd.</p></label>
-    <label class="card check"><input type="checkbox"><h3>Kosten</h3><p>Budgetten en alerts. Het kleinste model dat goed genoeg is.</p></label>
-    <label class="card check"><input type="checkbox"><h3>Governance</h3><p>Welke data naar welke provider? Bewaren en trainen zijn aparte vragen. AVG, EU AI Act, eigenaar.</p></label>
-  </div>
-  <p class="score" style="margin-top:auto;font-weight:700;color:var(--mid)"></p>
-  <aside class="notes">10-13 min. Uitleg per kaart, daarna vinkt iedereen op de eigen laptop af wat voor het sprint-project al geregeld is. Wat niet aangevinkt is, wordt de top-3 bij de eindcheck.</aside>
-</section>
-
 <section class="slide">
-  <div class="label">Ontwerp · vóór je bouwt</div>
-  <h2>Waar een goede implementatie over heeft nagedacht</h2>
-  <p class="lead">De checklist ging over hoe je het veilig live zet. Deze vragen stel je eerder: ze bepalen of de oplossing überhaupt goed is.</p>
-  <div class="grid g3 tight" style="margin-top:4px">
-    <div class="card"><h3>Doel en maat</h3><p>Welk probleem, voor wie? Wat is &lsquo;goed&rsquo;, in een getal? Hoe gaat het nu, zonder AI?</p></div>
-    <div class="card"><h3>Is een LLM nodig?</h3><p>Welk deel kan deterministisch (regels, SQL)? Het LLM doet alleen wat echt taal of oordeel vraagt.</p></div>
-    <div class="card"><h3>Kwaliteit</h3><p>Een eval-set met moeilijke gevallen. Wat gebeurt er bij twijfel: weigeren, doorverwijzen, een mens?</p></div>
-    <div class="card"><h3>Kosten en snelheid</h3><p>Budget per call en per maand, maximale wachttijd. Wat als de provider plat ligt of de limiet op is?</p></div>
-    <div class="card"><h3>Veiligheid en data</h3><p>Welke data naar welke provider? Minste rechten, injectie, toegangsrechten per gebruiker.</p></div>
-    <div class="card dark"><h3>Beheer en gebruiker</h3><p>Model en prompt met versie; evals opnieuw bij elke wissel. Traces, feedback, en bronnen en onzekerheid zichtbaar voor de gebruiker.</p></div>
+  <div class="label">Eerst de basis · ook zonder AI</div>
+  <h2>Zo komt code normaal in productie</h2>
+  <p class="lead">Nog nooit in een productieteam gewerkt? Dit is de route waar elke wijziging doorheen gaat, of een mens of een agent hem schreef.</p>
+  <div class="flow-row wrap"><div class="step">Branch<small>je eigen kopie</small></div><i>&rarr;</i><div class="step">Commit<small>vastgelegd, terug te draaien</small></div><i>&rarr;</i><div class="step">Pull request<small>voorstel + diff</small></div><i>&rarr;</i><div class="step">Review<small>een mens leest mee</small></div><i>&rarr;</i><div class="step">CI<small>tests draaien automatisch</small></div><i>&rarr;</i><div class="step">Merge<small>naar de hoofdlijn</small></div><i>&rarr;</i><div class="step hl">Deploy<small>dev &rarr; test &rarr; productie</small></div></div>
+  <div class="grid g3 tight" style="margin-top:22px">
+    <div class="card"><h3>Omgevingen</h3><p>Dev, test en productie. Je faalt eerst waar het niets kost. Bij data: een kopie of een branch van de data.</p></div>
+    <div class="card"><h3>Secrets</h3><p>Wachtwoorden en API-keys staan nooit in code, maar in een vault of als secret in GitHub. Vanochtend: <code>.env</code> + <code>.gitignore</code>.</p></div>
+    <div class="card"><h3>Monitoring</h3><p>Na livegang wil je zien wat het systeem doet, wat het kost en wanneer het faalt. Bij LLM's heet een vastgelegd verloop een <em>trace</em>.</p></div>
   </div>
-  <aside class="notes">5 min. Zie sprekersscript. Laat iedereen voor het eigen sprint-project de zwakste van de zes kiezen.</aside>
+  <div class="statement small" style="font-size:24px">Wat verandert er met AI? De route blijft. Er komen <em>evals in CI</em> bij, en een agent opent pull requests maar merget niet zelf.</div>
+  <aside class="notes">4 min. Voor wie nog niet in productie werkte. Laat het scoreboard (volgende slide) zien als deze route in het klein. Vraag de ervaren deelnemers om één voorbeeld van een wijziging die via deze route werd tegengehouden.</aside>
 </section>
 
 <section class="slide">
@@ -1055,6 +1038,37 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card"><h3>Wat zou je toevoegen?</h3><p>Tests op de telling (staan erin), monitoring, een mens die claims steekproefsgewijs checkt.</p></div>
   </div>
   <aside class="notes">3 min. Voorbeeld uit de zaal: wat gaat goed, wat kan misgaan? Wie het scoreboard hackte (en uitlegde), mag het hier vertellen.</aside>
+</section>
+
+<section class="slide">
+  <div class="label">Ontwerp · vóór je bouwt</div>
+  <h2>Waar een goede implementatie over heeft nagedacht</h2>
+  <p class="lead">Vóór je bouwt: deze zes vragen bepalen of de oplossing überhaupt goed is. De checklist hierna gaat over hoe je hem veilig live zet.</p>
+  <div class="grid g3 tight" style="margin-top:4px">
+    <div class="card"><h3>Doel en maat</h3><p>Welk probleem, voor wie? Wat is &lsquo;goed&rsquo;, in een getal? Hoe gaat het nu, zonder AI?</p></div>
+    <div class="card"><h3>Is een LLM nodig?</h3><p>Welk deel kan deterministisch (regels, SQL)? Het LLM doet alleen wat echt taal of oordeel vraagt.</p></div>
+    <div class="card"><h3>Kwaliteit</h3><p>Een eval-set met moeilijke gevallen. Wat gebeurt er bij twijfel: weigeren, doorverwijzen, een mens?</p></div>
+    <div class="card"><h3>Kosten en snelheid</h3><p>Budget per call en per maand, maximale wachttijd. Wat als de provider plat ligt of de limiet op is?</p></div>
+    <div class="card"><h3>Veiligheid en data</h3><p>Welke data naar welke provider? Minste rechten, injectie, toegangsrechten per gebruiker.</p></div>
+    <div class="card dark"><h3>Beheer en gebruiker</h3><p>Model en prompt met versie; evals opnieuw bij elke wissel. Traces, feedback, en bronnen en onzekerheid zichtbaar voor de gebruiker.</p></div>
+  </div>
+  <aside class="notes">5 min. Zie sprekersscript. Laat iedereen voor het eigen sprint-project de zwakste van de zes kiezen.</aside>
+</section>
+
+<section class="slide" id="prodcheck">
+  <div class="label">De checklist · vink af voor je eigen project</div>
+  <h2>Van demo naar productie</h2>
+  <p class="lead">Zes dingen die geregeld moeten zijn voordat iets met een LLM erin echt draait. Vink af wat jouw sprint-project al heeft.</p>
+  <div class="grid g3 tight" style="margin-top:4px">
+    <label class="card check"><input type="checkbox"><h3>Werkwijze</h3><p>Branch → PR → review door een mens → CI → merge. Agents openen PR's; ze mergen niet zelf.</p></label>
+    <label class="card check"><input type="checkbox"><h3>Kwaliteit</h3><p>Tests én evals in CI, inclusief moeilijke gevallen. Opnieuw bij elke model- of promptwijziging.</p></label>
+    <label class="card check"><input type="checkbox"><h3>Guardrails in twee lagen</h3><p>Agentgedrag én technische begrenzing: minste rechten, secrets in een vault, validatie.</p></label>
+    <label class="card check"><input type="checkbox"><h3>Traces</h3><p>Wat je nodig hebt om te debuggen (tool, stap, tokens, latency, kosten); gevoelige inhoud afgeschermd.</p></label>
+    <label class="card check"><input type="checkbox"><h3>Kosten</h3><p>Budgetten en alerts. Het kleinste model dat goed genoeg is.</p></label>
+    <label class="card check"><input type="checkbox"><h3>Governance</h3><p>Welke data naar welke provider? Bewaren en trainen zijn aparte vragen. AVG, EU AI Act, eigenaar.</p></label>
+  </div>
+  <p class="score" style="margin-top:auto;font-weight:700;color:var(--mid)"></p>
+  <aside class="notes">10-13 min. Uitleg per kaart, daarna vinkt iedereen op de eigen laptop af wat voor het sprint-project al geregeld is. Wat niet aangevinkt is, wordt de top-3 bij de eindcheck.</aside>
 </section>
 
 <section class="slide">
@@ -1220,11 +1234,26 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <aside class="notes">Appendix. De enige slide die je volgend jaar moet bijwerken.</aside>
 </section>
 
+<section class="slide glossary-slide">
+  <div class="label">Appendix · begrippen 1/2</div>
+  <h2>Begrippen van vandaag <span style="font-size:18px;font-weight:400;color:var(--soft)">· stippellijn in het deck = uitleg bij hover</span></h2>
+    <div class="gterms"><div class="gterm"><b>API</b><span>Een manier waarop programma's met elkaar praten: jij stuurt een verzoek (JSON), je krijgt een antwoord terug.</span></div><div class="gterm"><b>API-key</b><span>Het wachtwoord van je programma bij een provider. Hoort nooit in code of in een commit.</span></div><div class="gterm"><b>Agent</b><span>Een LLM met tools in een loop: het model kiest een actie, jouw code voert die uit, het resultaat gaat terug, tot het klaar is.</span></div><div class="gterm"><b>AGENTS.md</b><span>Bestand met vaste projectregels dat een coding agent aan het begin van elke sessie leest.</span></div><div class="gterm"><b>Aansluitcontrole</b><span>Controle of een uitkomst klopt met de bron: aantallen, sommen, unieke sleutels.</span></div><div class="gterm"><b>Batch-API</b><span>Veel verzoeken tegelijk insturen en het antwoord later ophalen. Trager, maar vaak de helft goedkoper.</span></div><div class="gterm"><b>BM25</b><span>Klassiek zoekalgoritme dat teksten scoort op overeenkomende woorden, met extra gewicht voor zeldzame woorden.</span></div><div class="gterm"><b>Branch</b><span>Een eigen kopie van de code (of data) waarop je veilig kunt werken zonder de hoofdlijn te raken.</span></div><div class="gterm"><b>Cascade</b><span>Eerst een klein, goedkoop model; alleen bij twijfel of een mislukte controle door naar een groot model.</span></div><div class="gterm"><b>Chunk</b><span>Een stuk van een document. RAG knipt documenten in chunks zodat alleen de relevante stukken in de prompt komen.</span></div><div class="gterm"><b>CI</b><span>Continuous integration: bij elke wijziging draaien automatisch de tests. Rood = niet mergen.</span></div><div class="gterm"><b>Commit</b><span>Een vastgelegde versie van je wijzigingen in git. Altijd terug te draaien.</span></div><div class="gterm"><b>Context window</b><span>Hoeveel tokens het model in één keer kan zien: prompt, geschiedenis en antwoord samen.</span></div><div class="gterm"><b>Context rot</b><span>Te veel of verouderde context maakt een agent slechter, niet beter.</span></div><div class="gterm"><b>Deterministisch</b><span>Altijd dezelfde uitkomst bij dezelfde invoer, zoals een regel, regex of SQL-query. Het tegenovergestelde van een LLM.</span></div><div class="gterm"><b>Diff</b><span>Het overzicht van wat er in een wijziging precies veranderd is: welke regels erbij en eraf.</span></div><div class="gterm"><b>Drift</b><span>Kwaliteit die langzaam verandert, bijvoorbeeld omdat de data of het model verandert.</span></div><div class="gterm"><b>Embedding</b><span>Tekst omgezet in een reeks getallen. Teksten met een vergelijkbare betekenis liggen dicht bij elkaar.</span></div><div class="gterm"><b>Eval</b><span>Een test voor een LLM-systeem: vaste vragen met verwacht gedrag, inclusief moeilijke gevallen.</span></div><div class="gterm"><b>Fixture</b><span>Opgeslagen voorbeeldantwoord, zodat een oefening of test ook zonder internet werkt.</span></div><div class="gterm"><b>Function calling</b><span>Het model vraagt jouw code om een tool te draaien met bepaalde argumenten. Het voert zelf niets uit.</span></div><div class="gterm"><b>Gateway</b><span>Eén API waarachter veel modellen van verschillende makers zitten.</span></div><div class="gterm"><b>Gradient descent</b><span>Leren door elk gewicht steeds een klein stapje te verschuiven in de richting die de fout kleiner maakt.</span></div><div class="gterm"><b>Guardrail</b><span>Een vangrail: controle of begrenzing die voorkomt dat een fout schade doet.</span></div><div class="gterm"><b>Hallucinatie</b><span>Een overtuigend maar verzonnen antwoord.</span></div></div>
+  <aside class="notes">Naslag. Verwijs ernaar in de opening: niemand hoeft te doen alsof hij een woord kent.</aside>
+</section>
+
+<section class="slide glossary-slide">
+  <div class="label">Appendix · begrippen 2/2</div>
+  <h2>Begrippen van vandaag <span style="font-size:18px;font-weight:400;color:var(--soft)">· stippellijn in het deck = uitleg bij hover</span></h2>
+    <div class="gterms"><div class="gterm"><b>Latency</b><span>Wachttijd: hoe lang het duurt voor het antwoord er is.</span></div><div class="gterm"><b>LLM</b><span>Large language model: een neuraal netwerk dat steeds het volgende token voorspelt.</span></div><div class="gterm"><b>MCP</b><span>Model Context Protocol: open standaard om tools en databronnen aan een agent te koppelen.</span></div><div class="gterm"><b>Merge</b><span>Een goedgekeurde wijziging samenvoegen met de hoofdlijn.</span></div><div class="gterm"><b>Open-weight</b><span>De gewichten van het model zijn te downloaden: je kunt het zelf draaien.</span></div><div class="gterm"><b>Orakel</b><span>Een bekend-goede bron om uitkomsten mee te vergelijken, zoals een bestaande compiler of de brontabel.</span></div><div class="gterm"><b>Plan mode</b><span>De agent maakt eerst een plan zonder iets te wijzigen; jij keurt goed voor hij uitvoert.</span></div><div class="gterm"><b>Prompt caching</b><span>De provider onthoudt een vast begin van je prompt; herhaalde tokens zijn dan goedkoper.</span></div><div class="gterm"><b>Prompt injection</b><span>Verborgen instructies in gelezen tekst (ticket, document, webpagina) die het model probeert te volgen.</span></div><div class="gterm"><b>Pull request</b><span>Voorstel om een branch samen te voegen. Hier vindt de review plaats.</span></div><div class="gterm"><b>RAG</b><span>Retrieval-augmented generation: eerst relevante stukken opzoeken, die meegeven in de prompt, antwoorden met bron.</span></div><div class="gterm"><b>Rate limit</b><span>Maximum aantal verzoeken of tokens per minuut of dag bij een provider.</span></div><div class="gterm"><b>recall@3</b><span>Bij hoeveel van de testvragen staat het juiste stuk in de top 3 van de zoekresultaten?</span></div><div class="gterm"><b>Retry</b><span>Een mislukt verzoek na even wachten opnieuw proberen.</span></div><div class="gterm"><b>Sandbox</b><span>Afgeschermde omgeving waarin een agent niets kan beschadigen buiten die omgeving.</span></div><div class="gterm"><b>Secret</b><span>Een wachtwoord of key die je beheert buiten de code, bijvoorbeeld in een vault of als GitHub-secret.</span></div><div class="gterm"><b>Skill</b><span>Map met instructies (SKILL.md) en eventueel scripts die een agent pas laadt als hij relevant is.</span></div><div class="gterm"><b>Structured output</b><span>Het model antwoordt in een vast formaat, meestal JSON, zodat code het kan verwerken.</span></div><div class="gterm"><b>Subagent</b><span>Een agent die een deeltaak doet in een eigen, schone context, eventueel met een kleiner model.</span></div><div class="gterm"><b>Sycofantie</b><span>Het model geeft je gelijk omdat dat waarschijnlijk is, niet omdat je gelijk hebt.</span></div><div class="gterm"><b>Temperature</b><span>Hoe willekeurig het model kiest. Laag = voorspelbaar, hoog = gevarieerder en vaker onzin.</span></div><div class="gterm"><b>Token</b><span>Het stukje tekst waarmee een model rekent: een woord of deel van een woord. Je betaalt per token.</span></div><div class="gterm"><b>Trace</b><span>Vastgelegd verloop van een agent: welke stappen, welke tool calls, hoeveel tokens en tijd.</span></div><div class="gterm"><b>Vault</b><span>Beveiligde opslag voor secrets.</span></div><div class="gterm"><b>Vendor lock-in</b><span>Zo afhankelijk van één leverancier dat overstappen duur wordt.</span></div></div>
+  <aside class="notes">Naslag. Verwijs ernaar in de opening: niemand hoeft te doen alsof hij een woord kent.</aside>
+</section>
+
 </div></div>
 <div id="groupmeter" title="Basisset compleet">Basisset <b>0 / 7</b></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261130c"></script>
-<script src="deck.js?v=20261130c"></script>
+<script src="faq.js?v=20261130e"></script>
+<script src="glossary.js?v=20261130e"></script>
+<script src="deck.js?v=20261130e"></script>
 </body>
 </html>

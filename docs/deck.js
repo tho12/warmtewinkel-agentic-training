@@ -379,3 +379,43 @@ show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   el.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => { input.value = b.dataset.q; render(); }));
   render();
 })();
+
+// ---------- Begrippen: stippellijn + uitleg bij eerste gebruik per slide ----------
+(function () {
+  const terms = window.WW_TERMS; if (!terms) return;
+  const res = terms.map((t) => ({...t, rx: new RegExp(`(^|[^\\p{L}\\p{N}@.])(${t.re})(?![\\p{L}\\p{N}])`, "iu")}));
+  const SKIP = "code, pre, a, button, h1, h2, h3, .label, .notes, .chapter-num, script, style, svg, input, textarea, .term, .gterms, .tip, .hits, .bars, label, .statement";
+  const seen = {}; // per begrip hoogstens op de eerste 3 slides waar het voorkomt
+  document.querySelectorAll(".slide:not(.glossary-slide)").forEach((slide) => {
+    const used = new Set(); let count = 0;
+    const walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.parentElement.closest(SKIP) || !n.nodeValue.trim()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+    });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (let node of nodes) {
+      for (const t of res) {
+        if (count >= 6) break;
+        if (used.has(t.term) || (seen[t.term] || 0) >= 3) continue;
+        const m = t.rx.exec(node.nodeValue); if (!m) continue;
+        const start = m.index + m[1].length, word = m[2];
+        const after = node.splitText(start); const rest = after.splitText(word.length);
+        const span = document.createElement("span"); span.className = "term"; span.dataset.term = t.term; span.dataset.def = t.def;
+        span.textContent = word; after.replaceWith(span);
+        used.add(t.term); seen[t.term] = (seen[t.term] || 0) + 1; count++; node = rest;
+      }
+    }
+  });
+  let tip = null;
+  document.addEventListener("mouseover", (e) => {
+    const el = e.target.closest(".term"); if (!el) return;
+    const slide = el.closest(".slide"); tip && tip.remove();
+    tip = document.createElement("div"); tip.className = "tip";
+    tip.innerHTML = `<b>${el.dataset.term}</b>${el.dataset.def}`; slide.appendChild(tip);
+    const sr = slide.getBoundingClientRect(), r = el.getBoundingClientRect(), k = sr.width / slide.offsetWidth;
+    let x = (r.left - sr.left) / k, y = (r.bottom - sr.top) / k + 8;
+    x = Math.min(x, slide.offsetWidth - tip.offsetWidth - 20);
+    if (y + tip.offsetHeight > slide.offsetHeight - 10) y = (r.top - sr.top) / k - tip.offsetHeight - 8;
+    tip.style.left = `${Math.max(20, x)}px`; tip.style.top = `${y}px`;
+  });
+  document.addEventListener("mouseout", (e) => { if (e.target.closest(".term") && tip) { tip.remove(); tip = null; } });
+})();
