@@ -13,6 +13,13 @@ Het draaiboek staat apart. Dit bestand bevat alleen wat je in de repo moet doen.
 
 ## Proefrun (verplicht, op één gratis Groq-account)
 
+**Snelste route:** zet `GROQ_API_KEY` en `OPENROUTER_API_KEY` als repository-secret
+(*Settings → Secrets and variables → Actions*) en start *Actions → proefrun → Run workflow*.
+De samenvatting staat in de run; opnames voor de offline-modus staan in het artifact `proefrun-resultaten`.
+Lokaal kan ook: `bash trainer/proefrun.sh`.
+
+Handmatig, stap voor stap:
+
 Doel: weten of de gratis limieten (onder andere 200.000 tokens per dag) genoeg zijn, én offline-fixtures opnemen.
 
 ```bash
