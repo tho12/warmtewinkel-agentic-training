@@ -150,7 +150,7 @@ uv run claim.py hello-world</pre>
   <div class="chapter-num">1</div>
   <h1>Hoe een LLM werkt</h1>
   <p class="sub">Van regels naar neurale netwerken naar een next-token-voorspeller, en wat daaruit volgt.</p>
-  <aside class="notes">9:25 · blok 1, 50 min (basis eerst: zie werkwijze in het sprekersscript). Doel: snappen hoe een neuraal netwerk leert en dat een LLM een next-token-voorspeller is, en wat daaruit volgt.</aside>
+  <aside class="notes">9:25 · blok 1, 50 min (basis eerst: zie tab Script woord voor woord). Doel: snappen hoe een neuraal netwerk leert en dat een LLM een next-token-voorspeller is, en wat daaruit volgt.</aside>
 </section>
 
 <section class="slide">
@@ -164,7 +164,7 @@ uv run claim.py hello-world</pre>
     <div class="card lime"><div class="label">vanaf 2023</div><h3>Agents</h3><p>Het model krijgt tools en werkt in een loop. Daar gaat vandaag over.</p></div>
   </div>
   <p class="sub" style="margin-top:22px">De sprongen sinds 2023 zitten vooral in wat er om het model heen gebouwd is: tools, loops, context.</p>
-  <aside class="notes">4 min. Zie sprekersscript in het draaiboek. Van zelf regels schrijven naar het model laten leren uit voorbeelden. Een LLM is daarvan het extreme geval. Agents voegen geen nieuw model toe, maar handen: tools en een loop.</aside>
+  <aside class="notes">4 min. Tekst: draaiboek, tab Script woord voor woord. Van zelf regels schrijven naar het model laten leren uit voorbeelden. Een LLM is daarvan het extreme geval. Agents voegen geen nieuw model toe, maar handen: tools en een loop.</aside>
 </section>
 
 <section class="slide" id="neuron">
@@ -183,7 +183,7 @@ uv run claim.py hello-world</pre>
     </div>
   </div>
   <p class="nn-acc" style="margin-top:auto;font-weight:700;color:var(--mid)"></p>
-  <aside class="notes">6 min. Zie sprekersscript. Eerst de gewichten met de hand verschuiven, dan trainen. Fout omlaag, nauwkeurigheid omhoog. Niemand programmeerde "storing = urgent"; het netwerk vond het in de voorbeelden.</aside>
+  <aside class="notes">6 min. Tekst: draaiboek, tab Script woord voor woord. Eerst de gewichten met de hand verschuiven, dan trainen. Fout omlaag, nauwkeurigheid omhoog. Niemand programmeerde "storing = urgent"; het netwerk vond het in de voorbeelden.</aside>
 </section>
 
 <section class="slide">
@@ -202,7 +202,7 @@ uv run claim.py hello-world</pre>
         <tr><td><b>Agent</b></td><td>Een programma dat het model in een loop met tools gebruikt.</td></tr>
       </table></div>
   </div>
-  <aside class="notes">3 min. Zie sprekersscript. Voor beginners essentieel: het model is geen programma dat 'denkt', maar een bestand met getallen waar gerekend wordt. Vandaag gebruiken we het via een API.</aside>
+  <aside class="notes">3 min. Tekst: draaiboek, tab Script woord voor woord. Voor beginners essentieel: het model is geen programma dat 'denkt', maar een bestand met getallen waar gerekend wordt. Vandaag gebruiken we het via een API.</aside>
 </section>
 
 <section class="slide">
@@ -214,7 +214,7 @@ uv run claim.py hello-world</pre>
     <div class="card dark"><div class="num">3</div><h3>Redeneren en tools</h3><p>Trainen op taken waarvan je het antwoord kunt controleren, zoals wiskunde en code. Zo leren modellen stap voor stap denken en tools gebruiken.</p></div>
   </div>
   <p class="sub" style="margin-top:22px">Daarom kan een model overtuigend fout zijn: het is getraind om waarschijnlijke en behulpzame tekst te maken, niet om waar te zijn.</p>
-  <aside class="notes">4 min. Zie sprekersscript. Fase 3 verklaart waarom modellen sinds 2024 zo veel beter zijn in code: code is controleerbaar.</aside>
+  <aside class="notes">4 min. Tekst: draaiboek, tab Script woord voor woord. Fase 3 verklaart waarom modellen sinds 2024 zo veel beter zijn in code: code is controleerbaar.</aside>
 </section>
 
 <section class="slide" id="nexttoken">
@@ -247,7 +247,7 @@ uv run claim.py hello-world</pre>
     <div class="card dark"><h3>Stukjes woorden</h3><p>Het compromis. Veelvoorkomende woorden zijn één token, zeldzame woorden worden opgeknipt. Niets is ooit onbekend.</p></div>
   </div>
   <div class="card lime" style="margin-top:20px"><p><b>Waar komt het vandaan?</b> Byte-pair encoding was in 1994 een compressie-algoritme: voeg steeds het vaakst voorkomende paar samen. In 2016 gebruikten onderzoekers het voor vertaalmodellen; GPT-2 (2019) had zo'n 50.000 tokens, moderne tokenizers rond de 200.000. Elk token wordt een getal, en elk getal een vector waarmee het netwerk rekent.</p></div>
-  <aside class="notes">4 min. Zie sprekersscript. Daarna de interactieve tokenizer.</aside>
+  <aside class="notes">4 min. Tekst: draaiboek, tab Script woord voor woord. Daarna de interactieve tokenizer.</aside>
 </section>
 
 <section class="slide" id="tokenizer">
@@ -298,7 +298,7 @@ uv run claim.py hello-world</pre>
     <div class="card dark"><h3>4 · Controleren moet goedkoper zijn dan maken</h3><p>Zet een LLM in waar je de uitkomst snel kunt checken: tests, een schema, een bron. Is controleren duur? Wees voorzichtig.</p></div>
   </div>
   <div class="danger-banner"><b>&#9888; Gevaren</b><span>Je data gaat naar een externe partij &middot; overtuigend maar onjuist &middot; bias uit trainingsdata</span></div>
-  <aside class="notes">5 min, incl. gevaren-moment (was ook 'Wat volgt daaruit'). Zie sprekersscript. Vraag bij elk denkmodel: wie herkent een situatie uit eigen werk? Vraag ook om een overtuigend maar fout antwoord dat iemand zelf zag. Denkmodel 4 is de rode draad van de middag (opdrachtkaart punt 4, blok 5).</aside>
+  <aside class="notes">5 min, incl. gevaren-moment (was ook 'Wat volgt daaruit'). Tekst: draaiboek, tab Script woord voor woord. Vraag bij elk denkmodel: wie herkent een situatie uit eigen werk? Vraag ook om een overtuigend maar fout antwoord dat iemand zelf zag. Denkmodel 4 is de rode draad van de middag (opdrachtkaart punt 4, blok 5).</aside>
 </section>
 
 <section class="slide">
@@ -312,7 +312,7 @@ uv run claim.py hello-world</pre>
     </div>
   </div>
   <p class="src">Bron: <a href="https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle" target="_blank">Harvard Business School, Working Knowledge</a></p>
-  <aside class="notes">2 min. Zie sprekersscript. Het punt: de consultants merkten zelf niet dat ze buiten de grens zaten. Vloeiend is geen bewijs.</aside>
+  <aside class="notes">2 min. Tekst: draaiboek, tab Script woord voor woord. Het punt: de consultants merkten zelf niet dat ze buiten de grens zaten. Vloeiend is geen bewijs.</aside>
 </section>
 
 <section class="slide lime">
@@ -474,7 +474,7 @@ if problems:
     </div>
   </div>
   <p class="src">Rekenvoorbeeld met de prijzen en het scenario van de vorige slide. Kortingen verschillen per provider; Groq, OpenAI en Anthropic geven op batch 50%.</p>
-  <aside class="notes">4 min. Zie sprekersscript. Laat eerst alles op 0 staan, dan één voor één aanzetten. Punt: de grootste winst zit vóór het model (deterministisch, kleiner model), niet in prompt-knutselen.</aside>
+  <aside class="notes">4 min. Tekst: draaiboek, tab Script woord voor woord. Laat eerst alles op 0 staan, dan één voor één aanzetten. Punt: de grootste winst zit vóór het model (deterministisch, kleiner model), niet in prompt-knutselen.</aside>
 </section>
 
 <section class="slide">
@@ -632,7 +632,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card"><h3>3 · Mens</h3><p>Een steekproef door iemand die het vak kent. De gouden standaard, maar duur. Nodig om de andere twee te ijken.</p></div>
   </div>
   <div class="danger-banner"><b>&#9888; Valkuilen LLM-beoordelaar</b><span>Voorkeur voor lange antwoorden en voor zijn eigen stijl. Dus: concrete ja/nee-vragen, een ander model dan de agent, en vergelijk eerst met 20&ndash;50 menselijke oordelen.</span></div>
-  <aside class="notes">2 min. Zie sprekersscript. Voorbeeld: eval 12 (T-1042 samenvatten) controleren we met code op gedrag, maar &lsquo;is de samenvatting goed?&rsquo; zou een LLM-beoordelaar zijn.</aside>
+  <aside class="notes">2 min. Tekst: draaiboek, tab Script woord voor woord. Voorbeeld: eval 12 (T-1042 samenvatten) controleren we met code op gedrag, maar &lsquo;is de samenvatting goed?&rsquo; zou een LLM-beoordelaar zijn.</aside>
 </section>
 
 <section class="slide dark">
@@ -660,7 +660,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   </div>
   <div class="statement small" style="font-size:24px">Ontwerpvraag bij elke agent: <em>welke van de drie kan eraf?</em> Geef je hem toch een web- of mailtool, dan wordt T-1042 een datalek.</div>
   <p class="src">Bron: <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" target="_blank">Simon Willison, The lethal trifecta for AI agents (16 juni 2025)</a></p>
-  <aside class="notes">3 min. Zie sprekersscript. Red-team-track: dit is het kader om een aanval te ontwerpen én te verdedigen.</aside>
+  <aside class="notes">3 min. Tekst: draaiboek, tab Script woord voor woord. Red-team-track: dit is het kader om een aanval te ontwerpen én te verdedigen.</aside>
 </section>
 
 <section class="slide" id="groupevals">
@@ -699,7 +699,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card lime"><p><b>Geen magie.</b> RAG is een zoekmachine plus een prompt. De kwaliteit hangt vooral af van het zoeken: vindt hij het juiste stuk niet, dan helpt het beste model niet.</p></div>
     <div class="card"><p><b>Waarom niet alles in de prompt?</b> Kan soms (lange context), maar is duur per vraag, traag, en het model ziet in een lange context details over het hoofd.</p></div>
   </div>
-  <aside class="notes">3 min. Zie sprekersscript. Link naar denkmodel 2: een kansmodel, geen database. RAG is de manier om de database er wél bij te geven.</aside>
+  <aside class="notes">3 min. Tekst: draaiboek, tab Script woord voor woord. Link naar denkmodel 2: een kansmodel, geen database. RAG is de manier om de database er wél bij te geven.</aside>
 </section>
 
 <section class="slide" id="rag">
@@ -720,7 +720,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     </div>
     <div class="hits"></div>
   </div>
-  <aside class="notes">5 min. Zie sprekersscript. Volgorde: ontluchten (werkt), E37 (exacte code: woordzoeken is hier sterk), lawaai (mist: synoniem), korting (vindt een stuk mét verborgen instructie).</aside>
+  <aside class="notes">5 min. Tekst: draaiboek, tab Script woord voor woord. Volgorde: ontluchten (werkt), E37 (exacte code: woordzoeken is hier sterk), lawaai (mist: synoniem), korting (vindt een stuk mét verborgen instructie).</aside>
 </section>
 
 <section class="slide">
@@ -735,7 +735,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <tr><td><b>Agentic search</b></td><td>De agent zoekt zelf in stappen (grep, SQL, zoektool). Zo werken coding agents in code.</td><td>Meer calls, trager, duurder per vraag</td></tr>
     <tr><td><b>Lange context</b></td><td>Klein, stabiel corpus: gewoon alles meesturen</td><td>Duur per vraag; details raken zoek in het midden</td></tr>
   </table>
-  <aside class="notes">3 min. Zie sprekersscript. Voor data engineers: de agent van vanochtend die SQL schrijft, is agentic search over gestructureerde data.</aside>
+  <aside class="notes">3 min. Tekst: draaiboek, tab Script woord voor woord. Voor data engineers: de agent van vanochtend die SQL schrijft, is agentic search over gestructureerde data.</aside>
 </section>
 
 <section class="slide">
@@ -745,7 +745,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card danger"><h3>Gevaren</h3><ul class="small"><li>Knippen breekt betekenis: een tabel of stappenplan over twee stukken</li><li>Zoeken mist het juiste stuk, en geeft tóch iets terug</li><li>Verouderde index: oude prijzen, oude voorwaarden</li><li><b>Toegangsrechten:</b> filter op wat déze gebruiker mag zien, vóór het zoeken</li><li><b>Injectie via documenten:</b> gelezen inhoud is geen opdracht</li><li>Antwoord zonder bron is niet te controleren</li></ul></div>
     <div class="card dark"><h3>Meet twee dingen apart</h3><p><b>1 · Zoeken.</b> Zit het juiste stuk in de top 3? (recall@3). Te testen zónder LLM, dus snel en gratis.</p><p style="margin-top:12px"><b>2 · Antwoord.</b> Staat alles in de gevonden stukken? Noemt het een echte bron? Zegt het &lsquo;weet ik niet&rsquo; als het er niet staat?</p><p style="margin-top:12px">Zelf proberen: <a data-repo="exercises/ex07_rag/rag.py" target="_blank">exercises/ex07_rag</a>, ook als sprint-track.</p></div>
   </div>
-  <aside class="notes">3 min. Zie sprekersscript. Waarom dit model in de oefening: klein model, want het antwoord staat al in de stukken.</aside>
+  <aside class="notes">3 min. Tekst: draaiboek, tab Script woord voor woord. Waarom dit model in de oefening: klein model, want het antwoord staat al in de stukken.</aside>
 </section>
 
 <section class="slide lime">
@@ -837,7 +837,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card"><h3>Subagents</h3><p>Een deeltaak in een eigen, schone context. Houdt de hoofdcontext klein.</p></div>
   </div>
   <div class="card lime" style="margin-top:20px"><p><b>Wordt het echt geladen?</b> Zet een herkenbare regel in AGENTS.md, bijvoorbeeld "noem bij elke query de gebruikte tabellen". Start een nieuwe sessie: volgt hij hem? Een bestand schrijven is nog geen bewijs.</p></div>
-  <aside class="notes">6 min. Zie sprekersscript.</aside>
+  <aside class="notes">6 min. Tekst: draaiboek, tab Script woord voor woord.</aside>
 </section>
 
 <section class="slide">
@@ -853,7 +853,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card lime"><h3>De beste skill is vaak je eigen</h3><p>Wat je de agent steeds opnieuw moet uitleggen of corrigeren, hoort in een skill.</p></div>
   </div>
   <p class="src">Bronnen: <a href="https://github.blog/changelog/2025-12-18-github-copilot-now-supports-agent-skills/" target="_blank">GitHub Changelog (dec 2025)</a> · <a href="https://agentskillsmarketplace.dev/" target="_blank">vergelijking skill-catalogi (nov 2026)</a></p>
-  <aside class="notes">5 min. Zie sprekersscript. Laat live één skill uit awesome-copilot zien en loop de beoordelingslijst langs.</aside>
+  <aside class="notes">5 min. Tekst: draaiboek, tab Script woord voor woord. Laat live één skill uit awesome-copilot zien en loop de beoordelingslijst langs.</aside>
 </section>
 
 <section class="slide">
@@ -891,7 +891,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     </div>
   </div>
   <p class="src">Bron: <a href="https://simonwillison.net/2025/Dec/15/porting-justhtml/" target="_blank">simonwillison.net &middot; friendlybit.com</a></p>
-  <aside class="notes">2 min. Zie sprekersscript. Bruggetje naar blok 5: tests zijn de feedbackloop, maar alleen als de tests zelf kloppen.</aside>
+  <aside class="notes">2 min. Tekst: draaiboek, tab Script woord voor woord. Bruggetje naar blok 5: tests zijn de feedbackloop, maar alleen als de tests zelf kloppen.</aside>
 </section>
 
 <section class="slide">
@@ -933,7 +933,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card dark"><h3>Agents en skills</h3><ul><li>Maximum aan stappen</li><li>Tools geven compacte resultaten (<code>LIMIT</code>, alleen nodige kolommen)</li><li>Zoekwerk naar een subagent met een klein model</li><li>Skills laden pas als ze nodig zijn: alleen naam en beschrijving (&plusmn;100 tokens) staan altijd in de context</li><li>Houd AGENTS.md kort: die betaal je elke sessie</li></ul></div>
   </div>
   <div class="danger-banner"><b>&#9888; Gevaar</b><span>Te zuinig is ook duur: een te klein model dat fout zit, kost meer dan het verschil in tokens. Bespaar pas als je evals laten zien dat de kwaliteit gelijk blijft.</span></div>
-  <aside class="notes">4 min. Zie sprekersscript. Hoort bij blok 4: nu kennen ze skills, subagents en AGENTS.md. Koppel terug aan de besparingsslide van blok 2 en aan Simon Willison (subagent met goedkoper model).</aside>
+  <aside class="notes">4 min. Tekst: draaiboek, tab Script woord voor woord. Hoort bij blok 4: nu kennen ze skills, subagents en AGENTS.md. Koppel terug aan de besparingsslide van blok 2 en aan Simon Willison (subagent met goedkoper model).</aside>
 </section>
 
 <section class="slide lime">
@@ -1078,7 +1078,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card"><h3>Veiligheid en data</h3><p>Welke data naar welke provider? Minste rechten, injectie, toegangsrechten per gebruiker.</p></div>
     <div class="card dark"><h3>Beheer en gebruiker</h3><p>Model en prompt met versie; evals opnieuw bij elke wissel. Traces, feedback, en bronnen en onzekerheid zichtbaar voor de gebruiker.</p></div>
   </div>
-  <aside class="notes">5 min. Zie sprekersscript. Laat iedereen voor het eigen sprint-project de zwakste van de zes kiezen.</aside>
+  <aside class="notes">5 min. Tekst: draaiboek, tab Script woord voor woord. Laat iedereen voor het eigen sprint-project de zwakste van de zes kiezen.</aside>
 </section>
 
 <section class="slide" id="prodcheck">
@@ -1108,7 +1108,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     </div>
   </div>
   <p class="src">Bron: <a href="https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783" target="_blank">The Register &middot; Fortune &middot; heise</a></p>
-  <aside class="notes">2 min. Zie sprekersscript. Koppel aan principe 5 (minste rechten) en de twee lagen van blok 3: hier ontbrak laag 2 volledig.</aside>
+  <aside class="notes">2 min. Tekst: draaiboek, tab Script woord voor woord. Koppel aan principe 5 (minste rechten) en de twee lagen van blok 3: hier ontbrak laag 2 volledig.</aside>
 </section>
 
 <section class="slide">
@@ -1149,7 +1149,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     </div>
   </div>
   <p class="src">Bron: <a href="https://answers.databricks.com/building-ai-agents-etl-navy-federal-s-automated-migration-framework-nHmbM5xDu-M" target="_blank">Databricks-sessie (transcript)</a></p>
-  <aside class="notes">2 min. Zie sprekersscript. Herkenbaar voor data engineers: dit is precies het soort repetitieve configuratie in een migratie.</aside>
+  <aside class="notes">2 min. Tekst: draaiboek, tab Script woord voor woord. Herkenbaar voor data engineers: dit is precies het soort repetitieve configuratie in een migratie.</aside>
 </section>
 
 <section class="slide lime">
@@ -1208,7 +1208,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     </div>
   </div>
   <p class="src">Bron: <a href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank">Anthropic Engineering</a></p>
-  <aside class="notes">2 min. Zie sprekersscript. Dit is de rechterkant van de grafiek: lang zelfstandig. Let op wat het kostte en wat er nog niet goed is.</aside>
+  <aside class="notes">2 min. Tekst: draaiboek, tab Script woord voor woord. Dit is de rechterkant van de grafiek: lang zelfstandig. Let op wat het kostte en wat er nog niet goed is.</aside>
 </section>
 
 <section class="slide lime">
@@ -1225,7 +1225,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="gcard"><b>C-compiler, 100.000 regels</b><span>Nicholas Carlini</span><em>16&times; Claude Opus 4.6</em></div>
   </div>
   <div class="statement small">Wat ze gemeen hebben: <em>een harde, onafhankelijke controle</em> (tests, een orakel, aansluitcijfers) en een mens die de grens bewaakt. Waar die ontbrak, ging het mis.</div>
-  <aside class="notes">3 min. Zie sprekersscript. Vraag: welk voorbeeld zou je morgen in je eigen werk willen nadoen? En wat is daar jouw &lsquo;orakel&rsquo;?</aside>
+  <aside class="notes">3 min. Tekst: draaiboek, tab Script woord voor woord. Vraag: welk voorbeeld zou je morgen in je eigen werk willen nadoen? En wat is daar jouw &lsquo;orakel&rsquo;?</aside>
 </section>
 
 <section class="slide">
