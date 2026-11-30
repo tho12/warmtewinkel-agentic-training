@@ -44,7 +44,8 @@ WarmteWinkel B.V. bestaat niet.
 | `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | 3 |
 | `exercises/ex04_opdrachtkaart/` | Opdrachtkaart, AGENTS.md-voorbeeld, mini-skill | 4 |
 | `exercises/ex05_review/` | Werkende maar foute code reviewen en herstellen | 5 |
-| `exercises/ex06_sprint/` | De vijf sprint-tracks | 6 |
+| `exercises/ex06_sprint/` | De zes sprint-tracks | 6 |
+| `exercises/ex07_rag/` | RAG: zoeken in de FAQ (`data/faq`) en antwoorden mét bron | 3 (optioneel) / 6 |
 | `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
 | `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |
 | `fixtures/` | Opgeslagen antwoorden voor offline-modus | |

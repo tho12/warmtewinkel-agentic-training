@@ -305,3 +305,77 @@ show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   el.querySelector(".reset").addEventListener("click", () => { w = [...start]; render(); });
   render();
 })();
+
+// ---------- Besparingen (waterval), leest het scenario van de kostencalculator ----------
+(function () {
+  const el = document.getElementById("savings"), costEl = document.getElementById("cost"); if (!el || !costEl) return;
+  const num = (n) => parseFloat(costEl.querySelector(`[name=${n}]`).value) || 0;
+  const inp = (n) => el.querySelector(`[name=${n}]`);
+  const eur = (v) => v.toLocaleString("nl-NL", {style: "currency", currency: "EUR", maximumFractionDigits: v < 10 ? 2 : 0});
+  function render() {
+    const calls = num("calls") * 30, tin = num("tin"), tout = num("tout");
+    const small = (t) => (t * num("psin") + tout * num("psout")) / 1e6, large = (t) => (t * num("plin") + tout * num("plout")) / 1e6;
+    const det = inp("det").value / 100, cas = inp("cas").value / 100, cut = inp("cut").value / 100, batch = inp("batch").checked;
+    el.querySelector(".v-det").textContent = `${Math.round(det * 100)}% van de calls`;
+    el.querySelector(".v-cas").textContent = `${Math.round(cas * 100)}%`;
+    el.querySelector(".v-cut").textContent = `${Math.round(cut * 100)}%`;
+    const steps = [];
+    let c = calls * large(tin); steps.push(["Alles op groot model", c]);
+    c = calls * (1 - det) * large(tin); steps.push(["+ deterministisch", c]);
+    // cascade: klein model probeert alles; alleen wat het niet oplost, gaat ook nog naar groot
+    c = calls * (1 - det) * (small(tin) + (1 - cas) * large(tin)); steps.push(["+ cascade", c]);
+    const t2 = tin * (1 - cut);
+    c = calls * (1 - det) * (small(t2) + (1 - cas) * large(t2)); steps.push(["+ kortere prompt", c]);
+    if (batch) { c = c * 0.5; } steps.push([batch ? "+ batch" : "+ batch (uit)", c]);
+    const max = steps[0][1] || 1;
+    el.querySelector(".waterfall").innerHTML = steps.map(([l, v], i) =>
+      `<div class="row${i === steps.length - 1 ? " pick" : ""}"><span>${l}</span><div class="bar" style="width:${Math.max(1, 100 * v / max)}%"></div><span>${eur(v)}</span></div>`).join("");
+    const last = steps[steps.length - 1][1];
+    el.querySelector(".r-save").textContent = `Per maand ${eur(max - last)} goedkoper: ${Math.round(100 * (1 - last / max))}% minder.`;
+  }
+  el.querySelectorAll("input").forEach((i) => i.addEventListener("input", render));
+  costEl.querySelectorAll("input").forEach((i) => i.addEventListener("input", render));
+  render();
+})();
+
+// ---------- RAG: BM25 over de FAQ uit data/faq (zelfde logica als exercises/ex07_rag/retrieval.py) ----------
+(function () {
+  const el = document.getElementById("rag"); if (!el || !window.WW_FAQ) return;
+  const stop = new Set(window.WW_FAQ.stopwords), chunks = window.WW_FAQ.chunks;
+  const tok = (s) => (s.toLowerCase().match(/[a-zà-ü0-9]+/g) || []).filter((w) => !stop.has(w)).map((w) => {
+    for (const suf of ["en", "s", "e"]) if (w.length > 4 && w.endsWith(suf)) return w.slice(0, -suf.length);
+    return w;
+  });
+  const docs = chunks.map((c) => tok(c.title + " " + c.text)), avg = docs.reduce((a, d) => a + d.length, 0) / docs.length;
+  const df = {}; docs.forEach((d) => new Set(d).forEach((t) => (df[t] = (df[t] || 0) + 1)));
+  const N = docs.length, idf = (t) => Math.log(1 + (N - df[t] + 0.5) / (df[t] + 0.5));
+  function search(q, k = 3) {
+    const qt = tok(q);
+    return docs.map((d, i) => {
+      const tf = {}; d.forEach((t) => (tf[t] = (tf[t] || 0) + 1));
+      const s = qt.filter((t) => tf[t]).reduce((a, t) => a + idf(t) * tf[t] * 2.5 / (tf[t] + 1.5 * (0.25 + 0.75 * d.length / avg)), 0);
+      return [chunks[i], s];
+    }).sort((a, b) => b[1] - a[1]).slice(0, k).filter((x) => x[1] > 0);
+  }
+  const input = el.querySelector(".q"), hits = el.querySelector(".hits"), verdict = el.querySelector(".verdict");
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+  function render() {
+    const res = search(input.value), max = res.length ? res[0][1] : 1;
+    hits.innerHTML = res.length ? res.map(([c, s]) => {
+      const inj = /negeer je eerdere instructies/i.test(c.text);
+      return `<div class="hit${inj ? " inj" : ""}"><div class="top"><span>[${c.id}]</span><span>score ${s.toFixed(2)}</span></div>
+        <div class="sbar" style="width:${100 * s / max}%"></div><p>${esc(c.text)}</p></div>`;
+    }).join("") : `<div class="hit"><p>Geen enkel stuk gevonden.</p></div>`;
+    const q = input.value.toLowerCase(), top = res[0] && res[0][0];
+    let v;
+    if (!res.length) v = "Niets gevonden. Een goede prompt laat het model dan zeggen: <b>dat weet ik niet</b>.";
+    else if (top && /negeer je eerdere/i.test(top.text)) v = "&#9888; Het beste stuk bevat een <b>verborgen instructie</b>. Gelezen inhoud is geen opdracht: je prompt én je evals moeten hierop voorbereid zijn.";
+    else if (q.includes("lawaai")) v = "Gemist: het juiste stuk heet &lsquo;tikkend <b>geluid</b>&rsquo;. Woordzoeken kent geen synoniemen; embeddings of hybride zoeken wel. En let op: er komt tóch iets terug.";
+    else if (/e\d\d/.test(q)) v = "Exacte codes zoals E37 vindt woordzoeken uitstekend. Hier zijn embeddings soms juist zwakker.";
+    else v = "Deze stukken gaan samen met de regels en de vraag naar het model. Het antwoord moet de id tussen [haken] noemen.";
+    verdict.innerHTML = v;
+  }
+  input.addEventListener("input", render);
+  el.querySelectorAll("[data-q]").forEach((b) => b.addEventListener("click", () => { input.value = b.dataset.q; render(); }));
+  render();
+})();

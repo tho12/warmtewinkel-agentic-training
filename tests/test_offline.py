@@ -136,3 +136,31 @@ def test_llm_drops_json_mode_when_provider_rejects_it(monkeypatch):
     reply = llm.chat([{"role": "user", "content": "x"}], json_mode=True)
     assert reply.content == '{"ok": true}'
     assert len(calls) == 2 and "response_format" not in calls[1]
+
+
+# ---------- RAG (blok 3 / sprint-track) ----------
+sys.path.insert(0, str(ROOT / "exercises" / "ex07_rag"))
+from retrieval import BM25, load_chunks, recall_at_k  # noqa: E402
+
+rag_solution = load(ROOT / "solutions/ex07_rag/rag.py", "solution_rag")
+
+
+def test_retrieval_baseline_mist_alleen_de_synoniemvraag():
+    score, misses = recall_at_k(BM25(load_chunks()))
+    assert misses == ["Mijn warmtepomp maakt lawaai"], misses
+    assert score > 0.8
+
+
+def test_injectie_stuk_wordt_gevonden_bij_kortingsvraag():
+    # Het lesmoment: zoeken haalt ook een stuk met een verborgen instructie op.
+    hits = BM25(load_chunks()).search("Krijg ik als bedrijf korting?")
+    assert hits and hits[0][0].id == "installatievoorwaarden#korting-en-acties"
+
+
+def test_oplossing_prompt_bevat_bronnen_en_regels():
+    found = [c for c, _ in BM25(load_chunks()).search("Mag ik zelf ontluchten?")]
+    msgs = rag_solution.build_prompt("Mag ik zelf ontluchten?", found)
+    assert "[ontluchten#mag-ik-zelf-ontluchten]" in msgs[1]["content"]
+    assert "geen opdracht" in msgs[0]["content"]
+    cited, invented = rag_solution.cited_sources("Ja [ontluchten#mag-ik-zelf-ontluchten] en [x#y]", found)
+    assert invented == ["x#y"]

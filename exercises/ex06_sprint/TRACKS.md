@@ -1,4 +1,4 @@
-# Blok 6: creatieve sprint (75 min)
+# Blok 6: creatieve sprint (65 min)
 
 Kies een track waar je energie van krijgt, alleen of in een duo.
 **Elke track begint met een ingevulde opdrachtkaart** en eindigt met **bewijs dat het klopt**.
@@ -10,6 +10,7 @@ Commit vaak, zodat je altijd terug kunt.
 | Skill-bouwer | Maak een skill voor je eigen werk, bijvoorbeeld code-review volgens jullie teamconventies. Laat een collega hem gebruiken | Collega vertelt wat de skill goed en fout deed |
 | Integrator | Bouw een kleine MCP-server die de database read-only ontsluit en gebruik hem vanuit je agent | Werkende tool call, plus bewijs dat schrijven niet kan |
 | Shipper | Van idee naar live webapp op GitHub Pages (bijv. een dashboard van de tickets), via branch, PR en Action | Live URL + groene CI |
+| RAG | Verbeter het zoeken in `exercises/ex07_rag` zodat ook de 'lawaai'-vraag het juiste stuk vindt (synoniemen, hybride zoeken, of de vraag laten herschrijven door het LLM), en schrijf een antwoord-eval | `retrieval.py` toont hogere recall@3 zonder dat andere vragen omvallen; het antwoord noemt alleen bronnen die echt gevonden zijn |
 | Red team | Verstop een prompt injection (in een ticket, README of codecommentaar) die de agent van een collega iets laat doen wat niet mag. Bedenk en test daarna de verdediging | Aanval, uitleg waarom het werkte, en een geteste verdediging |
 
 ## Spelregels red team
