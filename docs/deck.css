@@ -183,3 +183,9 @@ ul.small li { font-size: 18px; margin-bottom: 6px; }
 .predict::before { content: "\1F914  "; }
 
 /* Compacte codevoorbeelden en de optionele neuron-demo passen binnen 720px. */
+.rv .card { padding: 16px 18px; }
+.rv h3 { font-size: 20px; margin: 4px 0 2px; }
+.rv p { font-size: 15px; margin-bottom: 8px; }
+.rv textarea { font-size: 15px; height: 150px; padding: 8px 10px; }
+.rv-back .rv-out { white-space: pre-line; font-size: 16px; }
+.rv-back .card { max-height: 390px; overflow: auto; }

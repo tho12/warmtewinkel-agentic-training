@@ -2,18 +2,18 @@
 
 | Start | Onderdeel | Minuten |
 | --- | --- | --- |
-| 09:00 | 0 · Ervaringen, Copilot-demo en zelf proberen | 30 |
-| 09:30 | 1 · Mijlpalen, tokens en context | 50 |
-| 10:20 | Pauze | 15 |
-| 10:35 | 2 · API, JSON en modelkeuze | 45 |
-| 11:20 | 3 · Agent-loop, evals en grenzen | 60 |
-| 12:20 | Lunch | 45 |
-| 13:05 | 4 · Opdrachtkaart, projectregels en skills.sh | 70 |
-| 14:15 | 5 · Reviewen en herstellen | 35 |
-| 14:50 | Pauze | 15 |
-| 15:05 | 6 · Sprint | 45 |
-| 15:50 | 7 · Show & tell | 15 |
-| 16:05 | 8 · Productie-review en eindcheck | 30 |
+| 09:00 | 0 · Rondvraag, van studie naar werk, git en eerste oefening | 50 |
+| 09:50 | 1 · Mijlpalen, tokens en context | 50 |
+| 10:40 | Pauze | 15 |
+| 10:55 | 2 · API, JSON en modelkeuze | 45 |
+| 11:40 | 3 · Agent-loop, evals en grenzen | 60 |
+| 12:40 | Lunch | 45 |
+| 13:25 | 4 · Opdrachtkaart, projectregels en skills.sh | 70 |
+| 14:35 | 5 · Reviewen en herstellen | 35 |
+| 15:10 | Pauze | 15 |
+| 15:25 | 6 · Sprint | 35 |
+| 16:00 | 7 · Show & tell | 10 |
+| 16:10 | 8 · Productie-review en eindcheck | 25 |
 | 16:35 | 9 · Waar gaat dit heen? | 15 |
 | 16:50 | Buffer en afronden tot 17:00 | 10 |
 

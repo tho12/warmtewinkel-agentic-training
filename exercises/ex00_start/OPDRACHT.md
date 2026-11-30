@@ -8,11 +8,13 @@ Geef deze opdracht:
 
 > Onderzoek `data/warmtewinkel.db`. Hoeveel orders zijn geannuleerd? Gebruik alleen leestoegang en wijzig geen bestanden. Toon de uitgevoerde SQL-query en het resultaat. Kun je de database niet openen? Meld dat.
 
-Je hebt acht minuten. Vergelijk daarna twee minuten met je buur:
+Je hebt zes minuten. Vergelijk daarna twee minuten met je buur:
 
 1. Hebben jullie hetzelfde getal en dezelfde query?
 2. Waar zie je het resultaat van de tool die de query uitvoerde?
 3. Welke aanname of toestemming heb jij beoordeeld?
+
+Typ tot slot `git status` in de terminal van VS Code (*Terminal → New Terminal*). Je vroeg de agent niets te wijzigen: klopt dat? Een prompt is een verzoek; git laat zien wat er echt gebeurde.
 
 Schrijf één gewoonte op die je voortaan gebruikt. Bijvoorbeeld: eerst ontbrekende context laten benoemen, of altijd de uitgevoerde query bekijken.
 

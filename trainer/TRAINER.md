@@ -71,8 +71,8 @@ print(c.check(r.answer, r.trace, r).note)"
 - Test Plan of `/plan`, handmatige toolgoedkeuring, projectinstructies en skills met precies de trainingsversie. Gebruik zo nodig Ask voor een plan met expliciete context.
 - Controleer Node.js 18+ en de installatie van `web-design-guidelines` via `DISABLE_TELEMETRY=1 npx skills@1.5.0 add` voor GitHub Copilot op projectniveau. De CLI schrijft naar `.agents/skills/`; verplaats de volledige skillmap naar `.github/skills/` en controleer loading in VS Code. Zie [skill-demo](SKILL_DEMO.md).
 - Maak een opname van de openingsdemo. Deelnemers beginnen meteen met Copilot; laat installatieproblemen de opening niet stilleggen.
-- Leg duo's en eventueel één trio vast: maximaal vier show-and-tell-demo's.
-- Zet de middagpauze vast op 14:50–15:05. Het toekomstgesprek is 16:35–16:50, geen extra lezing.
+- Leg duo's en eventueel één trio vast: maximaal drie show-and-tell-demo's.
+- Zet de middagpauze vast op 15:10–15:25. Het toekomstgesprek is 16:35–16:50, geen extra lezing.
 - Print of open de opdrachtkaart. Bewaar per deelnemer één bewijs uit de skill-review en één uit de code-review.
 - De scripts `simulate_bad_change.py` en `--unsafe-demo` zijn uitsluitend oefeningen. Laat ze nooit onbedoeld tijdens setup draaien.
 
@@ -85,18 +85,18 @@ De catalogus, UI en limieten kunnen veranderen. Controleer operationele instruct
 
 | Start | Onderdeel | Minuten |
 | --- | --- | --- |
-| 09:00 | 0 · Ervaringen, Copilot-demo en zelf proberen | 30 |
-| 09:30 | 1 · Mijlpalen, tokens en context | 50 |
-| 10:20 | Pauze | 15 |
-| 10:35 | 2 · API, JSON en modelkeuze | 45 |
-| 11:20 | 3 · Agent-loop, evals en grenzen | 60 |
-| 12:20 | Lunch | 45 |
-| 13:05 | 4 · Opdrachtkaart, projectregels en skills.sh | 70 |
-| 14:15 | 5 · Reviewen en herstellen | 35 |
-| 14:50 | Pauze | 15 |
-| 15:05 | 6 · Sprint | 45 |
-| 15:50 | 7 · Show & tell | 15 |
-| 16:05 | 8 · Productie-review en eindcheck | 30 |
+| 09:00 | 0 · Rondvraag, van studie naar werk, git en eerste oefening | 50 |
+| 09:50 | 1 · Mijlpalen, tokens en context | 50 |
+| 10:40 | Pauze | 15 |
+| 10:55 | 2 · API, JSON en modelkeuze | 45 |
+| 11:40 | 3 · Agent-loop, evals en grenzen | 60 |
+| 12:40 | Lunch | 45 |
+| 13:25 | 4 · Opdrachtkaart, projectregels en skills.sh | 70 |
+| 14:35 | 5 · Reviewen en herstellen | 35 |
+| 15:10 | Pauze | 15 |
+| 15:25 | 6 · Sprint | 35 |
+| 16:00 | 7 · Show & tell | 10 |
+| 16:10 | 8 · Productie-review en eindcheck | 25 |
 | 16:35 | 9 · Waar gaat dit heen? | 15 |
 | 16:50 | Buffer en afronden tot 17:00 | 10 |
 

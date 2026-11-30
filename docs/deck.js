@@ -419,3 +419,24 @@ show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   });
   document.addEventListener("mouseout", (e) => { if (e.target.closest(".term") && tip) { tip.remove(); tip = null; } });
 })();
+
+// ---------- Rondvraag: trefwoorden bewaren en aan het eind terugtonen ----------
+(function () {
+  const el = document.getElementById("rondvraag"), back = document.getElementById("terugblik");
+  const fields = el ? [...el.querySelectorAll("textarea")] : [];
+  function load() { try { return JSON.parse(localStorage.getItem("ww-rondvraag") || "[]"); } catch (e) { return []; } }
+  function renderBack() {
+    if (!back) return;
+    const saved = load();
+    back.querySelectorAll(".rv-out").forEach((p, i) => { p.textContent = (saved[i] || "").trim() || "(niet ingevuld)"; });
+  }
+  const saved = load();
+  fields.forEach((t, i) => {
+    t.value = saved[i] || "";
+    t.addEventListener("input", () => {
+      try { localStorage.setItem("ww-rondvraag", JSON.stringify(fields.map((f) => f.value))); } catch (e) {}
+      renderBack();
+    });
+  });
+  renderBack();
+})();

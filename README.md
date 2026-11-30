@@ -14,6 +14,7 @@ WarmteWinkel B.V. bestaat niet.
 ## Vooraf (±45–60 min, uiterlijk een week voor de training)
 
 1. **Fork** deze repo naar je eigen GitHub-account en clone je fork.
+   Nog nooit gedaan? Klik op GitHub op **Fork**. Kies daarna in VS Code *Source Control → Clone Repository* en plak de URL van je fork.
 2. Installeer: [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com),
    [uv](https://docs.astral.sh/uv/) (regelt Python voor je) en de [GitHub CLI](https://cli.github.com).
    Doe daarna `gh auth login`.
@@ -46,7 +47,7 @@ WarmteWinkel B.V. bestaat niet.
 
 | Pad | Wat | Blok |
 | --- | --- | --- |
-| `exercises/ex00_start/` | Eerste opdracht met Copilot, direct in de opening | 0 |
+| `exercises/ex00_start/` | Eerste opdracht met Copilot, na de rondvraag en de git-uitleg | 0 |
 | `llm.py` | Provider-agnostische laag: provider en model uit `.env`, retries, traces zonder inhoud, offline-modus | 2 |
 | `exercises/ex02_api/` | Eerste API-call, structured output, modellen vergelijken | 2 |
 | `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | 3 |
@@ -61,9 +62,9 @@ WarmteWinkel B.V. bestaat niet.
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
 | `claim.py`, `scoreboard/` | Scoreboard: claims als GitHub-issue, telling via een Action | |
 
-## Git-spiekbriefje (nodig vanaf blok 4)
+## Git-spiekbriefje (uitleg in de opening, veel nodig vanaf blok 4)
 
-Nog niet veel met git gewerkt? Deze zeven commando's zijn genoeg voor vandaag.
+Nog niet veel met git gewerkt? Geen probleem: we leggen het in de opening uit. Deze zeven commando's zijn genoeg voor vandaag.
 
 | Commando | Wat het doet | Wanneer |
 |---|---|---|
