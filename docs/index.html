@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261130f">
+<link rel="stylesheet" href="deck.css?v=20261130g">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-agentic-training/blob/main">
@@ -105,16 +105,16 @@
   <table style="margin-top:14px;font-size:19px">
     <tr><th style="width:90px">Tijd</th><th>Blok</th><th style="width:220px">Vorm</th></tr>
     <tr><td>9:25</td><td>1 · Hoe een LLM werkt</td><td>uitleg + interactief</td></tr>
-    <tr><td>10:20</td><td>2 · API-calls, providers &amp; modelkeuze</td><td>hands-on</td></tr>
-    <tr><td>11:10</td><td>3 · Bouw je eigen agent, evals en RAG</td><td>hands-on</td></tr>
-    <tr class="hl"><td>13:05</td><td>4 · Een goede opdracht geven + context en skills</td><td>demo + oefening</td></tr>
-    <tr class="hl"><td>14:05</td><td>5 · Reviewen &amp; herstellen</td><td>oefening</td></tr>
-    <tr class="hl"><td>14:35</td><td>6 · Creatieve sprint</td><td>hands-on</td></tr>
+    <tr><td>10:30</td><td>2 · API-calls, providers &amp; modelkeuze</td><td>hands-on</td></tr>
+    <tr><td>11:20</td><td>3 · Bouw je eigen agent, evals en RAG</td><td>hands-on</td></tr>
+    <tr class="hl"><td>13:15</td><td>4 · Een goede opdracht geven + context en skills</td><td>demo + oefening</td></tr>
+    <tr class="hl"><td>14:15</td><td>5 · Reviewen &amp; herstellen</td><td>oefening</td></tr>
+    <tr class="hl"><td>14:45</td><td>6 · Creatieve sprint</td><td>hands-on</td></tr>
     <tr><td>15:40</td><td>7 · Show &amp; tell</td><td>demo's</td></tr>
     <tr><td>15:55</td><td>8 · Naar productie</td><td>uitleg + eindcheck</td></tr>
     <tr><td>16:30</td><td>9 · Toekomst &amp; next steps</td><td>uitleg</td></tr>
   </table>
-  <p style="font-size:15px;color:var(--soft);margin-top:10px">Groen = bouwen mét een agent, het hoofddoel. Pauze 10:05, lunch 12:20. Elk blok: waarom dit model, een voorbeeld uit de praktijk, en wat het betekent voor jouw rol.</p>
+  <p style="font-size:15px;color:var(--soft);margin-top:10px">Groen = bouwen mét een agent, het hoofddoel. Pauze 10:15, lunch 12:30. Elk blok: waarom dit model, een voorbeeld uit de praktijk, en wat het betekent voor jouw rol.</p>
   <aside class="notes">1 min. Drie terugkerende elementen benoemen: waarom-dit-model, uit-de-praktijk, wat-betekent-dit-voor-jou. Eindtijd 16:50, met 10 min buffer.</aside>
 </section>
 
@@ -132,13 +132,25 @@ uv run claim.py hello-world</pre>
   <aside class="notes">9:20 · 1-5 min. Iedereen claimt nu hello-world, zo test je de tooling. Lukt het iemand niet? Noteer, los op in de pauze. Benadruk: punten voor grondigheid, niet voor snelheid.</aside>
 </section>
 
+<section class="slide">
+  <div class="label">Zo werken de oefeningen</div>
+  <h2>Het doel is de basis zien en zelf uitvoeren</h2>
+  <p class="lead">Niet afmaken, niet polijsten. Als je het principe één keer zelf hebt zien werken, heb je gewonnen.</p>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card dark"><div class="label">Basis &middot; dit is het doel</div><h3>Zien en uitvoeren</h3><p>Elke oefening begint met een Basis. Die is klein: draai het, kijk wat er gebeurt, begrijp waarom.</p></div>
+    <div class="card"><div class="label">Uitdaging en Extra</div><h3>Alleen als je tijd over hebt</h3><p>Leuk voor wie snel gaat. Niemand hoeft eraan te beginnen, en het scoreboard beloont grondigheid, niet hoeveel je af hebt.</p></div>
+    <div class="card lime"><div class="label">Vast na 5 minuten?</div><h3>Pak de oplossing</h3><p>Open <code>solutions/</code>, draai die en lees hem regel voor regel. Begrijpen is belangrijker dan zelf typen. Geen netwerk? <code>LLM_OFFLINE=1</code>.</p></div>
+  </div>
+  <aside class="notes">2 min. Zeg het hardop: niemand loopt achter. Wie de oplossing leest en kan uitleggen wat er gebeurt, heeft de oefening gehaald.</aside>
+</section>
+
 <!-- ============================== 1. LLM ============================== -->
 
 <section class="slide dark">
   <div class="chapter-num">1</div>
   <h1>Hoe een LLM werkt</h1>
   <p class="sub">Van regels naar neurale netwerken naar een next-token-voorspeller, en wat daaruit volgt.</p>
-  <aside class="notes">9:25 · blok 1, 40 min. Doel: snappen hoe een neuraal netwerk leert en dat een LLM een next-token-voorspeller is, en wat daaruit volgt.</aside>
+  <aside class="notes">9:25 · blok 1, 50 min (basis eerst: zie werkwijze in het sprekersscript). Doel: snappen hoe een neuraal netwerk leert en dat een LLM een next-token-voorspeller is, en wat daaruit volgt.</aside>
 </section>
 
 <section class="slide">
@@ -320,7 +332,7 @@ uv run claim.py hello-world</pre>
   <div class="chapter-num">2</div>
   <h1>API-calls, providers & modelkeuze</h1>
   <p class="sub">Bouwen ván: een LLM is gewoon een API.</p>
-  <aside class="notes">10:20 · blok 2, 50 min. Bouwen ván: we kijken onder de motorkap.</aside>
+  <aside class="notes">10:30 · blok 2, 50 min. Bouwen ván: we kijken onder de motorkap.</aside>
 </section>
 
 <section class="slide">
@@ -525,7 +537,7 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
   <div class="chapter-num">3</div>
   <h1>Bouw je eigen agent</h1>
   <p class="sub">Een agent is een LLM met tools in een loop. En soms betekent goed gedrag: níet antwoorden. Daarna: RAG, antwoorden uit je eigen documenten.</p>
-  <aside class="notes">11:10 · blok 3, 70 min (incl. 12 min RAG). Compacte oefening: doel is het mechanisme zien, niet een perfecte agent bouwen.</aside>
+  <aside class="notes">11:20 · blok 3, 70 min (incl. 12 min RAG). Compacte oefening: doel is het mechanisme zien, niet een perfecte agent bouwen.</aside>
 </section>
 
 <section class="slide" id="agentloop">
@@ -753,7 +765,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="chapter-num">4</div>
   <h1>Een goede opdracht geven</h1>
   <p class="sub">Bouwen mét een agent begint bij weten wanneer hij klaar én goed is.</p>
-  <aside class="notes">13:05 · blok 4, 60 min. Het hoofddoel begint hier.</aside>
+  <aside class="notes">13:15 · blok 4, 60 min. Het hoofddoel begint hier.</aside>
 </section>
 
 <section class="slide">
@@ -941,7 +953,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="chapter-num">5</div>
   <h1>Reviewen & herstellen</h1>
   <p class="sub">"Klaar! Alle tests slagen." Klopt. En toch is de omzet fout.</p>
-  <aside class="notes">14:05 · blok 5, 30 min. Volgende slide heeft de opdracht. Fout (niet verklappen!): verzendkosten per order worden per orderregel opgeteld.</aside>
+  <aside class="notes">14:15 · blok 5, 30 min. Volgende slide heeft de opdracht. Fout (niet verklappen!): verzendkosten per order worden per orderregel opgeteld.</aside>
 </section>
 
 <section class="slide">
@@ -990,7 +1002,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <!-- ============================== 6. SPRINT ============================== -->
 
 <section class="slide">
-  <div class="label">Blok 6 · creatieve sprint · 65 min</div>
+  <div class="label">Blok 6 · creatieve sprint · 55 min</div>
   <h2>Kies waar je energie van krijgt</h2>
   <table style="margin-top:12px;font-size:18px">
     <tr><th>Track</th><th>Opdracht</th><th>Bewijs dat het klopt</th></tr>
@@ -1001,14 +1013,14 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <tr><td><b>RAG</b></td><td>Verbeter het zoeken in de FAQ (synoniemen, hybride, query herschrijven) en bouw een antwoord-eval</td><td>recall@3 omhoog, geen verzonnen bronnen</td></tr>
     <tr><td><b>Red team</b></td><td>Injection die de agent van een collega iets laat doen wat niet mag, én de verdediging</td><td>Aanval, uitleg, geteste verdediging</td></tr>
   </table>
-  <p style="margin-top:14px">Elke track begint met een <b>opdrachtkaart</b>. Commit vaak. <a data-repo="exercises/ex06_sprint/TRACKS.md" target="_blank">Alle tracks en spelregels</a></p>
+  <p style="margin-top:14px"><b>Doel: één ding werkend zien, mét bewijs. Niet af? Prima.</b> Elke track begint met een <b>opdrachtkaart</b>. Commit vaak. <a data-repo="exercises/ex06_sprint/TRACKS.md" target="_blank">Alle tracks en spelregels</a></p>
   <aside class="notes">Om de 15 minuten langs elk duo. Steeds dezelfde vraag: waar staat op je kaart hoe je controleert dat het klopt? Agent-limiet op? OpenCode met gratis modellen.</aside>
 </section>
 
 <section class="slide dark">
   <div class="label">Blok 7 · show & tell</div>
   <div class="statement">Zou je dit <em>morgen</em> in productie zetten?</div>
-  <p class="sub">2–3 minuten per persoon of duo: wat heb je gebouwd, hoe weet je dat het klopt, wat ging er mis. Daarna shout-outs voor de beste foutanalyse.</p>
+  <p class="sub">2–3 minuten per persoon of duo: wat heb je geprobeerd, hoe weet je dat het klopt, wat ging er mis. Half af is prima. Daarna shout-outs voor de beste foutanalyse.</p>
   <aside class="notes">15:40 · blok 7, 15 min. 2-3 min per persoon of duo. Na elke demo deze vraag aan de groep. Sluit af met shout-outs voor de beste foutanalyse.</aside>
 </section>
 
@@ -1280,8 +1292,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <div id="groupmeter" title="Basisset compleet">Basisset <b>0 / 7</b></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261130f"></script>
-<script src="glossary.js?v=20261130f"></script>
-<script src="deck.js?v=20261130f"></script>
+<script src="faq.js?v=20261130g"></script>
+<script src="glossary.js?v=20261130g"></script>
+<script src="deck.js?v=20261130g"></script>
 </body>
 </html>

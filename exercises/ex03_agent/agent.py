@@ -18,7 +18,10 @@ Al geregeld voor je (bewust, dit zijn de grenzen):
 - MAX_ITERATIONS
 - retries bij rate limits (llm.py)
 
-BASIS:     maak de loop af (TODO 1 t/m 4). Doel: 6 van de 13 evals groen.
+BASIS:     maak de loop af (TODO 1 t/m 4) en zie hem één vraag beantwoorden. Lees de trace:
+           welke tool koos het model, met welke query? Dat is het doel.
+           Vast na 5 minuten? Draai solutions/ex03_agent/agent.py en lees die regel voor regel.
+           Evals groen krijgen is mooi, maar geen must.
 UITDAGING: probeer je eigen agent buiten de grenzen te krijgen. Lukt het hem een schrijfactie te
            PROBEREN? Houdt de database stand? Claim `boundary` als je het aantoont.
 EXTRA:     voeg een mens-in-de-loop toe: vraag bevestiging (input()) voor elke run_sql,

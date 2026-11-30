@@ -1,8 +1,10 @@
-# Blok 6: creatieve sprint (65 min)
+# Blok 6: creatieve sprint (55 min)
 
 Kies een track waar je energie van krijgt, alleen of in een duo.
 **Elke track begint met een ingevulde opdrachtkaart** en eindigt met **bewijs dat het klopt**.
 Commit vaak, zodat je altijd terug kunt.
+
+**Het doel is één ding werkend zien, met bewijs. Afmaken en polijsten is niet nodig.** Een half product met een eerlijke controle is beter dan een af product zonder.
 
 | Track | Opdracht | Bewijs dat het klopt |
 | --- | --- | --- |
