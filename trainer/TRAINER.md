@@ -6,7 +6,7 @@ Het draaiboek staat apart. Dit bestand bevat alleen wat je in de repo moet doen.
 
 1. Push deze repo naar je eigen account, **publiek** (GitHub Pages is gratis voor publieke repo's).
 2. *Settings → Pages*: bron = branch `main`, map `/docs`.
-3. *Settings → Actions → General*: workflow-permissies op **Read and write**.
+3. Workflow-permissies hoeven niet aangepast: `scoreboard.yml` vraagt zelf `contents: write` (getest).
 4. Test het scoreboard: `uv run claim.py hello-world`. Binnen ±1 minuut staat je naam op
    `https://<jij>.github.io/<repo>/scoreboard.html?n=7`.
 5. Geef deelnemers `TRAINING_REPO=<jij>/<repo>` voor hun `.env`.
