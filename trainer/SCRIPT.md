@@ -25,13 +25,11 @@ Gewone tekst kun je uitspreken; aanwijzingen tussen haakjes zijn voor de trainer
 
 ## Slide 1 · Agentic Programming
 
-*09:00–09:03 · 3 min · Stel jezelf voor en plaats de dag in de datamaand. Praktische zaken. Nog geen uitleg: eerst de rondvraag.*
+*09:00–09:03 · 3 min · Plaats de dag in de datamaand. Praktische zaken. Nog geen uitleg: eerst de rondvraag.*
 
-Goedemorgen, en welkom. Ik ben Thomas Kusters, Principal Data Specialist bij Valcon. (Vertel in twee zinnen wat je doet en waarom je deze dag geeft.)
+Goedemorgen. Deze dag is onderdeel van jullie datamaand. Vandaag gaat over een nieuw soort gereedschap: een AI-agent die zelf code leest, schrijft en uitvoert. We gebruiken GitHub Copilot in VS Code, want dat is bij Valcon toegestaan.
 
-Deze dag is onderdeel van jullie datamaand. Jullie hebben de afgelopen tijd al met data gewerkt; vandaag gaat over een nieuw soort gereedschap: een AI-agent die zelf code leest, schrijft en uitvoert. We gebruiken GitHub Copilot in VS Code, want dat is bij Valcon toegestaan.
-
-Jullie hoeven hiervoor niets te kunnen wat je nog niet kunt. Wie Python heeft geschreven op de studie, heeft genoeg basis. Alles wat nieuw is, leggen we uit, en vragen stellen is altijd goed. Deze dag is oefenen: fouten maken hoort erbij.
+De Python van je studie is genoeg voorkennis. Alles wat nieuw is, leggen we uit, en vragen stellen is altijd goed. Deze dag is oefenen: fouten maken hoort erbij.
 
 (Praktisch: pauzes, wifi, toiletten, laptops open met de oefenrepo in VS Code. Werkt iets niet? Meld het in de eerste pauze; tot die tijd kijk je mee bij je buur.)
 
@@ -40,7 +38,7 @@ Maar voordat ik iets ga uitleggen, wil ik eerst jullie horen.
 
 *09:03–09:17 · 14 min · Iedereen ±2 min. Typ trefwoorden in de vakken; ze blijven bewaard in deze browser. Geen goed of fout; vraag door op concrete voorbeelden.*
 
-We doen eerst een rondvraag. Vertel kort wie je bent en wat je gestudeerd hebt. Beantwoord daarna de vier vragen op de slide. Ieder ongeveer twee minuten; ik typ trefwoorden mee in de vakken.
+We doen eerst een rondvraag over de vier vragen op de slide. Ieder ongeveer twee minuten; ik typ trefwoorden mee in de vakken.
 
 Eén: waar gebruik jij AI voor? Voor je studie, je scriptie, code schrijven, of gewoon thuis?
 
@@ -98,11 +96,11 @@ Eén: een agent is een LLM met tools in een loop. Twee: context is schaars; wat 
 
 Vanochtend begrijpen we wat de agent doet. Vanmiddag oefenen we hoe je hem goed laat werken. Pauzes zijn 10:40–10:55, lunch 12:40–13:25 en 15:10–15:25. Om 16:50 begint de buffer en om 17:00 eindigen we. De hele dag dezelfde vraag: hoe weet je dat het klopt?
 
-## Slide 8 · Grondigheid wint van snelheid
+## Slide 8 · Zo werkt het scoreboard
 
 *09:27–09:28 · 1 min · Licht punten voor bewijs, bugs en onafhankelijke tests toe. Kondig het groepsdoel aan; het claim-commando volgt op de volgende slide. Wacht niet op het scoreboard.*
 
-Er is een scoreboard, want een beetje competitie is leuk. Maar let op de titel: grondigheid wint van snelheid. Je krijgt punten voor bewijs dat iets klopt, niet voor wie het eerst klaar is. Er is geen jury; het scoreboard telt automatisch.
+Er is een scoreboard, want een beetje competitie is leuk. Je krijgt punten als je laat zien dat iets klopt. Wie als eerste klaar is, krijgt niets extra. Het scoreboard telt automatisch.
 
 De zwaarste punten krijg je voor een gevonden bug en een onafhankelijke test. Een aanval op de agent van een collega telt alleen als je ook laat zien hoe je je ertegen verdedigt. En er is een groepsdoel: aan het eind heeft iedereen de vier basisclaims.
 
@@ -110,7 +108,7 @@ Op de volgende slide testen we het claim-commando.
 
 (Noem de puntentelling kort. Het claim-commando voeren we op de volgende slide uit; wacht niet op het scoreboard.)
 
-## Slide 9 · Het doel is de basis zien en zelf uitvoeren
+## Slide 9 · Zo werken de oefeningen
 
 *09:28–09:30 · 2 min · Oefenafspraken, één claim, overgang. Niet wachten op het scoreboard.*
 
@@ -130,13 +128,15 @@ Git is een programma dat standen van je project vastlegt. Zo'n vastgelegde stand
 
 Waarom is dat vandaag zo belangrijk? Een agent wijzigt zelf bestanden, soms meer dan je vroeg. Met git zie je precies wát hij veranderde, regel voor regel. En als het fout is, draai je het terug.
 
-Vier commando's zijn genoeg voor nu. git status: welke bestanden zijn gewijzigd? git diff: wat is er precies veranderd? git add en git commit: leg de huidige stand vast. En git restore: gooi wijzigingen weg die je nog niet hebt vastgelegd.
+Jullie hebben git al gebruikt bij de voorbereiding. Met gh repo fork --clone maakten jullie een eigen kopie van de repo op GitHub, een fork, en haalden jullie die met de data naar je laptop. Past de trainer vandaag iets aan, dan haal je dat op met git pull upstream main.
 
-Probeer het nu. Open in VS Code de terminal via het menu Terminal, New Terminal. Typ git status. Je ziet als het goed is: niets te committen, alles schoon. Typ dan git log --oneline -3. Dat zijn de laatste drie commits in deze repo.
+Voor het werk met de agent zijn vier commando's genoeg. git status: welke bestanden zijn gewijzigd? git diff: wat is er precies veranderd? git add en git commit: leg de huidige stand vast. En git restore: gooi wijzigingen weg die je nog niet hebt vastgelegd.
+
+Probeer het nu. Open in VS Code de terminal via het menu Terminal, New Terminal. Typ git status. Je ziet als het goed is: niets te committen, alles schoon. Typ dan git log --oneline -3. Dat zijn de laatste drie commits in deze repo. En typ git remote -v. Origin is jouw fork, upstream is de repo van de trainer.
 
 (Loop rond bij wie git nog niet gebruikte. Krijgt iemand "not a git repository"? Dan staat de terminal in de verkeerde map: open de oefenrepo via File, Open Folder.)
 
-Onthoud één gouden regel: commit vóór je een agent loslaat. Dan kun je altijd terug. De andere commando's, zoals branches, staan op het spiekbriefje in de README; die komen vanmiddag aan bod.
+Een vuistregel: commit voordat je de agent iets laat wijzigen. Dan kun je altijd terug. Branches en pull requests komen vanmiddag aan bod; alle commando's staan ook op het spiekbriefje in de README.
 ## Slide 11 · Welke stappen kan de agent overnemen?
 
 *09:37–09:42 · 5 min · Eén Copilot-demo: eerst voorspellen, dan de tooluitvoer aanwijzen; verwijs naar de rondvraag. Opname bij storing.*
@@ -411,7 +411,7 @@ Vandaag gebruiken we Groq, met Gemini of OpenRouter als uitwijk. De namen verand
 
 (Optioneel: laat Ollama kort zien met LLM_PROVIDER=ollama.)
 
-## Slide 30 · Geen ranglijst, maar een afweging
+## Slide 30 · Een model kiezen
 
 *11:17–11:29 · 12 min · Laat de keuze onderbouwen met kwaliteit en één getal.*
 
@@ -455,7 +455,7 @@ Vraag aan de zaal: noem eens een scenario uit je eigen werk. Hoeveel teksten per
 
 (Vul het scenario in de calculator in.)
 
-## Slide 33 · De goedkoopste call is de call die je niet doet
+## Slide 33 · Zo bespaar je op LLM-calls
 
 *11:32–11:33 · 1 min · Zet de schuiven op nul en activeer één voor één: vaste regels, klein model, kortere prompt, batch. Laat de groep aanwijzen waar de grootste besparing ontstaat. Dit is een rekenscenario, geen kwaliteitsbewijs.*
 
@@ -669,7 +669,7 @@ RAG lost dat op. RAG betekent: eerst opzoeken, dan antwoorden. Net zoals jij eer
 
 (Wijs naar de onderste rij.) Bij elke vraag: zoek de beste drie tot vijf stukjes op. Die gaan samen met de regels en de vraag naar het model. En het antwoord noemt de bron.
 
-Dat is alles. Geen magie: een zoekmachine plus een prompt. En dus hangt de kwaliteit vooral af van het zoeken. Vindt hij het juiste stukje niet, dan helpt ook het beste model niet.
+Dat is alles: een zoekstap plus een prompt. En dus hangt de kwaliteit vooral af van het zoeken. Vindt hij het juiste stukje niet, dan helpt ook het beste model niet.
 
 Waarom niet gewoon alles in de prompt? Dat kan soms, maar het is duur per vraag, traag, en in een heel lange tekst ziet het model details over het hoofd.
 
@@ -745,7 +745,7 @@ Gebruik Plan of /plan als die beschikbaar is. Is dat in jouw versie anders? Vraa
 
 We vergelijken vandaag geen editors. Als jouw omgeving hapert, werken we samen op één laptop.
 
-## Slide 55 · Copilot bij Valcon: wat mag, hoe kom je eraan, en wat kost het?
+## Slide 55 · Wat mag, hoe kom je eraan, en wat kost het?
 
 *13:27:30–13:29:30 · 2 min · Beleid, licentieroute en kosten. Verwijs voor details naar de Valcon Copilot-training. Controleer vóór de dag het trainingsbudget aan AI Credits.*
 
@@ -869,7 +869,7 @@ Hoe snel dit verandert. In 2024 was het prompt engineering: de perfecte zin zoek
 
 Vier gevaren uit dit blok. Context rot: te veel of verouderde context maakt de agent slechter, niet beter. Sycofantie: het model geeft je gelijk omdat dat waarschijnlijk is. "Goed idee!" op een slecht idee. Vraag daarom expliciet om tegenargumenten. Supply chain: MCP-servers en skills van onbekende makers draaien met jouw rechten. En AI-slop: heel veel code die niemand begrijpt of kan onderhouden.
 
-## Slide 66 · Elke token telt, en vaak meer dan eens
+## Slide 66 · Zo houd je het tokenverbruik laag
 
 *14:29:30–14:30:30 · 1 min · Wijs aan dat context bij elke agentstap opnieuw meegaat. Bespreek compacte toolresultaten, staplimieten en gericht laden van skills. Eindig bij de rode balk: bespaar alleen als de evalkwaliteit overeind blijft.*
 
@@ -899,7 +899,7 @@ Vertel je buur één projectregel en één skill die in je werk nuttig kan zijn.
 
 *14:35–14:35:30 · 0.5 min · Korte introductie.*
 
-"Klaar! Alle tests slagen." Dat zei de agent. En dat klopt. En toch is de omzet fout. Dit blok gaat over hoe je dat ontdekt.
+De agent meldt dat alle tests slagen. Dat klopt. Toch is de omzet fout. Dit blok gaat over hoe je dat ontdekt.
 
 ## Slide 69 · Werkende maar foute code
 
@@ -907,7 +907,7 @@ Vertel je buur één projectregel en één skill die in je werk nuttig kan zijn.
 
 Een diff laat zien welke regels veranderden, een commit bewaart een gekozen wijziging in Git en revert maakt een nieuwe commit die een eerdere commit terugdraait. Bij WarmteWinkel lees je de diff van de omzetfilter, commit je het geteste herstel en draai je daarna de gesimuleerde fout terug. Een aansluitcontrole vergelijkt het resultaat met een onafhankelijke bron of totaal: sluit de gerapporteerde omzet aan op de oorspronkelijke geldige orders? Een geslaagde technische test bewijst dat niet automatisch.
 
-Eerst git, in één minuut, voor wie het nieuw is. Een commit is een foto van je code op dat moment; daar kun je altijd naar terug. Een diff laat zien wat er tussen twee foto's veranderd is, regel voor regel. En git revert maakt één foto ongedaan, door een nieuwe te maken die het terugdraait. Het spiekbriefje staat in de README. Gouden regel voor vanmiddag: commit voordat je een agent loslaat.
+Even git herhalen. Een commit is een foto van je code op dat moment; daar kun je altijd naar terug. Een diff laat zien wat er tussen twee foto's veranderd is, regel voor regel. En git revert maakt één foto ongedaan, door een nieuwe te maken die het terugdraait. Het spiekbriefje staat in de README. Dus: commit voordat je de agent iets laat wijzigen.
 
 De opdracht, in duo's. Een agent heeft revenue.py geschreven: omzet per klant, inclusief verzendkosten. De tests zijn groen. Toch klopt het niet.
 
@@ -919,7 +919,7 @@ Eén: vind de fout, en leg in één zin uit waarom de tests hem niet zien. Twee:
 
 Groene tests geven alleen zekerheid over wat ze daadwerkelijk controleren.
 
-## Slide 70 · Alles groen, en toch fout
+## Slide 70 · Alle tests groen, maar 73% van de meetstations ontbrak
 
 *15:05:30–15:06:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -959,7 +959,7 @@ Zou je dit morgen in productie zetten? Noem één concrete ontbrekende controle.
 
 *16:10–16:10:30 · 0.5 min · Korte introductie.*
 
-Het laatste inhoudelijke blok. Het verschil tussen een demo die werkt, en een systeem dat je durft te draaien. Jullie vraag van net, "zou je dit morgen in productie zetten?", beantwoorden we nu.
+Het laatste inhoudelijke blok: wat er nog moet gebeuren voordat je iets echt laat draaien. Jullie vraag van net, "zou je dit morgen in productie zetten?", beantwoorden we nu.
 
 ## Slide 75 · Zo komt code normaal in productie
 
@@ -967,7 +967,7 @@ Het laatste inhoudelijke blok. Het verschil tussen een demo die werkt, en een sy
 
 Een pull request is een voorstel om een branch samen te voegen dat anderen kunnen beoordelen; voor WarmteWinkel toon je daarin de omzetwijziging en het bewijs. CI betekent automatische controles bij een codewijziging, bijvoorbeeld de pytest-tests bij die pull request. De reviewer beoordeelt ook de bedrijfsregel, want CI weet alleen wat je hebt vastgelegd.
 
-Een paar van jullie werken nog niet in een productieteam. Daarom eerst de gewone route, helemaal zonder AI.
+Eerst de gewone route, helemaal zonder AI. Onder de eerste drie stappen staan de commando's: die typen jullie straks bij een klant zelf.
 
 (Volg de pijlen.) Je werkt op een branch: je eigen kopie, zodat je niets van een ander kapotmaakt. Je legt wijzigingen vast in commits, zodat je altijd terug kunt. Je doet een voorstel met een pull request; daar leest een collega mee, in de diff. Bij elke wijziging draaien de tests automatisch: dat heet CI. Pas als alles groen is en iemand het goedkeurde, voeg je het samen met de hoofdlijn: merge. En dan gaat het, via een test-omgeving, naar productie.
 
@@ -1011,7 +1011,7 @@ Werkwijze: branch, pull request, review door een mens, automatische tests, merge
 
 Open het deck op je laptop en vink aan wat jouw sprint-project al heeft. Wat niet aangevinkt is, komt straks terug in de eindcheck.
 
-## Slide 79 · Een code freeze in de chat is geen code freeze
+## Slide 79 · Een agent wist een productiedatabase
 
 *16:23:30–16:24:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1168,7 +1168,7 @@ Welke gewoonte uit vandaag blijft nuttig, ook als agents veel beter worden? Laat
 
 Wat moet je zelf blijven oefenen om het werk van een agent te kunnen beoordelen? Kies iets concreets. Je hoeft niet elke tool bij te houden; je moet wel kunnen vaststellen wat goed werk is.
 
-## Slide 93 · Schrijf op wat je deze maand met een agent gaat doen. De belangrijkste next step is: doen.
+## Slide 93 · Schrijf op wat je deze maand met een agent gaat doen.
 
 *16:49–16:50 · 1 min · Schrijf één voornemen op. Daarna 16:50–17:00 buffer en afronden.*
 

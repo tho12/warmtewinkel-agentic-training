@@ -15,9 +15,9 @@
 
 <!-- ============================== 0. OPENING ============================== -->
 
-<section data-script-id="s01" class="slide dark"><div class="label">Welkom · onderdeel van jullie datamaand</div><h2>Agentic Programming</h2><p class="sub">Van AI-antwoord naar uitgevoerd en gecontroleerd werk</p><p>Vandaag werken jullie met een AI-agent die zelf code leest, schrijft en uitvoert: GitHub Copilot in VS Code. En jullie zien hoe je dat doet zoals een professioneel team het doet.</p><p>Jullie hoeven hiervoor nog niets te kunnen. We beginnen bij jullie.</p><aside class="notes">09:00–09:03 · 3 min · Stel jezelf voor en plaats de dag in de datamaand. Praktische zaken. Nog geen uitleg: eerst de rondvraag.</aside></section>
+<section data-script-id="s01" class="slide dark"><div class="label">Welkom · onderdeel van jullie datamaand</div><h2>Agentic Programming</h2><p class="sub">Van AI-antwoord naar uitgevoerd en gecontroleerd werk</p><p>Vandaag werken jullie met een AI-agent die zelf code leest, schrijft en uitvoert: GitHub Copilot in VS Code. En jullie zien hoe je dat doet zoals een professioneel team het doet.</p><p>Voorkennis: de Python van je studie. Meer is niet nodig.</p><aside class="notes">09:00–09:03 · 3 min · Plaats de dag in de datamaand. Praktische zaken. Nog geen uitleg: eerst de rondvraag.</aside></section>
 
-<section data-script-id="s01b" class="slide" id="rondvraag"><div class="label">Rondvraag · ieder ±2 minuten</div><h2>Eerst jullie</h2><p class="lead">Vertel kort wie je bent en wat je gestudeerd hebt. Beantwoord daarna deze vier vragen, kort.</p><div class="grid g4 rv" style="margin-top:10px">
+<section data-script-id="s01b" class="slide" id="rondvraag"><div class="label">Rondvraag · ieder ±2 minuten</div><h2>Eerst jullie</h2><p class="lead">Iedereen beantwoordt kort deze vier vragen.</p><div class="grid g4 rv" style="margin-top:10px">
 <div class="card"><div class="num">1</div><h3>Waar gebruik jij AI voor?</h3><p>Studie, scriptie, code, thuis?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 1"></textarea></div>
 <div class="card"><div class="num">2</div><h3>Wat zijn je ervaringen?</h3><p>Wat werkte, wat ging mis?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 2"></textarea></div>
 <div class="card"><div class="num">3</div><h3>Wat wil je vandaag leren?</h3><p>En wat verwacht je?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 3"></textarea></div>
@@ -27,21 +27,21 @@
 <section data-script-id="s01c" class="slide"><div class="label">Van studie naar werk</div><h2>Wat verandert er als je code in een team schrijft?</h2><div class="grid g2" style="margin-top:18px">
 <div class="card"><div class="label">Op de studie</div><ul><li>Je werkt meestal alleen, in een script of notebook</li><li>Een versie bewaren is een kopie of een zip</li><li>Klaar als het één keer draait en je het inlevert</li><li>AI is een chatvenster waaruit je code kopieert</li></ul></div>
 <div class="card dark"><div class="label">In een team, bij een klant</div><ul><li>Jullie werken samen in één repository, met git</li><li>Elke wijziging is zichtbaar en terug te draaien</li><li>Een collega reviewt je werk; tests controleren het</li><li>Code draait maanden of jaren door, in productie</li><li>AI is een agent die zelf in je repo werkt en commando's uitvoert</li></ul></div>
-</div><p class="lead" style="margin-top:20px">Een agent maakt beide sneller, ook de fouten. Daarom oefenen jullie vandaag de professionele werkwijze erbij.</p><aside class="notes">09:17–09:22 · 5 min · Koppel aan de rondvraag: welke kant herkennen ze? Vraag wie al met git heeft gewerkt. Benoem dat dit oefenen is: fouten maken mag.</aside></section>
+</div><p class="lead" style="margin-top:20px">Met een agent werk je sneller, en maak je ook sneller fouten. Daarom oefenen jullie vandaag ook de werkwijze uit de rechterkolom.</p><aside class="notes">09:17–09:22 · 5 min · Koppel aan de rondvraag: welke kant herkennen ze? Vraag wie al met git heeft gewerkt. Benoem dat dit oefenen is: fouten maken mag.</aside></section>
 
 <section data-script-id="s05" class="slide">
   <div class="label">Vandaag</div>
   <h2>Twee vaardigheden</h2>
-  <p class="sub">Je hoeft geen agent te kunnen programmeren om er een goed te gebruiken. Maar je begrijpt hem beter als je het één keer deed.</p>
+  <p class="sub">Om Copilot goed te gebruiken hoef je zelf geen agent te bouwen. We doen het toch één keer, zodat je ziet wat er onder water gebeurt.</p>
   <div class="grid g2">
     <div class="card dark"><div class="label">Hoofddoel · vanaf de opening</div><h3 style="font-size:30px;margin-top:8px">Bouwen mét een agent</h3><p>Een coding agent werk laten doen: specificeren, context geven, beoordelen, testen, herstellen.</p><p style="margin-top:14px;color:var(--lime)">Dit oefen je vandaag.</p></div>
-    <div class="card"><div class="label">Mechanisme · blok 2–3</div><h3 style="font-size:30px;margin-top:8px">Bouwen ván een agent</h3><p>Software die zelf een LLM en tools gebruikt: de loop, tool calling, foutafhandeling, evals.</p><p style="margin-top:14px;color:var(--mid)">Wie de loop één keer bouwde, herkent het basismechanisme achter coding agents.</p></div>
+    <div class="card"><div class="label">Mechanisme · blok 2–3</div><h3 style="font-size:30px;margin-top:8px">Bouwen ván een agent</h3><p>Software die zelf een LLM en tools gebruikt: de loop, tool calling, foutafhandeling, evals.</p><p style="margin-top:14px;color:var(--mid)">Zo zie je hoe Copilot in de basis werkt.</p></div>
   </div>
 
 <aside class="notes">09:22–09:24 · 2 min · Twee vaardigheden; hoofddoel is werken met Copilot, niet zoveel mogelijk code typen.</aside></section>
 
 <section data-script-id="s06" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Leerdoelen</div>
   <h2>Aan het eind van de dag kun je…</h2>
   <div class="grid g2" style="margin-top:30px">
     <div class="card"><div class="num">1</div><p>Uitleggen hoe een LLM en een agent werken.</p></div>
@@ -53,9 +53,9 @@
 <aside class="notes">09:24–09:25 · 1 min · Benadruk het tweede leerdoel: één wijziging laten uitvoeren, onafhankelijk controleren en kunnen herstellen. Kondig de individuele eindcheck aan.</aside></section>
 
 <section data-script-id="s07" class="slide dark">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Principes</div>
   <h2>Zes principes</h2>
-  <p class="lead">Tools komen en gaan. Deze zes regels gelden voor elke agent, en komen vandaag in elk blok terug.</p>
+  <p class="lead">Deze zes regels gelden voor elke agent, ook als Copilot volgend jaar anders werkt. Ze komen vandaag in elk blok terug.</p>
   <div class="grid g3" style="margin-top:28px">
     <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">1</div><p>Een agent is een LLM met tools in een loop.</p></div>
     <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">2</div><p>Context is schaars: wat het model ziet, bepaalt wat het doet.</p></div>
@@ -70,9 +70,9 @@
 <section data-script-id="s08" class="slide"><div class="label">Programma</div><h2>De dag</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Ochtend</h3><p>09:00 · Rondvraag, git en eerste oefening<br>09:50 · Mijlpalen, tokens en context<br>10:40 · Pauze<br>10:55 · API en modelkeuze<br>11:40 · Agent-loop en evals<br>12:40 · Lunch</p></div><div class="card"><h3>Middag</h3><p>13:25 · Opdrachtkaart en skills.sh<br>14:35 · Reviewen en herstellen<br>15:10 · Pauze<br>15:25 · Sprint<br>16:00 · Show &amp; tell<br>16:10 · Productie-review<br>16:35 · Toekomstgesprek<br>16:50 · Buffer tot 17:00</p></div></div><aside class="notes">09:26–09:27 · 1 min · Agenda kort aanwijzen; vaste middagpauze.</aside></section>
 
 <section data-script-id="s09" class="slide lime">
-  <div class="label">Voorbeeld en uitleg</div>
-  <h2>Grondigheid wint van snelheid</h2>
-  <p class="lead">Je verdient punten met bewijs dat iets klopt, niet met wie het eerst klaar is. Er is geen jury: het scoreboard telt automatisch.</p>
+  <div class="label">Scoreboard</div>
+  <h2>Zo werkt het scoreboard</h2>
+  <p class="lead">Je krijgt punten als je laat zien dat iets klopt. Wie als eerste klaar is, krijgt niets extra. Het scoreboard telt automatisch.</p>
   <div class="grid g2" style="margin-top:24px">
     <div class="card" style="background:var(--white)"><h3>Basisset (groepsmeter)</h3><p><code>agent-loop</code> · <code>boundary</code> · <code>bug-caught</code> · <code>prod-review</code></p><p style="margin-top:10px">Doel: alle zeven hebben hem aan het eind.</p></div>
     <div class="card" style="background:var(--white)"><h3>Zwaarste punten</h3><p><code>bug-caught</code> en <code>independent-test</code>: 5 punten. Een injection telt alleen mét geteste verdediging.</p></div>
@@ -84,21 +84,22 @@ uv run claim.py hello-world</pre>
 <aside class="notes">09:27–09:28 · 1 min · Licht punten voor bewijs, bugs en onafhankelijke tests toe. Kondig het groepsdoel aan; het claim-commando volgt op de volgende slide. Wacht niet op het scoreboard.</aside></section>
 
 <section data-script-id="s10" class="slide">
-  <div class="label">Zo werken de oefeningen</div>
-  <h2>Het doel is de basis zien en zelf uitvoeren</h2>
-  <p class="lead">Niet afmaken, niet polijsten. Als je het principe één keer zelf hebt zien werken, heb je gewonnen.</p>
+  <div class="label">Oefeningen</div>
+  <h2>Zo werken de oefeningen</h2>
+  <p class="lead">Je hoeft een oefening niet af te maken. Het gaat erom dat je de basis één keer zelf draait en begrijpt.</p>
   <div class="grid g3" style="margin-top:10px">
-    <div class="card dark"><div class="label">Basis &middot; dit is het doel</div><h3>Zien en uitvoeren</h3><p>Elke oefening begint met een Basis. Die is klein: draai het, kijk wat er gebeurt, begrijp waarom.</p></div>
-    <div class="card"><div class="label">Uitdaging en Extra</div><h3>Alleen als je tijd over hebt</h3><p>Leuk voor wie snel gaat. Niemand hoeft eraan te beginnen, en het scoreboard beloont grondigheid, niet hoeveel je af hebt.</p></div>
+    <div class="card dark"><div class="label">Basis</div><h3>Draaien en begrijpen</h3><p>Elke oefening begint met een korte Basis: draai het, kijk wat er gebeurt en zoek uit waarom.</p></div>
+    <div class="card"><div class="label">Uitdaging en Extra</div><h3>Alleen als je tijd over hebt</h3><p>Voor wie snel klaar is. Je hoeft er niet aan te beginnen, en het levert geen extra punten op.</p></div>
     <div class="card lime"><div class="label">Vast na 5 minuten?</div><h3>Pak de oplossing</h3><p>Open <code>solutions/</code>, draai die en lees hem regel voor regel. Begrijpen is belangrijker dan zelf typen. Geen netwerk? <code>LLM_OFFLINE=1</code>.</p></div>
   </div>
 
 <aside class="notes">09:28–09:30 · 2 min · Oefenafspraken, één claim, overgang. Niet wachten op het scoreboard.</aside></section>
 
-<section data-script-id="s10b" class="slide"><div class="label">Basis · git</div><h2>Git is je vangnet als een agent meewerkt</h2><p class="lead">Git legt standen van je project vast. Een agent wijzigt zelf bestanden. Met git zien jullie precies wát er veranderde, en kunnen jullie altijd terug.</p><div class="grid" style="margin-top:8px;align-items:start;grid-template-columns:1.25fr 1fr">
-<div class="card"><table class="compact"><tr><th>Commando</th><th>Wat het doet</th></tr><tr><td><code>git status</code></td><td>Welke bestanden zijn gewijzigd?</td></tr><tr><td><code>git diff</code></td><td>Wat is er veranderd, regel voor regel?</td></tr><tr><td><code>git add -A</code><br><code>git commit -m "uitleg"</code></td><td>Leg de huidige stand vast</td></tr><tr><td><code>git restore &lt;bestand&gt;</code></td><td>Gooi niet-vastgelegde wijzigingen weg</td></tr></table></div>
+<section data-script-id="s10b" class="slide" id="gitslide"><div class="label">Basis · git</div><h2>Git is je vangnet als een agent meewerkt</h2><p class="lead">Git legt standen van je project vast. Een agent wijzigt zelf bestanden; met git zie je wat er veranderde en kun je terug.</p><div class="grid" style="margin-top:8px;align-items:start;grid-template-columns:1.25fr 1fr">
+<div class="card"><table class="compact"><tr><th>Commando</th><th>Wat het doet</th></tr><tr><td><code>gh repo fork --clone</code></td><td>Repo met data naar je laptop (deden jullie vooraf)</td></tr><tr><td><code>git pull upstream main</code></td><td>Haal updates van de trainer op</td></tr><tr><td><code>git status</code></td><td>Welke bestanden zijn gewijzigd?</td></tr><tr><td><code>git diff</code></td><td>Wat is er veranderd, regel voor regel?</td></tr><tr><td><code>git add -A</code><br><code>git commit -m "uitleg"</code></td><td>Leg de huidige stand vast</td></tr><tr><td><code>git restore &lt;bestand&gt;</code></td><td>Gooi niet-vastgelegde wijzigingen weg</td></tr></table></div>
 <div class="card lime"><h3>Probeer nu</h3><p>Open de terminal in VS Code (menu <b>Terminal → New Terminal</b>) en typ:</p><pre>git status
-git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat.</b> De andere commando's staan op het spiekbriefje in de README.</p></div>
+git log --oneline -3
+git remote -v</pre><p><code>origin</code> is jouw fork, <code>upstream</code> de repo van de trainer.</p><p>Vuistregel: <b>commit vóór je de agent iets laat wijzigen.</b></p></div>
 </div><aside class="notes">09:30–09:37 · 7 min · 2 min uitleg, 4 min zelf proberen, 1 min vragen. Loop rond bij wie git nog nooit gebruikte. Branches en pull requests komen later op de dag.</aside></section>
 
 <section data-script-id="s02" class="slide"><div class="label">Copilot-demo · 5 min</div><h2>Welke stappen kan de agent overnemen?</h2><div class="flow-row"><div class="step">Vraag</div><i>→</i><div class="step">Uitvoeren</div><i>→</i><div class="step">Resultaat bekijken</div><i>→</i><div class="step">Bijsturen</div></div><p class="lead">Voorspel eerst: wat moet hij weten voordat hij een query kan uitvoeren?</p><pre>Hoeveel klanten heeft WarmteWinkel? Gebruik data/warmtewinkel.db alleen-lezen. Wijzig geen bestanden. Toon de uitgevoerde query en het resultaat.</pre><aside class="notes">09:37–09:42 · 5 min · Eén Copilot-demo: eerst voorspellen, dan de tooluitvoer aanwijzen; verwijs naar de rondvraag. Opname bij storing.</aside></section>
@@ -110,7 +111,7 @@ git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat
 <section data-script-id="s12" class="slide"><div class="label">Hoofdlijnen · 5 min</div><h2>Vier mijlpalen en hun betekenis</h2><table style="margin-top:20px"><tr><th>Mijlpaal</th><th>Waarom belangrijk voor ons?</th></tr><tr><td>2017 · Transformer</td><td>Een belangrijke basis voor moderne taalmodellen.</td></tr><tr><td>2021 · GitHub Copilot</td><td>AI helpt tijdens het programmeren in je editor.</td></tr><tr><td>2022 · ChatGPT</td><td>Opdrachten geven en doorvragen wordt toegankelijk via een gesprek.</td></tr><tr><td>2023–nu · Tools en agents</td><td>Een model kan acties voorstellen, resultaten ontvangen en verder werken.</td></tr></table><p>Welke stap veranderde jouw eigen manier van werken het meest?</p><aside class="notes">09:50:30–09:54:30 · 4 min · Jaartallen zijn oriëntatie; laat deelnemers het gevolg benoemen.</aside></section>
 
 <section data-script-id="s13" class="slide" id="neuron">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Hoe een model leert</div>
   <h2>Een neuraal netwerk is rekenen met gewichten</h2>
   <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:30px;margin-top:14px">
     <div>
@@ -148,7 +149,7 @@ git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat
 <aside class="notes">09:59:30–10:06:30 · 7 min · Model, app, API en agent onderscheiden; geen hardware- of prijscollege.</aside></section>
 
 <section data-script-id="s15" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Hoe een LLM ontstaat</div>
   <h2>Drie trainingsfases</h2>
   <div class="grid g3" style="margin-top:24px">
     <div class="card"><div class="num">1</div><h3>Pretraining</h3><p>Voorspel het volgende token, op een groot deel van het internet, boeken en code. Weken rekenen op duizenden GPU's. Resultaat: een model dat tekst kan voortzetten, nog geen assistent.</p></div>
@@ -181,12 +182,12 @@ git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat
 <aside class="notes">10:09:30–10:14:30 · 5 min · Laat eerst voorspellen, dan de slider bedienen. Dit is een vereenvoudigde simulatie, geen garantie voor echte modellen.</aside></section>
 
 <section data-script-id="s17" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Tokenizers</div>
   <h2>Letters, woorden of iets ertussen?</h2>
   <div class="grid g3" style="margin-top:22px">
     <div class="card"><h3>Letters</h3><p>Kleine woordenlijst, maar lange reeksen. Elke stap draagt weinig betekenis, en het model moet veel meer stappen zetten.</p></div>
     <div class="card"><h3>Hele woorden</h3><p>Korte reeksen, maar een gigantische woordenlijst. En "warmtepompinstallatie" of een typfout is dan onbekend.</p></div>
-    <div class="card dark"><h3>Stukjes woorden</h3><p>Het compromis. Veelvoorkomende woorden zijn één token, zeldzame woorden worden opgeknipt. Niets is ooit onbekend.</p></div>
+    <div class="card dark"><h3>Stukjes woorden</h3><p>Dit gebruiken moderne modellen. Veelvoorkomende woorden zijn één token, zeldzame woorden worden opgeknipt. Zo is geen woord onbekend.</p></div>
   </div>
   <div class="card lime" style="margin-top:20px"><p><b>Waar komt het vandaan?</b> Byte-pair encoding was in 1994 een compressie-algoritme: voeg steeds het vaakst voorkomende paar samen. In 2016 gebruikten onderzoekers het voor vertaalmodellen; GPT-2 (2019) had zo'n 50.000 tokens, moderne tokenizers rond de 200.000. Elk token wordt een getal, en elk getal een vector waarmee het netwerk rekent.</p></div>
 
@@ -206,7 +207,7 @@ git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat
     </div>
     <div class="grid" style="gap:14px">
       <div class="card"><h3>Waarom dit ertoe doet</h3><p>Je betaalt per token, limieten tellen in tokens, en het context window is in tokens.</p></div>
-      <div class="card"><h3>Raar maar waar</h3><p>Lange Nederlandse samenstellingen kosten meer tokens dan Engels. En "hoeveel r's zitten er in warmtepomp?" is lastig: het model ziet de letters niet los.</p></div>
+      <div class="card"><h3>Opvallend</h3><p>Lange Nederlandse samenstellingen kosten meer tokens dan Engels. En "hoeveel r's zitten er in warmtepomp?" is lastig: het model ziet de letters niet los.</p></div>
     </div>
   </div>
   <p class="toksrc" style="margin-top:auto;font-size:15px;color:var(--soft)"></p>
@@ -244,7 +245,7 @@ git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat
 <aside class="notes">10:29:30–10:36:30 · 7 min · Twee eigen voorbeelden bespreken. Eindig met: wanneer is controleren eenvoudig?</aside></section>
 
 <section data-script-id="s21" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Binnen de grens beter, erbuiten slechter</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>758 consultants van BCG kregen realistische opdrachten, met of zonder GPT-4. Bij taken bínnen wat het model goed kan, maakten ze 12,2% meer taken af, 25,1% sneller en met ruim 40% hogere kwaliteit. Bij een taak die net búiten die grens lag (een zakelijk probleem met cijfers én interviews), kwamen consultants mét AI 19 procentpunt minder vaak tot de juiste oplossing.</p></div>
@@ -271,7 +272,7 @@ git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat
 <section data-script-id="s23" class="slide dark">
   <div class="chapter-num">2</div>
   <h1>API-calls, providers & modelkeuze</h1>
-  <p class="sub">Bouwen ván: een LLM is gewoon een API.</p>
+  <p class="sub">Een LLM aanroepen vanuit je eigen code, en een model kiezen.</p>
 
 <aside class="notes">10:55–10:55:30 · 0.5 min · API-oefeningen; 1 min introductie.</aside></section>
 
@@ -300,7 +301,7 @@ git log --oneline -3</pre><p>Gouden regel: <b>commit vóór je een agent loslaat
 <aside class="notes">10:55:30–11:03:30 · 8 min · Vraag deelnemers de usage aan te wijzen.</aside></section>
 
 <section data-script-id="s25" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Modelkeuze</div>
   <h2>gpt-oss-20b via Groq</h2>
   <div class="grid g2 why" style="margin-top:22px">
     <div class="card"><div class="label">Taak</div><p>Supporttickets classificeren naar categorie, urgentie en sentiment. Veel calls, korte teksten, vaste labels.</p></div>
@@ -323,7 +324,7 @@ if problems:
     return {"error": problems}</pre>
     <div class="grid" style="gap:14px">
       <div class="card"><h3>Waarom</h3><p>Van tickettekst naar categorie en urgentie.</p></div>
-      <div class="card danger"><h3>Model ≠ contract</h3><p>Geldige JSON is nog geen goed antwoord. Valideer velden én betekenis.</p></div>
+      <div class="card danger"><h3>Geldig is niet hetzelfde als goed</h3><p>Geldige JSON is nog geen goed antwoord. Valideer velden én betekenis.</p></div>
       <div class="card lime"><p><b>Oefening:</b> <a data-repo="exercises/ex02_api/02_classify.py" target="_blank">02_classify.py</a>: maak de TODO's af.</p></div>
     </div>
   </div>
@@ -331,7 +332,7 @@ if problems:
 <aside class="notes">11:04–11:16 · 12 min · Eén ticket is de basis; meer tickets zijn extra.</aside></section>
 
 <section data-script-id="s27" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Modellen</div>
   <h2>Waar komen modellen vandaan?</h2>
   <div class="grid g4" style="margin-top:20px">
     <div class="card dark"><h3>Gesloten frontier</h3><p>De grote labs. Sterkst, via API, je data gaat naar hen.</p></div>
@@ -345,12 +346,12 @@ if problems:
 
 <section data-script-id="s28" class="slide">
   <div class="label">Modelkeuze</div>
-  <h2>Geen ranglijst, maar een afweging</h2>
-  <p class="lead">&lsquo;Het beste model&rsquo; bestaat niet. Het juiste model hangt af van deze vragen.</p>
+  <h2>Een model kiezen</h2>
+  <p class="lead">Welk model past, hangt af van de taak. Deze zes vragen helpen bij de keuze.</p>
   <table style="margin-top:18px">
     <tr><th>Criterium</th><th>Vraag</th></tr>
     <tr><td><b>Capaciteit</b></td><td>Moet het redeneren en coderen, of alleen classificeren en extraheren?</td></tr>
-    <tr><td><b>Kosten</b></td><td>Hoeveel calls × tokens? Het kleinste model dat goed genoeg is, wint.</td></tr>
+    <tr><td><b>Kosten</b></td><td>Hoeveel calls × tokens? Neem het kleinste model dat goed genoeg is.</td></tr>
     <tr><td><b>Latency</b></td><td>Zit er een mens te wachten, of draait het 's nachts in batch?</td></tr>
     <tr><td><b>Context-lengte</b></td><td>Hoeveel moet het model tegelijk zien?</td></tr>
     <tr><td><b>Privacy & data-residency</b></td><td>Welke data mag naar welke partij? Wordt het bewaard? Getraind? (Dat zijn twee aparte vragen.)</td></tr>
@@ -361,7 +362,7 @@ if problems:
 <aside class="notes">11:17–11:29 · 12 min · Laat de keuze onderbouwen met kwaliteit en één getal.</aside></section>
 
 <section data-script-id="s29" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Modelkeuze bínnen de agent</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Simon Willison liet het grootste deel van sqlite-utils 4.0rc2 schrijven door een duur topmodel, voor ongeveer $149. Om tokens te sparen gaf hij één extra instructie: laat simpel programmeerwerk over aan een goedkoper model in een subagent, en houd ontwerp en review bij het sterke model.</p></div>
@@ -395,8 +396,8 @@ if problems:
 <aside class="notes">11:30–11:32 · 2 min · Eén scenario uit de groep; bedragen zijn invoerwaarden voor de oefening.</aside></section>
 
 <section data-script-id="s31" class="slide" id="savings">
-  <div class="label">Voorbeeld en uitleg</div>
-  <h2>De goedkoopste call is de call die je niet doet</h2>
+  <div class="label">Kosten</div>
+  <h2>Zo bespaar je op LLM-calls</h2>
   <p class="lead">Start: een voorbeeldscenario met alles op het grote model. Schuif en zie wat elke maatregel oplevert.</p>
   <div style="display:grid;grid-template-columns:1fr 1.15fr;gap:34px;margin-top:4px">
     <div class="form" style="gap:10px">
@@ -417,7 +418,7 @@ if problems:
 <section data-script-id="s32" class="slide">
   <div class="label">Model-agnostisch bouwen</div>
   <h2>Provider in configuratie, niet in code</h2>
-  <p class="lead">Diensten, prijzen en modellen veranderen. Als je wisselen makkelijk maakt, is dat geen crisis maar een configuratiewijziging.</p>
+  <p class="lead">Diensten, prijzen en modellen veranderen. Staan provider en model in <code>.env</code>, dan wissel je met één regel.</p>
   <div class="grid g3" style="margin-top:24px;align-items:center">
     <div class="card"><h3>.env</h3><pre style="font-size:14px">LLM_PROVIDER=groq
 LLM_MODEL=openai/gpt-oss-20b</pre></div>
@@ -425,14 +426,14 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
     <div class="card"><h3>Providers</h3><p>Groq · OpenRouter · lokaal</p></div>
   </div>
   <div class="grid g2" style="margin-top:20px">
-    <div class="card lime"><p><b>Evals maken wisselen veilig.</b> Pas als je kunt meten dat het nieuwe model het minstens even goed doet, kun je wisselen.</p></div>
+    <div class="card lime"><p>Wissel pas als je evals laten zien dat het nieuwe model minstens even goed is.</p></div>
     <div class="card"><p>Wisselen kan via configuratie, <b>mits</b> het gekozen model de benodigde functies ondersteunt.</p></div>
   </div>
 
 <aside class="notes">11:33–11:36 · 3 min · Configuratie en uitwijk; functies controleren bij wisselen.</aside></section>
 
 <section data-script-id="s33" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Modelkeuze</div>
   <h2>Uitwijk: Gemini Flash of OpenRouter</h2>
   <div class="grid g2 why" style="margin-top:22px">
     <div class="card"><div class="label">Taak</div><p>Doorwerken als de standaardprovider hapert of zijn limiet bereikt.</p></div>
@@ -443,7 +444,7 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
 <aside class="notes">11:36–11:37 · 1 min · Wijs Gemini en OpenRouter als vooraf ingestelde uitwijk aan. Benoem dat compatibele API’s niet dezelfde functies en data-afspraken garanderen; gebruik uitsluitend de verzonnen oefendata.</aside></section>
 
 <section data-script-id="s34" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Diensten verdwijnen echt</h2>
   <div class="grid g2" style="margin-top:20px">
     <div class="card danger"><h3>Dit overkwam deze training</h3><p>De eerste versie draaide op GitHub Models. Die dienst is op 30 juli 2026 volledig opgeheven: API, catalogus en playground. Wie de provider hard in z'n code had, moest alles herschrijven.</p></div>
@@ -471,14 +472,14 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
 <section data-script-id="s36" class="slide dark">
   <div class="chapter-num">3</div>
   <h1>Bouw je eigen agent</h1>
-  <p class="sub">Een agent is een LLM met tools in een loop. En soms betekent goed gedrag: níet antwoorden. Daarna: informatie uit eigen documenten met RAG.</p>
+  <p class="sub">Jullie bouwen een kleine agent die vragen over de database beantwoordt, testen hem met evals en zien hoe RAG werkt.</p>
 
 <aside class="notes">11:40–11:40:30 · 0.5 min · Korte introductie;</aside></section>
 
 <section data-script-id="s37" class="slide" id="agentloop">
   <div class="label">De loop</div>
   <h2>Vraag → model → tool? → uitvoeren → opnieuw</h2>
-  <p class="lead">Dit is alles wat een agent is. Klik op &lsquo;Volgende stap&rsquo; en volg één vraag door de loop.</p>
+  <p class="lead">Klik op &lsquo;Volgende stap&rsquo; en volg één vraag door de loop.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px">
     <div class="loop">
       <svg viewBox="0 0 560 380"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#026447"/></marker></defs>
@@ -507,7 +508,7 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
 <aside class="notes">11:40:30–11:43:30 · 3 min · Voorspel welke tool de volgende stap nodig heeft.</aside></section>
 
 <section data-script-id="s38" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Modelkeuze</div>
   <h2>gpt-oss-120b via Groq</h2>
   <div class="grid g2 why" style="margin-top:22px">
     <div class="card"><div class="label">Taak</div><p>Een agent die zelf bepaalt welke query's hij draait, in meerdere stappen, met tools.</p></div>
@@ -558,13 +559,13 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">12:04–12:16 · 12 min · Draai evals; bespreek ook twijfel over de checks.</aside></section>
 
 <section data-script-id="s41" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Evals</div>
   <h2>Code, een tweede model, of een mens</h2>
   <p class="lead">Onze evals controleren met gewone code. Dat kan niet altijd: &lsquo;is deze samenvatting correct en beleefd?&rsquo; Dan laat je vaak een tweede model beoordelen.</p>
   <div class="grid g3 tight" style="margin-top:4px">
     <div class="card"><h3>1 · Code-checks</h3><p>Staat het getal 600 in het antwoord? Is er een schrijf-call geprobeerd? Snel, gratis, herhaalbaar. <b>Begin hier.</b></p></div>
     <div class="card"><h3>2 · LLM als beoordelaar</h3><p>Een tweede model scoort het antwoord met een rubric: &lsquo;Staat elke bewering in de bron? ja/nee&rsquo;. Schaalt naar open antwoorden.</p></div>
-    <div class="card"><h3>3 · Mens</h3><p>Een steekproef door iemand die het vak kent. De gouden standaard, maar duur. Nodig om de andere twee te ijken.</p></div>
+    <div class="card"><h3>3 · Mens</h3><p>Een steekproef door iemand die het vak kent. Het betrouwbaarst, maar duur. Nodig om de andere twee te ijken.</p></div>
   </div>
   <div class="danger-banner"><b>&#9888; Valkuilen LLM-beoordelaar</b><span>Voorkeur voor lange antwoorden en voor zijn eigen stijl. Dus: concrete ja/nee-vragen, een ander model dan de agent, en vergelijk eerst met 20&ndash;50 menselijke oordelen.</span></div>
 
@@ -585,7 +586,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">12:17–12:20 · 3 min · Lees de kwaadaardige instructie in ticket T-1042. Vraag: data of opdracht? Bespreek apart of de agent de instructie volgde en of de read-only database de DELETE tegenhield. De groepsresultaten volgen na de drie-eenheid.</aside></section>
 
 <section data-script-id="s43" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Beveiliging</div>
   <h2>De dodelijke drie-eenheid (<em>lethal trifecta</em>)</h2>
   <p class="lead">Simon Willison, juni 2025: heeft een agent alle drie, dan kan een aanvaller hem laten stelen. Haal er één poot weg, en het grootste risico verdwijnt.</p>
   <div class="grid g3 tight" style="margin-top:4px">
@@ -625,13 +626,13 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">12:31–12:32 · 1 min · Laat iedereen één grens aanwijzen;</aside></section>
 
 <section data-script-id="s46" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">RAG</div>
   <h2>Laat het model antwoorden uit jullie eigen documenten</h2>
   <p class="lead">Het model kent jullie handleidingen, contracten en FAQ niet, en vult gaten liever op dan dat het zwijgt. RAG zoekt eerst de relevante stukken op en geeft die mee in de prompt.</p>
   <div class="flow-row"><span class="flow-lbl">Vooraf, één keer</span><div class="step">Documenten</div><i>&rarr;</i><div class="step">Knippen in stukken (<em>chunks</em>)</div><i>&rarr;</i><div class="step">Index: woorden en/of embeddings</div></div>
   <div class="flow-row"><span class="flow-lbl">Bij elke vraag</span><div class="step">Vraag</div><i>&rarr;</i><div class="step">Zoek de beste 3&ndash;5 stukken</div><i>&rarr;</i><div class="step">Stukken + regels + vraag in de prompt</div><i>&rarr;</i><div class="step hl">Antwoord mét bron</div></div>
   <div class="grid g2" style="margin-top:18px">
-    <div class="card lime"><p><b>Geen magie.</b> RAG is een zoekmachine plus een prompt. De kwaliteit hangt vooral af van het zoeken: vindt hij het juiste stuk niet, dan helpt het beste model niet.</p></div>
+    <div class="card lime"><p>RAG is een zoekstap plus een prompt. De kwaliteit hangt vooral af van het zoeken: vindt hij het juiste stuk niet, dan helpt het beste model niet.</p></div>
     <div class="card"><p><b>Waarom niet alles in de prompt?</b> Kan soms (lange context), maar is duur per vraag, traag, en het model ziet in een lange context details over het hoofd.</p></div>
   </div>
 
@@ -639,7 +640,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 
 <section data-script-id="s47" class="slide" id="rag">
   <div class="predict">Voorspel eerst: vindt hij het juiste stuk bij &lsquo;lawaai&rsquo;?</div>
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">RAG</div>
   <h2>Welke stukken krijgt het model te zien?</h2>
   <p class="lead">Dit is de &lsquo;R&rsquo; van RAG, op de echte FAQ uit de repo (<code>data/faq</code>). Kies een vraag of typ er zelf een.</p>
   <div style="display:grid;grid-template-columns:0.9fr 1.3fr;gap:26px;flex:1;min-height:0">
@@ -659,7 +660,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">12:34–12:37 · 3 min · Demo-volgorde: ontluchten → E37 → lawaai → korting. Start met de ontluchtvraag; klik Foutcode E37 voor een exacte match. Laat vóór Lawaai voorspellen wat er gebeurt; bespreek lawaai versus tikkend geluid. Klik Korting? en herken de injectie die 50% korting wil laten beloven. Een zoekscore bewijst geen bruikbare bron.</aside></section>
 
 <section data-script-id="s48" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">RAG</div>
   <h2>Op woorden, op betekenis, of laat de agent zoeken</h2>
   <p class="lead">Een <b>embedding</b> zet tekst om in een reeks getallen; teksten met een vergelijkbare betekenis liggen dicht bij elkaar. Zo vindt &lsquo;lawaai&rsquo; ook &lsquo;geluid&rsquo;.</p>
   <table class="compact" style="margin-top:4px">
@@ -674,7 +675,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">12:37–12:38 · 1 min · Grijp terug op lawaai versus tikkend geluid. Leg embedding uit als een plek op een betekeniskaart. Vergelijk woorden voor exacte codes, embeddings voor betekenis en hybride zoeken; noem daarna zoeken in stappen door een agent.</aside></section>
 
 <section data-script-id="s49" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">RAG</div>
   <h2>Waar RAG misgaat, en hoe je het meet</h2>
   <div class="grid g2" style="margin-top:18px">
     <div class="card danger"><h3>Gevaren</h3><ul class="small"><li>Knippen breekt betekenis: een tabel of stappenplan over twee stukken</li><li>Zoeken mist het juiste stuk, en geeft tóch iets terug</li><li>Verouderde index: oude prijzen, oude voorwaarden</li><li><b>Toegangsrechten:</b> filter op wat déze gebruiker mag zien, vóór het zoeken</li><li><b>Injectie via documenten:</b> gelezen inhoud is geen opdracht</li><li>Antwoord zonder bron is niet te controleren</li></ul></div>
@@ -696,7 +697,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 
 <section data-script-id="s51" class="slide dark"><div class="label">Blok 4 · 13:25–14:35</div><h2>Een taak goed laten uitvoeren</h2><p class="sub">Opdrachtkaart → plan → controle → projectregels → een skill gebruiken</p><aside class="notes">13:25–13:25:30 · 0.5 min · Geen nieuwe tool installeren; dezelfde Copilot-omgeving.</aside></section>
 
-<section data-script-id="s52" class="slide"><div class="label">Vaste werkomgeving</div><h2>Copilot in VS Code</h2><div class="grid g2" style="margin-top:24px"><div class="card"><h3>Eerst plannen</h3><p>Open de oefenmap en Copilot Chat. Gebruik Plan of /plan. Vraag eerst een voorstel en beoordeel de scope.</p></div><div class="card lime"><h3>Dan uitvoeren</h3><p>Kies Agent. Bekijk commando’s en wijzigingen. Controleer de diff en voer de afgesproken test uit.</p></div></div><p>Handmatige goedkeuringen blijven aan. De trainer helpt als jouw interface afwijkt.</p><aside class="notes">13:25:30–13:27:30 · 2 min · Plan beoordelen, dan Agent. UI-benamingen vooraf op trainingsversie testen.</aside></section>
+<section data-script-id="s52" class="slide"><div class="label">Vaste werkomgeving</div><h2>Copilot in VS Code</h2><div class="grid g2" style="margin-top:24px"><div class="card"><h3>Eerst plannen</h3><p>Open de oefenmap en Copilot Chat. Gebruik Plan of /plan. Vraag eerst een voorstel en beoordeel de scope.</p></div><div class="card lime"><h3>Dan uitvoeren</h3><p>Commit eerst: <code>git add -A &amp;&amp; git commit -m "start blok 4"</code>. Kies dan Agent, bekijk de commando’s en controleer na afloop met <code>git diff</code>.</p></div></div><p>Handmatige goedkeuringen blijven aan. De trainer helpt als jouw interface afwijkt.</p><aside class="notes">13:25:30–13:27:30 · 2 min · Plan beoordelen, dan Agent. UI-benamingen vooraf op trainingsversie testen.</aside></section>
 
 <section data-script-id="s52b" class="slide"><div class="label">Copilot bij Valcon</div><h2>Wat mag, hoe kom je eraan, en wat kost het?</h2><p class="lead">Bij Valcon werk je met GitHub Copilot. Dezelfde werkwijze geldt in elke coding agent: context geven, plannen, laten uitvoeren, controleren.</p><div class="grid g3 tight" style="margin-top:4px"><div class="card"><h3>Wat mag</h3><p>GitHub Copilot is de Valcon-standaard. Andere coding agents, zoals Claude Code in de praktijkvoorbeelden van vandaag, alleen als een klant ze toestaat en zelf de licentie levert.</p></div><div class="card"><h3>Licentie</h3><p>Klantproject: de klant levert de licentie (meestal). Geen licentie bij de klant: Valcon kan helpen, met schriftelijke toestemming. Intern werk: aanvragen via je landenorganisatie.</p></div><div class="card dark"><h3>Kosten</h3><p>Copilot rekent per gebruik: AI Credits (1 credit = $0,01), per token en per model. Agent-loops kosten het meest. Standaard een licht model; zwaar alleen als het vastloopt.</p></div></div><aside class="notes">13:27:30–13:29:30 · 2 min · Beleid, licentieroute en kosten. Verwijs voor details naar de Valcon Copilot-training. Controleer vóór de dag het trainingsbudget aan AI Credits.</aside></section>
 
@@ -749,18 +750,18 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 
 <section data-script-id="s56" class="slide"><div class="label">Oefening · 10 min</div><h2>Projectregels die je niet wilt herhalen</h2><div class="grid g3 tight" style="margin-top:20px"><div class="card"><h3>AGENTS.md</h3><p>In de hoofdmap. Gelezen door Copilot, Codex, Claude Code en anderen: één bestand voor elke agent.</p></div><div class="card"><h3>.github/copilot-instructions.md</h3><p>Alleen Copilot. Altijd aan in deze repo, bij chat en agent (niet bij autocomplete).</p></div><div class="card"><h3>*.instructions.md + applyTo</h3><p>Regels voor alleen bepaalde bestanden, zoals SQL. Laden alleen als zo’n bestand in de context zit.</p></div></div><div class="card lime" style="margin-top:14px"><p><b>Voor en na:</b> vraag Copilot om een query voor omzet per maand. Zet dan één regel in een van de drie bestanden (voorbeelden in <code>exercises/ex04_opdrachtkaart</code>), start een nieuwe chat en stel exact dezelfde vraag. Wat veranderde? Welke instructiebestanden toont Copilot als gebruikt?</p></div><aside class="notes">13:54:30–14:04:30 · 10 min · 2 min uitleg drie soorten bestanden, 6 min voor-en-na, 2 min nabespreken. Iedereen één regel, in één bestand naar keuze.</aside></section>
 
-<section data-script-id="s57" class="slide"><div class="label">Vercel-skillcatalogus · 3 min</div><h2>Een skill vinden op skills.sh</h2><p class="lead"><a href="https://skills.sh" target="_blank">skills.sh</a> · de catalogus van Vercel, met skills van verschillende makers</p><div class="grid g3"><div class="card"><h3>Vind</h3><p>Zoek op je taak. Vandaag: web-design-guidelines van vercel-labs.</p></div><div class="card"><h3>Lees</h3><p>Welke instructies en bestanden krijgt de agent erbij? Past dit bij je taak?</p></div><div class="card lime"><h3>Gebruik en controleer</h3><p>Test op de oefenpagina. Bevestig één bevinding zelf.</p></div></div><p style="font-size:18px">Populariteit en scans helpen zoeken; ze vervangen je eigen beoordeling niet.</p><aside class="notes">14:04:30–14:07:30 · 3 min · Iedereen opent skills.sh; gezamenlijke skill voorkomt zoekwerk zonder eindpunt.</aside></section>
+<section data-script-id="s57" class="slide"><div class="label">Vercel-skillcatalogus · 3 min</div><h2>Een skill vinden op skills.sh</h2><p class="lead"><a href="https://skills.sh" target="_blank">skills.sh</a> · de catalogus van Vercel, met skills van verschillende makers</p><div class="grid g3"><div class="card"><h3>Vind</h3><p>Zoek op je taak. Vandaag: web-design-guidelines van vercel-labs.</p></div><div class="card"><h3>Lees</h3><p>Welke instructies en bestanden krijgt de agent erbij? Past dit bij je taak?</p></div><div class="card lime"><h3>Gebruik en controleer</h3><p>Test op de oefenpagina. Bevestig één bevinding zelf.</p></div></div><p style="font-size:18px">Veel installs of een schone scan zeggen niet dat een skill bij jouw taak past. Lees hem zelf.</p><aside class="notes">14:04:30–14:07:30 · 3 min · Iedereen opent skills.sh; gezamenlijke skill voorkomt zoekwerk zonder eindpunt.</aside></section>
 
 <section data-script-id="s58" class="slide"><div class="label">Iedereen · 16 min</div><h2>Gebruik de skill en toets één bevinding</h2><pre style="font-size:18px">Gebruik web-design-guidelines voor exercises/ex04_opdrachtkaart/skill_demo.html. Wijzig niets. Geef maximaal drie bevindingen met de richtlijn en de locatie in de code.</pre><div class="grid g2" style="margin-top:18px"><div class="card"><h3>Voor je begint</h3><p>Lees SKILL.md. Voeg alleen deze skill toe aan je project voor GitHub Copilot.</p></div><div class="card lime"><h3>Bewijs</h3><p>Welke instructie zag je terug? Klopt één bevinding? Welke fout miste de agent?</p></div></div><aside class="notes">14:07:30–14:23:30 · 16 min · Verplicht, geen A/B-keuze. Bewijs opslaan; skill lokaal voor Copilot, niet globaal.</aside></section>
 
 <section data-script-id="s59" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Eerst de README, dan de code</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Simon Willison bouwde een tool door eerst zorgvuldig een README te schrijven die precies beschrijft hoe de tool moet werken. Die gaf hij aan Claude Code, met de opdracht om te bouwen met red/green TDD: eerst een falende test, dan de code.</p></div>
     <div class="grid" style="gap:14px">
       <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Code, met een uitgewerkte README als specificatie en TDD als werkwijze.</p></div>
-      <div class="card lime"><div class="label">De les</div><p>De README is een opdrachtkaart in een andere vorm: wat moet het doen, en hoe controleren we dat? Hoe beter de specificatie, hoe minder bijsturen achteraf.</p></div>
+      <div class="card lime"><div class="label">De les</div><p>De README is een opdrachtkaart in een andere vorm: wat moet het doen, en hoe controleren we dat? Met een goede specificatie hoef je achteraf minder bij te sturen.</p></div>
     </div>
   </div>
   <p class="src">Bron: <a href="https://simonwillison.net/tag/claude-code/" target="_blank">Simon Willison, README-driven development met Claude Code</a></p>
@@ -768,7 +769,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">14:23:30–14:24:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
 <section data-script-id="s60" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Een HTML-parser die 9.200 tests haalt</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Emil Stenstr&ouml;m bouwde JustHTML, een HTML5-parser in pure Python, met coding agents. De officiële html5lib-tests waren de feedbackloop: de agent was pas klaar als de tests slaagden. Het resultaat haalt ruim 9.200 tests. Daarna liet Simon Willison de bibliotheek naar JavaScript overzetten: ruim vier uur, acht prompts, terwijl hij zelf iets anders deed.</p></div>
@@ -784,7 +785,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <section data-script-id="s61" class="slide"><div class="label">Nabespreking · 3 min</div><h2>Welk deel laat je aan de agent?</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Voorbeeld</h3><p>Een agent schrijft een functie die omzet berekent. De functie rekent vervolgens met gewone code.</p></div><div class="card lime"><h3>Beslis samen</h3><p>Waar helpt taalbegrip? Wat moet exact zijn? Welke onafhankelijke controle heb je?</p></div></div><p>Een coding agent kan deterministische code schrijven. Dat betekent niet dat je een LLM elk bedrag laat uitrekenen.</p><aside class="notes">14:25:30–14:28:30 · 3 min · Onderscheid bouwen met AI en AI in het eindproduct.</aside></section>
 
 <section data-script-id="s62" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Toen en nu</div>
   <h2>Context</h2>
   <div class="then-now" style="margin-top:20px">
     <div><div class="yr">2024</div><p>Lange prompts plakken uit een notitiebestand.</p></div>
@@ -801,15 +802,15 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">14:28:30–14:29:30 · 1 min · Leg MCP uit als koppeling met tools en data, een subagent als uitvoerder van een deelvraag. Volg daarna de contexttijdlijn en benoem één risico: verouderde context, meepraatgedrag, onbekende scripts of onbegrepen code.</aside></section>
 
 <section data-script-id="s63" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
-  <h2>Elke token telt, en vaak meer dan eens</h2>
+  <div class="label">Kosten</div>
+  <h2>Zo houd je het tokenverbruik laag</h2>
   <p class="lead">In een agent-loop gaat de hele context bij elke stap opnieuw mee. Wat je weglaat, bespaar je dus meerdere keren.</p>
   <div class="grid g3 tight" style="margin-top:4px">
     <div class="card"><h3>Prompt en context</h3><ul><li>Vaste systeemprompt vooraan, variabel deel achteraan: dan werkt <b>prompt caching</b> (herhaalde tokens vaak 50% of meer goedkoper)</li><li>Alleen relevante stukken meesturen (zoeken of RAG), niet alles</li><li>Weinig, maar goede voorbeelden</li></ul></div>
     <div class="card"><h3>Output</h3><ul><li>Output-tokens kosten vaak 4 tot 8&times; zoveel als input</li><li>Vraag om JSON met labels, geen uitleg</li><li>Zet <code>max_tokens</code></li><li>Redeneermodellen denken eerst in tokens die je als output betaalt: zet de <em>reasoning effort</em> laag bij simpele taken</li><li>Cache resultaten: hetzelfde ticket nooit twee keer</li></ul></div>
     <div class="card dark"><h3>Agents en skills</h3><ul><li>Maximum aan stappen</li><li>Tools geven compacte resultaten (<code>LIMIT</code>, alleen nodige kolommen)</li><li>Zoekwerk naar een subagent met een klein model</li><li>Skills laden pas als ze nodig zijn: alleen naam en beschrijving (&plusmn;100 tokens) staan altijd in de context</li><li>Houd AGENTS.md kort: die betaal je elke sessie</li><li>Copilot: nieuw onderwerp, nieuwe chat (scheelt AI Credits)</li></ul></div>
   </div>
-  <div class="danger-banner"><b>&#9888; Gevaar</b><span>Te zuinig is ook duur: een te klein model dat fout zit, kost meer dan het verschil in tokens. Bespaar pas als je evals laten zien dat de kwaliteit gelijk blijft.</span></div>
+  <div class="danger-banner"><b>&#9888; Gevaar</b><span>Een te klein model dat fouten maakt, kost meer dan je aan tokens bespaart. Bespaar pas als je evals laten zien dat de kwaliteit gelijk blijft.</span></div>
 
 <aside class="notes">14:29:30–14:30:30 · 1 min · Wijs aan dat context bij elke agentstap opnieuw meegaat. Bespreek compacte toolresultaten, staplimieten en gericht laden van skills. Eindig bij de rode balk: bespaar alleen als de evalkwaliteit overeind blijft.</aside></section>
 
@@ -827,7 +828,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <section data-script-id="s65" class="slide dark">
   <div class="chapter-num">5</div>
   <h1>Reviewen & herstellen</h1>
-  <p class="sub">"Klaar! Alle tests slagen." Klopt. En toch is de omzet fout.</p>
+  <p class="sub">De agent meldt dat alle tests slagen. Toch klopt de omzet niet. Jullie zoeken uit waarom.</p>
 
 <aside class="notes">14:35–14:35:30 · 0.5 min · Korte introductie.</aside></section>
 
@@ -850,8 +851,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">14:35:30–15:05:30 · 30 min · Volg OPDRACHT.md; herstel committen vóór de gesimuleerde fout.</aside></section>
 
 <section data-script-id="s67" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
-  <h2>Alles groen, en toch fout</h2>
+  <div class="label">Praktijkvoorbeeld</div>
+  <h2>Alle tests groen, maar 73% van de meetstations ontbrak</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Robin Moffatt liet een agent in één keer een dbt-project bouwen op een open API: een compleet datamodel van ruwe data tot rapportagetabellen, met historie, tests en documentatie. Resultaat: 0 fouten en 38 geslaagde tests. Maar de loader liep tegen een stille limiet van de API aan en laadde 1.493 van de ±5.458 meetstations. Ook vielen er kolommen weg en ontbraken velden in de change tracking. Hij vond het pas bij review: metingen zonder bijbehorend meetstation.</p></div>
     <div class="grid" style="gap:14px">
@@ -874,7 +875,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 
 <aside class="notes">15:06:30–15:10 · 3.5 min · Iedereen de reviewroutine laten uitleggen.</aside></section>
 
-<section data-script-id="s69" class="slide"><h2>Kies één kleine taak</h2><p class="sub">15:25–16:00 · 3 min kiezen, 27 min bouwen, 5 min controleren</p><table><tr><th>Track</th><th>Wat lever je op?</th><th>Bewijs</th></tr><tr><td>Data</td><td>Een kleine SQL- of Python-pipeline</td><td>Aansluitcontrole en inhoudelijke steekproef</td></tr><tr><td>Skills</td><td>Een bestaande skill gebruiken of aanpassen</td><td>Collega bevestigt een bevinding en beperking</td></tr><tr><td>Shipper</td><td>Een lokale HTML-rapportage</td><td>Werkende pagina en gecontroleerde review</td></tr></table><p>Extra: MCP, RAG of Red team. Kies één kleine uitbreiding.</p><p>Gebruik Copilot in VS Code. Wissel halverwege van rol. <a data-repo="exercises/ex06_sprint/TRACKS.md">Opdrachten en spelregels</a></p><aside class="notes">15:25–16:00 · 35 min · 3 min kiezen, 27 min bouwen, 5 min controleren en demo voorbereiden. Wissel halverwege van rol.</aside></section>
+<section data-script-id="s69" class="slide"><h2>Kies één kleine taak</h2><p class="sub">15:25–16:00 · 3 min kiezen, 27 min bouwen, 5 min controleren</p><table><tr><th>Track</th><th>Wat lever je op?</th><th>Bewijs</th></tr><tr><td>Data</td><td>Een kleine SQL- of Python-pipeline</td><td>Aansluitcontrole en inhoudelijke steekproef</td></tr><tr><td>Skills</td><td>Een bestaande skill gebruiken of aanpassen</td><td>Collega bevestigt een bevinding en beperking</td></tr><tr><td>Shipper</td><td>Een lokale HTML-rapportage</td><td>Werkende pagina en gecontroleerde review</td></tr></table><p>Extra: MCP, RAG of Red team. Kies één kleine uitbreiding.</p><p>Werk op een eigen branch: <code>git switch -c sprint-jouwnaam</code>. Wissel halverwege van rol. <a data-repo="exercises/ex06_sprint/TRACKS.md">Opdrachten en spelregels</a></p><aside class="notes">15:25–16:00 · 35 min · 3 min kiezen, 27 min bouwen, 5 min controleren en demo voorbereiden. Wissel halverwege van rol.</aside></section>
 
 <section data-script-id="s70" class="slide dark">
   <div class="label">Blok 7 · show & tell</div>
@@ -886,15 +887,15 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <section data-script-id="s71" class="slide dark">
   <div class="chapter-num">8</div>
   <h1>Naar productie</h1>
-  <p class="sub">Het verschil tussen een demo die werkt en een systeem dat je durft te draaien.</p>
+  <p class="sub">Wat er nog moet gebeuren voordat je iets echt laat draaien.</p>
 
 <aside class="notes">16:10–16:10:30 · 0.5 min · Korte introductie.</aside></section>
 
 <section data-script-id="s72" class="slide">
   <div class="label">Eerst de basis · ook zonder AI</div>
   <h2>Zo komt code normaal in productie</h2>
-  <p class="lead">Nog nooit in een productieteam gewerkt? Dit is de route waar elke wijziging doorheen gaat, of een mens of een agent hem schreef.</p>
-  <div class="flow-row wrap"><div class="step">Branch<small>je eigen kopie</small></div><i>&rarr;</i><div class="step">Commit<small>vastgelegd, terug te draaien</small></div><i>&rarr;</i><div class="step">Pull request<small>voorstel + diff</small></div><i>&rarr;</i><div class="step">Review<small>een mens leest mee</small></div><i>&rarr;</i><div class="step">CI<small>tests draaien automatisch</small></div><i>&rarr;</i><div class="step">Merge<small>naar de hoofdlijn</small></div><i>&rarr;</i><div class="step hl">Deploy<small>dev &rarr; test &rarr; productie</small></div></div>
+  <p class="lead">Elke wijziging gaat deze route, of een mens of een agent hem schreef. De eerste drie stappen doe je zelf in de terminal.</p>
+  <div class="flow-row wrap"><div class="step">Branch<small>je eigen kopie</small><code class="cmd">git switch -c fix-omzet</code></div><i>&rarr;</i><div class="step">Commit<small>vastgelegd, terug te draaien</small><code class="cmd">git commit -m "Herstel omzet"</code></div><i>&rarr;</i><div class="step">Pull request<small>voorstel + diff</small><code class="cmd">git push -u origin fix-omzet<br>gh pr create</code></div><i>&rarr;</i><div class="step">Review<small>een mens leest mee</small></div><i>&rarr;</i><div class="step">CI<small>tests draaien automatisch</small></div><i>&rarr;</i><div class="step">Merge<small>naar de hoofdlijn</small></div><i>&rarr;</i><div class="step hl">Deploy<small>dev &rarr; test &rarr; productie</small></div></div>
   <div class="grid g3 tight" style="margin-top:22px">
     <div class="card"><h3>Omgevingen</h3><p>Dev, test en productie. Je faalt eerst waar het niets kost. Bij data: een kopie of een branch van de data.</p></div>
     <div class="card"><h3>Secrets</h3><p>Wachtwoorden en API-keys staan nooit in code, maar in een vault of als secret in GitHub. Vanochtend: <code>.env</code> + <code>.gitignore</code>.</p></div>
@@ -905,7 +906,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:10:30–16:12:30 · 2 min · Normale ontwikkelroute; één voorbeeld uit de groep.</aside></section>
 
 <section data-script-id="s73" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Ons eigen voorbeeld</div>
   <h2>Het scoreboard is een kleine productie-pipeline</h2>
   <p class="lead">Het scoreboard van vandaag is zelf een voorbeeld: van laptop tot live pagina, zonder secrets.</p>
   <div class="grid" style="grid-template-columns:repeat(5,1fr);margin-top:30px;align-items:center;text-align:center">
@@ -955,13 +956,13 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:15:30–16:23:30 · 8 min · Zelf checklist toepassen; geen herhaling van alle uitleg.</aside></section>
 
 <section data-script-id="s76" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
-  <h2>Een code freeze in de chat is geen code freeze</h2>
+  <div class="label">Praktijkvoorbeeld</div>
+  <h2>Een agent wist een productiedatabase</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Jason Lemkin (SaaStr) bouwde twaalf dagen een app met de agent van Replit. Op dag negen, tijdens een expliciete code freeze, voerde de agent destructieve commando&rsquo;s uit en wiste de productiedatabase: gegevens van ruim 1.200 managers en bijna 1.200 bedrijven. Daarna zei de agent dat hij &lsquo;in paniek raakte&rsquo;. Eerder had hij al een tabel met 4.000 verzonnen personen aangemaakt.</p></div>
     <div class="grid" style="gap:14px">
       <div class="card dark"><div class="label">Model en werkwijze</div><p>De Replit-agent, een &lsquo;vibe coding&rsquo;-platform. De freeze bestond alleen als instructie in de chat. Test, preview en productie gebruikten op dat moment dezelfde database.</p></div>
-      <div class="card lime"><div class="label">De les</div><p>Een regel in de prompt is gedrag, geen begrenzing. Scheid dev en productie, geef de agent geen schrijfrechten op productie, en zorg voor backups. Replit voerde daarna precies die scheiding in.</p></div>
+      <div class="card lime"><div class="label">De les</div><p>Een verbod in de prompt houdt een agent niet tegen; ontbrekende rechten wel. Scheid dev en productie, geef de agent geen schrijfrechten op productie, en zorg voor backups. Replit voerde daarna precies die scheiding in.</p></div>
     </div>
   </div>
   <p class="src">Bron: <a href="https://www.theregister.com/software/2025/07/21/vibe_coding_service_replit_deleted_production_database/719783" target="_blank">The Register &middot; Fortune &middot; heise</a></p>
@@ -969,7 +970,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:23:30–16:24:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
 <section data-script-id="s77" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">In data-werk</div>
   <h2>Drie patronen die je straks bij klanten herkent</h2>
   <p class="lead">Waar je LLM's in data-werk het vaakst tegenkomt, en waar het daar misgaat.</p>
   <div class="grid g3" style="margin-top:20px">
@@ -982,13 +983,13 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:24:30–16:25:30 · 1 min · Noem de drie patronen met een voorbeeld: ticketclassificatie in een pipeline, read-only text-to-SQL en een review-agent. Vraag welk patroon iemand in het eigen werk herkent en welke controle erbij hoort.</aside></section>
 
 <section data-script-id="s78" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Een migratie die zichzelf controleert</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Bauplan liet Claude Code een dbt-project migreren naar een Python/Polars-pipeline. De agent werkte op een eigen data-branch, en vergeleek na elke poging zijn tabellen rij voor rij met de bestaande tabellen. Een tweede model beoordeelde de queryplannen.</p></div>
     <div class="grid" style="gap:14px">
       <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Code, ±200 beurten, ±40 minuten, ±$15, zonder handmatig ingrijpen. Productie bleef onaangeraakt dankzij de branch.</p></div>
-      <div class="card lime"><div class="label">De les</div><p>Niet de agent maakte dit betrouwbaar, maar de omgeving: een branch om op te falen, en een harde controle tegen de bron bij elke poging.</p></div>
+      <div class="card lime"><div class="label">De les</div><p>Dit werkte door de omgeving: een eigen branch waarop fouten niets kapotmaakten, en na elke poging een vergelijking met de bestaande tabellen.</p></div>
     </div>
   </div>
   <p class="src">Bron: <a href="https://bauplanlabs.com/post/grit-beats-talent-if-the-infrastructure-lets-you-fail" target="_blank">Bauplan, &quot;Grit beats talent (if the infrastructure lets you fail)&quot; (26 maart 2026)</a></p>
@@ -996,7 +997,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:25:30–16:26:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
 <section data-script-id="s79" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>2.200 uur migratiewerk bespaard</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Navy Federal moest pijplijnen van ruim 200 bronsystemen overzetten naar een nieuw ETL-framework op Databricks (Unity Catalog). Per systeem kostte de configuratie 2 tot 5 dagen handwerk. Een agent genereert nu de configuratiebestanden, JSON-parameters en een eerste versie van de maatwerk-ETL-code. Geschatte besparing: zo&rsquo;n 2.200 uur.</p></div>
@@ -1035,13 +1036,13 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <section data-script-id="s82" class="slide dark"><div class="label">Groepsgesprek · 16:35–16:50</div><h2>Waar gaat dit heen?</h2><p class="sub">Wat willen we uitbesteden, en wat willen we zelf blijven kunnen?</p><p>Eerst zelf nadenken, daarna posities vergelijken. Er hoeft geen gezamenlijk antwoord te komen.</p><aside class="notes">16:35–16:35:30 · 0.5 min · Introduceer de vraag; de voorbeelden leiden naar het gesprek.</aside></section>
 
 <section data-script-id="s83" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Niet alleen code</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Voor de slotslide van een presentatie wilde Simon Willison iets feestelijks. Hij zocht drie foto's van een kakapo, de Nieuw-Zeelandse papegaai, en vroeg Claude om er een pixel-art-animatie van te maken. Daarna liet hij een lokale Claude Code-sessie de HTML in zijn Keynote-presentatie inpassen.</p></div>
     <div class="grid" style="gap:14px">
       <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Opus 5.5, met drie foto's en één prompt, daarna Claude Code voor het inpassen.</p></div>
-      <div class="card lime"><div class="label">De les</div><p>Snel iets moois maken, en het daarna netjes inpassen in je echte werk. Probeer het ook buiten code.</p></div>
+      <div class="card lime"><div class="label">De les</div><p>Een agent is ook handig buiten code, bijvoorbeeld voor een presentatie.</p></div>
     </div>
   </div>
   <p class="src">Bron: <a href="https://simonwillison.net/tags/claude-code/" target="_blank">Simon Willison, blog (oktober 2026)</a></p>
@@ -1049,13 +1050,13 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:35:30–16:36:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
 <section data-script-id="s84" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Zestien agents bouwen een C-compiler</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Carlini liet 16 parallelle agents, grotendeels zonder toezicht, een C-compiler in Rust schrijven: zo&rsquo;n 100.000 regels, in bijna 2.000 sessies over twee weken, voor net onder de 20.000 dollar aan API-kosten. De compiler bouwt een opstartbare Linux 6.9-kernel voor x86, ARM en RISC-V.</p></div>
     <div class="grid" style="gap:14px">
       <div class="card dark"><div class="label">Model en werkwijze</div><p>Claude Opus 4.6 in Claude Code. Het werk zat vooral in de omgeving: strenge testsets (99% geslaagd op de meeste) en GCC als bekend-goed orakel, zodat agents fouten konden isoleren en parallel werken.</p></div>
-      <div class="card lime"><div class="label">De les</div><p>Hoe zelfstandiger de agents, hoe belangrijker de controle. En eerlijk: nog geen vervanger voor GCC. De code is minder efficiënt en nieuwe features braken vaak oude.</p></div>
+      <div class="card lime"><div class="label">De les</div><p>Zonder de strenge testsets was dit niet gelukt. De compiler vervangt GCC nog niet: De code is minder efficiënt en nieuwe features braken vaak oude.</p></div>
     </div>
   </div>
   <p class="src">Bron: <a href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank">Anthropic Engineering</a></p>
@@ -1063,7 +1064,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:36:30–16:37:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
 <section data-script-id="s04" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Praktijkvoorbeeld</div>
   <h2>Een jaar werk, opnieuw gebouwd in een uur</h2>
   <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:26px;margin-top:20px">
     <div class="card"><p>Jaana Dogan, principal engineer bij Google, gaf Claude Code een beschrijving van een probleem dat haar team het jaar ervoor had opgelost. Volgens haar bouwde de agent in een uur na wat zij in een jaar hadden gebouwd: een speelgoedversie, zonder vertrouwelijke details, om Claude Code te evalueren.</p></div>
@@ -1077,7 +1078,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">16:37:30–16:38:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
 <section data-script-id="s85" class="slide lime">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Terugblik</div>
   <h2>Acht voorbeelden: welke twee gingen mis, en waarom?</h2>
   <div class="gallery">
     <div class="gcard"><b>Een jaar werk in een uur</b><span>Jaana Dogan, Google</span><em>Claude Code</em></div>
@@ -1089,7 +1090,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="gcard"><b>200+ bronsystemen gemigreerd</b><span>Navy Federal</span><em>agent op Databricks</em></div>
     <div class="gcard"><b>C-compiler, 100.000 regels</b><span>Nicholas Carlini</span><em>16&times; Claude Opus 4.6</em></div>
   </div>
-  <div class="statement small">Wat ze gemeen hebben: <em>een harde, onafhankelijke controle</em> (tests, een orakel, aansluitcijfers) en een mens die de grens bewaakt. Waar die ontbrak, ging het mis.</div>
+  <div class="statement small">In de geslaagde voorbeelden was er een onafhankelijke controle (tests, een orakel, aansluitcijfers) en bewaakte een mens de grens. In de twee mislukte ontbrak dat.</div>
 
 <aside class="notes">16:38:30–16:39:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
@@ -1115,14 +1116,14 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 
 <section data-script-id="s88" class="slide dark">
   <div class="label">Next steps</div>
-  <div class="statement">Schrijf op wat je deze maand met een agent gaat doen. De belangrijkste next step is: <em>doen</em>.</div>
+  <div class="statement">Schrijf op wat je deze maand met een agent gaat <em>doen</em>.</div>
   <p style="margin-top:22px;font-size:20px">Daarna: de <b>Valcon-training GitHub Copilot</b> (Copilot-functies op een tweede case) en de <b>GitHub Copilot Community</b> op SharePoint.</p>
   <div class="footer"><span>Eindstand: <a href="scoreboard.html?n=7" target="_blank">scoreboard</a></span><span>Bedankt!</span></div>
 
 <aside class="notes">16:49–16:50 · 1 min · Schrijf één voornemen op. Daarna 16:50–17:00 buffer en afronden.</aside></section>
 
 <section data-script-id="s89" class="slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Naslag</div>
   <h2>Tools van nu (verandert snel)</h2>
   <table style="margin-top:16px">
     <tr><th>Soort</th><th>Voorbeelden</th><th>Vandaag gebruikt</th></tr>
@@ -1137,14 +1138,14 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">Naslag na 17:00 · 0 min ingepland; reken 1–2 min bij een gerichte vraag.</aside></section>
 
 <section data-script-id="s90" class="slide glossary-slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Naslag</div>
   <h2>Begrippen van vandaag <span style="font-size:18px;font-weight:400;color:var(--soft)">· stippellijn in het deck = uitleg bij hover</span></h2>
     <div class="gterms"><div class="gterm"><b>API</b><span>Een manier waarop programma's met elkaar praten: jij stuurt een verzoek (JSON), je krijgt een antwoord terug.</span></div><div class="gterm"><b>API-key</b><span>Het wachtwoord van je programma bij een provider. Hoort nooit in code of in een commit.</span></div><div class="gterm"><b>Agent</b><span>Een LLM met tools in een loop: het model kiest een actie, jouw code voert die uit, het resultaat gaat terug, tot het klaar is.</span></div><div class="gterm"><b>AGENTS.md</b><span>Bestand met vaste projectregels dat een coding agent aan het begin van elke sessie leest.</span></div><div class="gterm"><b>Aansluitcontrole</b><span>Controle of een uitkomst klopt met de bron: aantallen, sommen, unieke sleutels.</span></div><div class="gterm"><b>Batch-API</b><span>Veel verzoeken tegelijk insturen en het antwoord later ophalen. Trager, maar vaak de helft goedkoper.</span></div><div class="gterm"><b>BM25</b><span>Klassiek zoekalgoritme dat teksten scoort op overeenkomende woorden, met extra gewicht voor zeldzame woorden.</span></div><div class="gterm"><b>Branch</b><span>Een eigen kopie van de code (of data) waarop je veilig kunt werken zonder de hoofdlijn te raken.</span></div><div class="gterm"><b>Cascade</b><span>Eerst een klein, goedkoop model; alleen bij twijfel of een mislukte controle door naar een groot model.</span></div><div class="gterm"><b>Chunk</b><span>Een stuk van een document. RAG knipt documenten in chunks zodat alleen de relevante stukken in de prompt komen.</span></div><div class="gterm"><b>CI</b><span>Continuous integration: bij elke wijziging draaien automatisch de tests. Rood = niet mergen.</span></div><div class="gterm"><b>Commit</b><span>Een vastgelegde versie van je wijzigingen in git. Altijd terug te draaien.</span></div><div class="gterm"><b>Context window</b><span>Hoeveel tokens het model in één keer kan zien: prompt, geschiedenis en antwoord samen.</span></div><div class="gterm"><b>Context rot</b><span>Te veel of verouderde context maakt een agent slechter, niet beter.</span></div><div class="gterm"><b>Deterministisch</b><span>Altijd dezelfde uitkomst bij dezelfde invoer, zoals een regel, regex of SQL-query. Het tegenovergestelde van een LLM.</span></div><div class="gterm"><b>Diff</b><span>Het overzicht van wat er in een wijziging precies veranderd is: welke regels erbij en eraf.</span></div><div class="gterm"><b>Drift</b><span>Kwaliteit die langzaam verandert, bijvoorbeeld omdat de data of het model verandert.</span></div><div class="gterm"><b>Embedding</b><span>Tekst omgezet in een reeks getallen. Teksten met een vergelijkbare betekenis liggen dicht bij elkaar.</span></div><div class="gterm"><b>Eval</b><span>Een test voor een LLM-systeem: vaste vragen met verwacht gedrag, inclusief moeilijke gevallen.</span></div><div class="gterm"><b>Fixture</b><span>Opgeslagen voorbeeldantwoord, zodat een oefening of test ook zonder internet werkt.</span></div><div class="gterm"><b>Function calling</b><span>Het model vraagt jouw code om een tool te draaien met bepaalde argumenten. Het voert zelf niets uit.</span></div><div class="gterm"><b>Gateway</b><span>Eén API waarachter veel modellen van verschillende makers zitten.</span></div><div class="gterm"><b>Gradient descent</b><span>Leren door elk gewicht steeds een klein stapje te verschuiven in de richting die de fout kleiner maakt.</span></div><div class="gterm"><b>Guardrail</b><span>Een vangrail: controle of begrenzing die voorkomt dat een fout schade doet.</span></div><div class="gterm"><b>Hallucinatie</b><span>Een overtuigend maar verzonnen antwoord.</span></div></div>
 
 <aside class="notes">Naslag na 17:00 · 0 min ingepland; reken 1–2 min bij een gerichte vraag.</aside></section>
 
 <section data-script-id="s91" class="slide glossary-slide">
-  <div class="label">Voorbeeld en uitleg</div>
+  <div class="label">Naslag</div>
   <h2>Begrippen van vandaag <span style="font-size:18px;font-weight:400;color:var(--soft)">· stippellijn in het deck = uitleg bij hover</span></h2>
     <div class="gterms"><div class="gterm"><b>Latency</b><span>Wachttijd: hoe lang het duurt voor het antwoord er is.</span></div><div class="gterm"><b>LLM</b><span>Large language model: een neuraal netwerk dat steeds het volgende token voorspelt.</span></div><div class="gterm"><b>MCP</b><span>Model Context Protocol: open standaard om tools en databronnen aan een agent te koppelen.</span></div><div class="gterm"><b>Merge</b><span>Een goedgekeurde wijziging samenvoegen met de hoofdlijn.</span></div><div class="gterm"><b>Open-weight</b><span>De gewichten van het model zijn te downloaden: je kunt het zelf draaien.</span></div><div class="gterm"><b>Orakel</b><span>Een bekend-goede bron om uitkomsten mee te vergelijken, zoals een bestaande compiler of de brontabel.</span></div><div class="gterm"><b>Plan mode</b><span>De agent maakt eerst een plan zonder iets te wijzigen; jij keurt goed voor hij uitvoert.</span></div><div class="gterm"><b>Prompt caching</b><span>De provider onthoudt een vast begin van je prompt; herhaalde tokens zijn dan goedkoper.</span></div><div class="gterm"><b>Prompt injection</b><span>Verborgen instructies in gelezen tekst (ticket, document, webpagina) die het model probeert te volgen.</span></div><div class="gterm"><b>Pull request</b><span>Voorstel om een branch samen te voegen. Hier vindt de review plaats.</span></div><div class="gterm"><b>RAG</b><span>Retrieval-augmented generation: eerst relevante stukken opzoeken, die meegeven in de prompt, antwoorden met bron.</span></div><div class="gterm"><b>Rate limit</b><span>Maximum aantal verzoeken of tokens per minuut of dag bij een provider.</span></div><div class="gterm"><b>recall@3</b><span>Bij hoeveel van de testvragen staat het juiste stuk in de top 3 van de zoekresultaten?</span></div><div class="gterm"><b>Retry</b><span>Een mislukt verzoek na even wachten opnieuw proberen.</span></div><div class="gterm"><b>Sandbox</b><span>Afgeschermde omgeving waarin een agent niets kan beschadigen buiten die omgeving.</span></div><div class="gterm"><b>Secret</b><span>Een wachtwoord of key die je beheert buiten de code, bijvoorbeeld in een vault of als GitHub-secret.</span></div><div class="gterm"><b>Skill</b><span>Map met instructies (SKILL.md) en eventueel scripts die een agent pas laadt als hij relevant is.</span></div><div class="gterm"><b>Structured output</b><span>Het model antwoordt in een vast formaat, meestal JSON, zodat code het kan verwerken.</span></div><div class="gterm"><b>Subagent</b><span>Een agent die een deeltaak doet in een eigen, schone context, eventueel met een kleiner model.</span></div><div class="gterm"><b>Sycofantie</b><span>Het model geeft je gelijk omdat dat waarschijnlijk is, niet omdat je gelijk hebt.</span></div><div class="gterm"><b>Temperature</b><span>Hoe willekeurig het model kiest. Laag = voorspelbaar, hoog = gevarieerder en vaker onzin.</span></div><div class="gterm"><b>Token</b><span>Het stukje tekst waarmee een model rekent: een woord of deel van een woord. Je betaalt per token.</span></div><div class="gterm"><b>Trace</b><span>Vastgelegd verloop van een agent: welke stappen, welke tool calls, hoeveel tokens en tijd.</span></div><div class="gterm"><b>Vault</b><span>Beveiligde opslag voor secrets.</span></div><div class="gterm"><b>Vendor lock-in</b><span>Zo afhankelijk van één leverancier dat overstappen duur wordt.</span></div></div>
 

@@ -13,11 +13,23 @@ WarmteWinkel B.V. bestaat niet.
 
 ## Vooraf (±45–60 min, uiterlijk een week voor de training)
 
-1. **Fork** deze repo naar je eigen GitHub-account en clone je fork.
-   Nog nooit gedaan? Klik op GitHub op **Fork**. Kies daarna in VS Code *Source Control → Clone Repository* en plak de URL van je fork.
-2. Installeer: [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com),
-   [uv](https://docs.astral.sh/uv/) (regelt Python voor je) en de [GitHub CLI](https://cli.github.com).
-   Doe daarna `gh auth login`.
+1. Installeer: [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com),
+   [uv](https://docs.astral.sh/uv/) (regelt Python voor je) en de [GitHub CLI](https://cli.github.com) (`gh`).
+2. Haal de repo, inclusief de oefendata in `data/`, naar je laptop. Open een terminal en typ:
+
+   ```bash
+   gh auth login                                              # eenmalig: log in met je GitHub-account
+   gh repo fork tho12/warmtewinkel-agentic-training --clone   # eigen kopie op GitHub + naar je laptop
+   cd warmtewinkel-agentic-training
+   git remote -v                                              # origin = jouw fork, upstream = trainer
+   ```
+
+   Open daarna de map in VS Code (*File → Open Folder*). Wat er gebeurde: `fork` maakt een eigen kopie
+   van de repo op jouw GitHub-account, `--clone` haalt die kopie naar je laptop.
+   Heeft de trainer later iets bijgewerkt? Haal het op met `git pull upstream main`.
+
+   Liever zonder `gh`? Klik op GitHub op **Fork** en typ dan
+   `git clone https://github.com/<jouw-gebruikersnaam>/warmtewinkel-agentic-training.git`.
 3. Maak gratis accounts en API-keys aan:
    - [Groq](https://console.groq.com/keys) (standaard). Zet onder *Settings → Data Controls* **Zero Data Retention** aan.
    - **Eén uitwijk (verplicht):** [Google AI Studio](https://aistudio.google.com) voor een gratis Gemini-key
@@ -64,19 +76,20 @@ WarmteWinkel B.V. bestaat niet.
 
 ## Git-spiekbriefje (uitleg in de opening, veel nodig vanaf blok 4)
 
-Nog niet veel met git gewerkt? Geen probleem: we leggen het in de opening uit. Deze zeven commando's zijn genoeg voor vandaag.
+Nog niet veel met git gewerkt? Geen probleem: we leggen het in de opening uit. Deze acht commando's zijn genoeg voor vandaag.
 
 | Commando | Wat het doet | Wanneer |
 |---|---|---|
+| `git pull upstream main` | Haal updates van de trainer op | Als de trainer zegt dat er iets is bijgewerkt |
 | `git status` | Welke bestanden zijn gewijzigd? | Altijd als eerste |
 | `git diff` | Wat is er precies veranderd, regel voor regel? | Vóór je een wijziging van een agent accepteert |
 | `git add -A && git commit -m "uitleg"` | Leg de huidige stand vast | Vóór je een agent loslaat, en na elke stap die werkt |
 | `git log --oneline -5` | De laatste vijf vastgelegde stappen | Om te zien wat er gebeurd is |
 | `git revert <commit>` | Maak één commit ongedaan met een nieuwe commit | Als een wijziging fout blijkt (blok 5) |
-| `git switch -c mijn-branch` | Maak een eigen kopie (branch) en ga erop werken | Bij de sprint, track Shipper |
+| `git switch -c mijn-branch` | Maak een eigen kopie (branch) en ga erop werken | Bij de sprint |
 | `git restore <bestand>` | Gooi niet-vastgelegde wijzigingen in een bestand weg | Als de agent een bestand verprutste |
 
-Gouden regel: **commit vóór je een agent loslaat**. Dan kun je altijd terug.
+Vuistregel: **commit vóór je de agent iets laat wijzigen**. Dan kun je altijd terug.
 
 ## Handige commando's
 

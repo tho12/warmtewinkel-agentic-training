@@ -189,3 +189,5 @@ ul.small li { font-size: 18px; margin-bottom: 6px; }
 .rv textarea { font-size: 15px; height: 150px; padding: 8px 10px; }
 .rv-back .rv-out { white-space: pre-line; font-size: 16px; }
 .rv-back .card { max-height: 390px; overflow: auto; }
+.step code.cmd { display: block; margin-top: 6px; font-size: 12.5px; padding: 3px 6px; white-space: nowrap; }
+#gitslide td code { white-space: nowrap; }

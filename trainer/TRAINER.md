@@ -72,6 +72,7 @@ print(c.check(r.answer, r.trace, r).note)"
 - Controleer Node.js 18+ en de installatie van `web-design-guidelines` via `DISABLE_TELEMETRY=1 npx skills@1.5.0 add` voor GitHub Copilot op projectniveau. De CLI schrijft naar `.agents/skills/`; verplaats de volledige skillmap naar `.github/skills/` en controleer loading in VS Code. Zie [skill-demo](SKILL_DEMO.md).
 - Maak een opname van de openingsdemo. Deelnemers beginnen meteen met Copilot; laat installatieproblemen de opening niet stilleggen.
 - Leg duo's en eventueel één trio vast: maximaal drie show-and-tell-demo's.
+- Pas je de repo op de dag nog aan? Push naar `main` en laat deelnemers `git pull upstream main` doen. Controleer vooraf dat iedereen met `gh repo fork --clone` werkte, zodat `upstream` bestaat (`git remote -v`).
 - Zet de middagpauze vast op 15:10–15:25. Het toekomstgesprek is 16:35–16:50, geen extra lezing.
 - Print of open de opdrachtkaart. Bewaar per deelnemer één bewijs uit de skill-review en één uit de code-review.
 - De scripts `simulate_bad_change.py` en `--unsafe-demo` zijn uitsluitend oefeningen. Laat ze nooit onbedoeld tijdens setup draaien.
