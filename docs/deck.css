@@ -181,3 +181,5 @@ ul.small li { font-size: 18px; margin-bottom: 6px; }
 .gterm span { color: var(--soft); }
 .predict { position: absolute; top: 58px; right: 72px; background: var(--lime); color: var(--dark); font-weight: 700; font-size: 15px; padding: 6px 14px; border-radius: 999px; }
 .predict::before { content: "\1F914  "; }
+
+/* Compacte codevoorbeelden en de optionele neuron-demo passen binnen 720px. */

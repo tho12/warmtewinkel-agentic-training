@@ -1,6 +1,6 @@
 # Trainersnotities
 
-Het draaiboek staat apart. Dit bestand bevat alleen wat je in de repo moet doen.
+Het volledige [script](SCRIPT.md) en de [dagplanning](DAGPLANNING.md) staan nu in deze repo. Dit bestand bevat de operationele voorbereiding. Het deck bevat alle uitleg in de bijbehorende blokken en drie naslagslides achteraan.
 
 ## Eenmalig opzetten
 
@@ -63,3 +63,41 @@ print(c.check(r.answer, r.trace, r).note)"
 
 - Scoreboard op het scherm: `scoreboard.html?n=7` (groepsmeter rekent met 7 deelnemers).
 - Hapert de Action? Punten op het whiteboard; `workflow_dispatch` later opnieuw draaien.
+
+
+## Copilot en werkvormen vooraf testen
+
+- Bevestig uiterlijk twee weken vooraf Copilot-toegang, Agent-beschikbaarheid, organisatiebeleid en voldoende gebruiksbudget. Ga niet uit van een CLI-licentie; we gebruiken alleen VS Code.
+- Test Plan of `/plan`, handmatige toolgoedkeuring, projectinstructies en skills met precies de trainingsversie. Gebruik zo nodig Ask voor een plan met expliciete context.
+- Controleer Node.js 18+ en de installatie van `web-design-guidelines` via `DISABLE_TELEMETRY=1 npx skills@1.5.0 add` voor GitHub Copilot op projectniveau. De CLI schrijft naar `.agents/skills/`; verplaats de volledige skillmap naar `.github/skills/` en controleer loading in VS Code. Zie [skill-demo](SKILL_DEMO.md).
+- Maak een opname van de openingsdemo. Deelnemers beginnen meteen met Copilot; laat installatieproblemen de opening niet stilleggen.
+- Leg duo's en eventueel één trio vast: maximaal vier show-and-tell-demo's.
+- Zet de middagpauze vast op 14:50–15:05. Het toekomstgesprek is 16:35–16:50, geen extra lezing.
+- Print of open de opdrachtkaart. Bewaar per deelnemer één bewijs uit de skill-review en één uit de code-review.
+- De scripts `simulate_bad_change.py` en `--unsafe-demo` zijn uitsluitend oefeningen. Laat ze nooit onbedoeld tijdens setup draaien.
+
+## Bronnen en onderhoud
+
+Primaire instructies: [Copilot in VS Code](https://code.visualstudio.com/docs/agents/run/agent-harnesses), [skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Vercel Skills CLI](https://github.com/vercel-labs/skills).
+De catalogus, UI en limieten kunnen veranderen. Controleer operationele instructies bij de proefrun. Praktijkcases mag je bij tijdgebrek kort noemen; de oefentijd blijft staan.
+
+## Dagplanning
+
+| Start | Onderdeel | Minuten |
+| --- | --- | --- |
+| 09:00 | 0 · Ervaringen, Copilot-demo en zelf proberen | 30 |
+| 09:30 | 1 · Mijlpalen, tokens en context | 50 |
+| 10:20 | Pauze | 15 |
+| 10:35 | 2 · API, JSON en modelkeuze | 45 |
+| 11:20 | 3 · Agent-loop, evals en grenzen | 60 |
+| 12:20 | Lunch | 45 |
+| 13:05 | 4 · Opdrachtkaart, projectregels en skills.sh | 70 |
+| 14:15 | 5 · Reviewen en herstellen | 35 |
+| 14:50 | Pauze | 15 |
+| 15:05 | 6 · Sprint | 45 |
+| 15:50 | 7 · Show & tell | 15 |
+| 16:05 | 8 · Productie-review en eindcheck | 30 |
+| 16:35 | 9 · Waar gaat dit heen? | 15 |
+| 16:50 | Buffer en afronden tot 17:00 | 10 |
+
+De richttijden per slide staan in het deck en SCRIPT.md. Noem praktijkcases bij tijdgebrek kort. De oefeningen houden hun gereserveerde tijd; drie naslagslides vallen buiten het dagprogramma.

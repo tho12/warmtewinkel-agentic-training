@@ -84,6 +84,20 @@ def check_gh_auth() -> None:
     record(OK if r.returncode == 0 else FAIL, "gh ingelogd", "" if r.returncode == 0 else "draai: gh auth login")
 
 
+def check_node() -> None:
+    """Node is nodig voor de gezamenlijke skills.sh-installatie."""
+    if not shutil.which("node"):
+        record(FAIL, "Node.js", "installeer Node.js 18+ voor de skills-oefening")
+        return
+    try:
+        r = subprocess.run(["node", "--version"], capture_output=True, text=True, check=True)
+        version = tuple(int(x) for x in r.stdout.strip().lstrip("v").split(".")[:3])
+        record(OK if version >= (18, 0, 0) else FAIL, "Node.js", r.stdout.strip() + " (minimaal 18.0.0)")
+    except (ValueError, subprocess.SubprocessError) as e:
+        record(FAIL, "Node.js", str(e))
+    check_tool("npx", True, "installeer Node.js met npm/npx")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent", action="store_true", help="gedraaid door je coding agent")
@@ -94,7 +108,7 @@ def main() -> None:
     check_tool("git", True, "installeer Git")
     check_tool("gh", True, "installeer GitHub CLI: https://cli.github.com")
     check_gh_auth()
-    check_tool("opencode", False, "optioneel bij route A, verplicht bij route B")
+    check_node()
     check_env()
     check_db()
     check_provider("groq")
@@ -112,9 +126,9 @@ def main() -> None:
         (ROOT / ".setup_ok").write_text("ok\n", encoding="utf-8")
         subprocess.run([sys.executable, str(ROOT / "claim.py"), "setup-ok",
                         "--evidence", "check_setup.py --agent geslaagd"], check=False)
-        print("Je agent heeft het checkscript zelf uitgevoerd: tool calls werken. Tot op de training!")
+        print("Setup-check geslaagd. Controleer in Copilot Chat dat de agent dit commando daadwerkelijk uitvoerde; --agent alleen bewijst dat niet.")
     else:
-        print("Laat nu je coding agent dit script draaien: vraag hem 'Draai `uv run check_setup.py --agent` "
+        print("Laat nu Copilot in VS Code dit script draaien: vraag hem 'Draai `uv run check_setup.py --agent` "
               "en vertel me de uitkomst.'")
 
 

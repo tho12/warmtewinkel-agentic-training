@@ -33,16 +33,16 @@ Draai hem: hij moet nu **rood** zijn.
 ## 3. Laat de agent het herstellen (7 min)
 
 Vul eerst een opdrachtkaart in (`exercises/ex04_opdrachtkaart/OPDRACHTKAART.md`) en geef die aan je agent.
-Controleer de diff voordat je accepteert. Is je onafhankelijke test nu groen? En de oude tests?
+Controleer de diff voordat je accepteert. Is je onafhankelijke test nu groen? En de oude tests? Leg de werkende reparatie en test daarna vast in een commit. Anders kan het terugdraaien van de volgende stap ook jouw reparatie meenemen.
 
 ## 4. Terugdraaien (5 min)
 
-De trainer laat de agent nog een "verbetering" doen. Bekijk de diff. Wat is er stilletjes veranderd?
+Draai na je herstelcommit `uv run trainer/simulate_bad_change.py`. Dit maakt bewust een foutieve wijziging en commit die. Bekijk `git show HEAD`. Wat is er stilletjes veranderd?
 Draai het terug:
 
 ```bash
 git diff                 # wat is er veranderd?
-git restore revenue.py   # nog niet gecommit
+git restore exercises/ex05_review/revenue.py   # nog niet gecommit
 git revert <commit>      # wel gecommit
 ```
 

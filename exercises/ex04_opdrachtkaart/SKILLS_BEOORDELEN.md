@@ -1,34 +1,63 @@
-# Een skill beoordelen vóór je hem installeert
+# Een skill vinden en gebruiken met Copilot
 
-Een skill is een map met een `SKILL.md` (instructies) en soms scripts. Je agent voert die uit **met jouw rechten**.
-Behandel een skill dus als code van een onbekende: eerst lezen, dan pas gebruiken.
+Een skill biedt herbruikbare instructies, soms met referentiebestanden en scripts. Het model wordt niet opnieuw getraind. Wat de agent kan uitvoeren hangt ook af van zijn tools en rechten.
 
-## Waar zoek je?
+## Gezamenlijke oefening van twintig minuten
 
-| Soort | Voorbeelden | Let op |
-| --- | --- | --- |
-| Officieel | [anthropics/skills](https://github.com/anthropics/skills), [github/awesome-copilot](https://github.com/github/awesome-copilot) | Goed startpunt; Copilot leest ook skills uit `.claude/skills` |
-| Zoekmachines | SkillsMP en vergelijkbare sites die GitHub doorzoeken op SKILL.md | Groot, maar niemand heeft ze gecontroleerd |
-| Gecontroleerd | Catalogi die elke skill scannen (bijv. Tessl, Skills Directory) | Een scan is geen garantie; lees zelf mee |
+Voorbereiding: Node.js 18 of hoger, werkende Copilot in VS Code, eigen fork geopend. De trainer test deze route vooraf met de trainingsversie. We zetten skills vast op 1.5.0: die ondersteunt Node 18; de nieuwste CLI kan een hogere Node-versie vereisen.
 
-Zoektip: zoek op je taak, niet op je tool. Bijvoorbeeld "pyspark review", "dbt tests", "notebook reproducible",
-"proposal writing", "sql performance".
+### 1 Lezen en kiezen — vier minuten
 
-## Beoordelingslijst
+Open [skills.sh](https://skills.sh), de Vercel-catalogus met skills van verschillende makers.
+Zoek [web-design-guidelines van vercel-labs](https://skills.sh/vercel-labs/agent-skills/web-design-guidelines).
+Lees de `SKILL.md` én de referenties die hij nodig heeft. Bekijk:
 
-- [ ] **Doel:** doet de `description` precies wat ik zoek, en wanneer laadt de agent hem?
-- [ ] **Instructies:** heb ik de hele `SKILL.md` gelezen? Staat er iets in wat ik niet wil (bijv. "commit en push direct")?
-- [ ] **Scripts:** wat doen meegeleverde scripts? Netwerk, bestanden verwijderen, credentials?
-- [ ] **Bron:** wie maakte hem, wordt hij onderhouden, welke licentie?
-- [ ] **Fit:** past hij bij onze stack en conventies, of moet ik hem aanpassen?
-- [ ] **Test:** werkt hij op een klein voorbeeld, in een branch?
+- Welke instructies voegt hij toe? Voor welke taak?
+- Wil hij bestanden lezen, scripts draaien of netwerk gebruiken?
+- Wie beheert de bron, welke licentie geldt, en past deze aanpak bij onze taak?
 
-**Besluit:** overnemen · aanpassen · zelf schrijven (vaak het beste: begin bij wat je de agent steeds opnieuw moet uitleggen).
+Installatieaantallen en scans zijn geen bewijs dat de skill goed of veilig is voor jouw toepassing.
 
-## Ideeën per rol
+### 2 Toevoegen en laden — vier minuten
 
-| Rol | Skill die vaak loont |
-| --- | --- |
-| AI-consultant | Klantvoorstel of business case in de huisstijl; review van een AI-use-case op risico's |
-| Data engineer | PySpark/SQL-review (joins op het juiste niveau, partitionering), dbt-tests genereren |
-| Data scientist | Reproduceerbare notebooks, evaluatieplan opstellen vóór de analyse |
+Voer in de VS Code-terminal, vanuit de hoofdmap van je fork, uit:
+
+```bash
+DISABLE_TELEMETRY=1 npx skills@1.5.0 add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines --agent github-copilot --copy
+```
+
+GitHub Copilot en de skill zijn al geselecteerd. Bevestig **project scope**, niet global.
+Bekijk daarna `git status`: welke bestanden zijn toegevoegd? Open de geïnstalleerde `SKILL.md`.
+De CLI 1.5.0 installeert voor GitHub Copilot in `.agents/skills/web-design-guidelines/`. De officiële VS Code-documentatie noemt voor de Copilot-harness `.github/skills/`; oudere Local-sessies lezen ook `.agents/skills/`. Verplaats daarom vóór de nieuwe chat de **hele map** `web-design-guidelines` via de VS Code Explorer naar `.github/skills/web-design-guidelines/` (maak `.github/skills` zo nodig aan). Bewaar eventuele referenties en scripts mee. Houd één exemplaar, zodat er geen dubbele skillnaam is.
+
+Open `.github/skills/web-design-guidelines/SKILL.md` en controleer de skill in Copilot. Installatie alleen bewijst niet dat hij is gebruikt: noem hem expliciet en kijk welke instructies en referenties worden gelezen.
+
+Start een nieuwe Copilot-chat. Gebruik de skillselectie of **Chat: Configure Skills** als jouw versie die toont; anders inspecteer de beschikbare skills via de chat en de werkelijk gelezen bestanden.
+
+### 3 Toepassen en controleren — acht minuten
+
+Open `exercises/ex04_opdrachtkaart/skill_demo.html` in een browser. Deze kleine oefenpagina bevat bewust problemen; wijzig hem nog niet.
+
+Geef Copilot deze opdracht:
+
+> Gebruik web-design-guidelines voor `exercises/ex04_opdrachtkaart/skill_demo.html`. Wijzig niets. Geef maximaal drie concrete bevindingen met de relevante richtlijn en de locatie in de code. Meld het als de skill of zijn referenties niet beschikbaar zijn.
+
+Bevestig één bevinding zelf. Kijk in de code en probeer de pagina met het toetsenbord. Een bronverwijzing van de agent kan ook fout zijn.
+Sla kort op in `skill-bewijs.md`: de gebruikte skill, een gelezen instructie, een bevinding en jouw controle.
+
+### 4 Bespreken — vier minuten
+
+Wat hoefde je niet opnieuw uit te leggen? Welke bevinding klopte? Wat miste de agent? Welke vaardigheid heb je zelf nodig om deze review te beoordelen?
+
+## Uitwijk
+
+Installatieprobleem? Werk eerst samen op één laptop. Zonder catalogustoegang: lees `fallback-skill/SKILL.md` en kopieer de map als `.github/skills/warmtewinkel-ui-review/` in je eigen fork. Gebruik daarna expliciet **warmtewinkel-ui-review** op dezelfde oefenpagina.
+Dit is een lokale trainingsskill, geen kopie of validatie van Vercels skill. De trainer kan hem ook als tekst laten lezen wanneer skill-loading niet werkt; noteer dan dat je expliciete context gebruikte in plaats van automatische skill-loading.
+
+## Na deze oefening
+
+Zoek voor je eigen rol, bijvoorbeeld op SQL-review, notebook-reproduceerbaarheid of documentatie. Vergelijk doel, instructies, bron, licentie, onderhoud en resultaat. Overnemen, aanpassen of zelf schrijven zijn alle drie geldige keuzes.
+
+Bronnen: [Vercel CLI](https://github.com/vercel-labs/skills), [VS Code skills](https://code.visualstudio.com/docs/agent-customization/agent-skills). Controleer de installatie vooraf; catalogusinhoud kan veranderen.
+
+Versie en paden: [skills 1.5.0 package-metadata](https://registry.npmjs.org/skills/1.5.0), [VS Code skill-locaties per harness](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#skill-locations). CLI-installatie gecontroleerd met Node 18.20.8; automatisch laden moet de trainer in de eigen Copilot-versie controleren.

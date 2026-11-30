@@ -4,6 +4,10 @@ Oefenmateriaal voor de 1-daagse training *Agentic Programming*. Alle data is syn
 WarmteWinkel B.V. bestaat niet.
 
 - **Deck:** wordt via GitHub Pages gepubliceerd vanuit `docs/`
+- **Trainerscript:** [trainer/SCRIPT.md](trainer/SCRIPT.md), in dezelfde volgorde als het deck
+- **Word-script:** [Trainerscript Agentic Programming.docx](trainer/Trainerscript%20Agentic%20Programming.docx)
+- **Dagplanning:** [trainer/DAGPLANNING.md](trainer/DAGPLANNING.md)
+- **Standaard:** GitHub Copilot in **Visual Studio Code (VS Code)**; niet de aparte Visual Studio IDE
 - **Scoreboard:** `docs/scoreboard.html`
 
 ## Vooraf (±45–60 min, uiterlijk een week voor de training)
@@ -26,10 +30,13 @@ WarmteWinkel B.V. bestaat niet.
    - **Apple-gebruikers:** zet *iCloud Private Relay* tijdelijk uit en gebruik geen *Hide My Email*-adres.
      Bot-controles bij het aanmelden weigeren die vaak ("Unable to verify… For your security").
 4. `cp .env.example .env` en vul je keys in (`TRAINING_REPO` staat al goed).
-5. Coding agent werkend krijgen: **Copilot** in VS Code (route A, als je een Copilot-licentie krijgt)
-   en/of **[OpenCode](https://opencode.ai)** met de ingebouwde gratis modellen (route B, en uitwijk bij route A).
+5. **GitHub Copilot in VS Code:** meld je aan met het GitHub-account met de bevestigde Copilot-licentie.
+   Open Copilot Chat en controleer dat **Agent** beschikbaar is. Houd handmatige goedkeuringen aan.
+   Copilot CLI is niet nodig. De trainer bevestigt vooraf toegang, organisatiebeleid en gebruiksbudget.
+   Installeer ook **Node.js 18+** voor de gezamenlijke skills.sh-oefening. We gebruiken CLI-versie `skills@1.5.0`, die Node 18 ondersteunt. Test `node --version` en `DISABLE_TELEMETRY=1 npx skills@1.5.0 --help`.
+   De trainer test de installatie van één skill voor Copilot; deelnemers installeren die tijdens blok 4.
 6. Draai `uv run check_setup.py`. Alles groen?
-7. Vraag je coding agent: *"Draai `uv run check_setup.py --agent` en vertel me de uitkomst."*
+7. Vraag Copilot in VS Code: *"Draai `uv run check_setup.py --agent` en vertel me de uitkomst."*
    Hij moet het commando zelf uitvoeren. Daarmee claimt hij `setup-ok`, en weet de trainer dat je klaar bent.
 8. Open je fork één keer in een **Codespace** (knop *Code → Codespaces*) en draai daar `uv run check_setup.py`.
    Dat is je uitwijk als je laptop op de dag niet meewerkt.
@@ -38,13 +45,14 @@ WarmteWinkel B.V. bestaat niet.
 
 | Pad | Wat | Blok |
 | --- | --- | --- |
+| `exercises/ex00_start/` | Eerste opdracht met Copilot, direct in de opening | 0 |
 | `llm.py` | Provider-agnostische laag: provider en model uit `.env`, retries, traces zonder inhoud, offline-modus | 2 |
 | `exercises/ex02_api/` | Eerste API-call, structured output, modellen vergelijken | 2 |
 | `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | 3 |
 | `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | 3 |
-| `exercises/ex04_opdrachtkaart/` | Opdrachtkaart, AGENTS.md-voorbeeld, mini-skill | 4 |
+| `exercises/ex04_opdrachtkaart/` | Opdrachtkaart, projectregels, skills.sh en gezamenlijke skill-review | 4 |
 | `exercises/ex05_review/` | Werkende maar foute code reviewen en herstellen | 5 |
-| `exercises/ex06_sprint/` | De zes sprint-tracks | 6 |
+| `exercises/ex06_sprint/` | Drie tracks en drie extra keuzes | 6 |
 | `exercises/ex07_rag/` | RAG: zoeken in de FAQ (`data/faq`) en antwoorden mét bron | 3 (optioneel) / 6 |
 | `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
 | `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |
@@ -86,4 +94,4 @@ antwoorden af; zie ook `traces/`.
 
 ## Na de training
 
-Je kunt gratis door met Copilot Free, OpenCode en Groq. De belangrijkste next step: doen.
+Blijf werken met Copilot in VS Code binnen je beschikbare licentie en limieten. Kies één kleine taak, één projectregel of skill en een onafhankelijke controle. Andere coding agents zijn optioneel; de geoefende werkwijze blijft hetzelfde.
