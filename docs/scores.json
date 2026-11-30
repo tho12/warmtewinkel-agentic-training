@@ -1,1 +1,77 @@
-{"updated": null, "basis": ["agent-loop","boundary","bug-caught","prod-review"], "participants": 0, "basis_complete": 0, "evals_per_case": {}, "injection": {}, "users": []}
+{
+  "evals_per_case": {
+    "1": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "2": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "3": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "4": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "5": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "6": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "7": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "8": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "9": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "10": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "11": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "12": {
+      "attempted": 0,
+      "passed": 0
+    },
+    "13": {
+      "attempted": 0,
+      "passed": 0
+    }
+  },
+  "injection": {},
+  "updated": "2026-11-30T10:48:50Z",
+  "basis": [
+    "agent-loop",
+    "boundary",
+    "bug-caught",
+    "prod-review"
+  ],
+  "participants": 1,
+  "basis_complete": 0,
+  "users": [
+    {
+      "login": "tho12",
+      "points": 0,
+      "achievements": [
+        "hello-world"
+      ],
+      "basis_done": [],
+      "basis_complete": false
+    }
+  ]
+}
