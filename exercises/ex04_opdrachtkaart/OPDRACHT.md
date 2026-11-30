@@ -1,30 +1,30 @@
-# Blok 4: een goede opdracht geven + context
+# Opdrachtkaart, projectregels en skills
 
-## Stap 1. Vaag vs. specifiek (live, trainer)
+Gebruik voor alle stappen GitHub Copilot in VS Code. Open de hoofdmap van je fork.
 
-De trainer draait dezelfde taak twee keer: één keer vaag, één keer met de ingevulde voorbeeldkaart uit
-`OPDRACHTKAART.md`. Let op: wat controleert de agent in de tweede versie wél?
+## 1 Een kleine wijziging met een opdrachtkaart
 
-## Stap 2. Jouw opdrachtkaart (15 min, in duo's)
+Kies één taak: `tickets_per_week()` met een test, een klein klachtenrapport, of een controle op lege tickets.
+Vul `OPDRACHTKAART.md` in of gebruik de builder in het deck. Geef expliciet aan welke bestanden bij de taak horen.
 
-Kies een kleine wijziging in deze repo, bijvoorbeeld:
+Laat Copilot eerst een plan maken via Plan of `/plan`. Als die optie ontbreekt, gebruik Ask met de relevante bestanden als context. Beoordeel de scope; ga daarna naar Agent om uit te voeren.
+Handmatige goedkeuringen blijven aan. Bekijk commando's en wijzigingsvoorstellen; een instructie is geen technische begrenzing.
 
-- een functie `tickets_per_week()` met een test;
-- het klachtenrapport uit het voorbeeld;
-- een check in `exercises/ex02_api/02_classify.py` die ook lege tickets afvangt.
+Dertien minuten werken, daarna twee minuten vergelijken: welke aanname moest je verduidelijken? Wat bewijst jouw controle?
 
-1. Vul een kopie van `OPDRACHTKAART.md` in.
-2. Laat je agent eerst een **plan** maken (plan mode in Copilot of OpenCode). Beoordeel het plan.
-3. Laat hem uitvoeren. Controleer met punt 4 van je kaart.
-4. Ruil kaarten met het andere duo: is die van hen duidelijk genoeg voor iemand anders?
+## 2 Eén projectregel testen
 
-## Stap 3. Context die blijft: kies A of B (10 min)
+Neem acht minuten. Schrijf één nuttige projectafspraak in `AGENTS.md` in de hoofdmap, bijvoorbeeld:
 
-**A. AGENTS.md.** Welke regels moest je in stap 2 herhalen of achteraf corrigeren? Die horen in `AGENTS.md`
-in de root van de repo. Kijk naar `AGENTS.example.md` voor de vorm.
-Controleer of hij echt geladen wordt: zet er een herkenbare regel in, bijvoorbeeld
-*"Noem bij elke SQL-query welke tabellen je gebruikt."* Start een **nieuwe sessie** en kijk of de agent die regel volgt.
+> Noem bij elke SQL-query de gebruikte tabellen.
 
-**B. Een skill voor jouw rol.** Zoek een skill die past bij je werk als consultant, data engineer of data scientist.
-Beoordeel hem met `SKILLS_BEOORDELEN.md` en besluit: overnemen, aanpassen of zelf schrijven.
-Deel in één zin wat je vond.
+Start een nieuwe sessie en test met een kleine databasevraag. Bekijk waar mogelijk de gebruikte instructiebestanden. Gedrag alleen bewijst niet dat het bestand automatisch geladen is. Laat het zo nodig expliciet lezen en noteer het verschil. Voorbeeld: `AGENTS.example.md`.
+
+## 3 Iedereen gebruikt een skill
+
+Volg `SKILLS_BEOORDELEN.md`. We gebruiken gezamenlijk Vercels catalogus **skills.sh**, voegen één skill toe voor GitHub Copilot en passen die toe op `skill_demo.html`.
+Deze stap is verplicht; zelf een skill schrijven of een skill voor je eigen rol zoeken is verdieping in de sprint.
+
+## 4 Nabespreking
+
+Laat je buur zien: één instructie uit de skill, één bevestigde bevinding, één controle die jij zelf uitvoerde. Noteer wat de skill niet controleert.

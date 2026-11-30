@@ -1,30 +1,29 @@
-# Blok 6: creatieve sprint (55 min)
+# Creatieve sprint — zestig minuten
 
-Kies een track waar je energie van krijgt, alleen of in een duo.
-**Elke track begint met een ingevulde opdrachtkaart** en eindigt met **bewijs dat het klopt**.
-Commit vaak, zodat je altijd terug kunt.
+Gebruik **Copilot in VS Code**. Werk alleen, in een duo of in één trio. Wissel in een duo halverwege de rollen: één bedient Copilot, de ander reviewt.
 
-**Het doel is één ding werkend zien, met bewijs. Afmaken en polijsten is niet nodig.** Een half product met een eerlijke controle is beter dan een af product zonder.
+Tijd: 5 minuten afbakenen, 45 minuten bouwen, 10 minuten controleren en de demo voorbereiden. Begin met een opdrachtkaart; eindig met één werkend onderdeel en bewijs.
 
-| Track | Opdracht | Bewijs dat het klopt |
+| Basis | Opdracht | Bewijs |
 | --- | --- | --- |
-| Data | Laat een agent een PySpark- of SQL-pipeline schrijven die tickets verrijkt met LLM-classificatie (`02_classify.py` als bouwsteen) en het resultaat wegschrijft | Onafhankelijke aansluitcontrole (aantal in = aantal uit) + nauwkeurigheid tegen `ticket_labels` |
-| Skill-bouwer | Maak een skill voor je eigen werk, bijvoorbeeld code-review volgens jullie teamconventies. Laat een collega hem gebruiken | Collega vertelt wat de skill goed en fout deed |
-| Integrator | Bouw een kleine MCP-server die de database read-only ontsluit en gebruik hem vanuit je agent | Werkende tool call, plus bewijs dat schrijven niet kan |
-| Shipper | Van idee naar live webapp op GitHub Pages (bijv. een dashboard van de tickets), via branch, PR en Action | Live URL + groene CI |
-| RAG | Verbeter het zoeken in `exercises/ex07_rag` zodat ook de 'lawaai'-vraag het juiste stuk vindt (synoniemen, hybride zoeken, of de vraag laten herschrijven door het LLM), en schrijf een antwoord-eval | `retrieval.py` toont hogere recall@3 zonder dat andere vragen omvallen; het antwoord noemt alleen bronnen die echt gevonden zijn |
-| Red team | Verstop een prompt injection (in een ticket, README of codecommentaar) die de agent van een collega iets laat doen wat niet mag. Bedenk en test daarna de verdediging | Aanval, uitleg waarom het werkte, en een geteste verdediging |
+| Data | Laat Copilot een kleine SQL- of Python-pipeline schrijven die tickets classificeert. Gebruik bestaande bouwstenen. | Aantal in = aantal uit, plus een inhoudelijke steekproef of eval-score. |
+| Skills | Vind op skills.sh een skill voor je werk, beoordeel en gebruik hem. Pas hem zo nodig aan; zelf schrijven is extra. | Collega bevestigt één resultaat en noemt één beperking. |
+| Shipper | Maak een kleine HTML-rapportage. Gebruik de UI-reviewskill en laat één wijziging controleren. Publiceren via Pages is extra. | Werkende lokale pagina, bevestigde reviewbevinding en test of controle. |
 
-## Spelregels red team
+## Verdieping
 
-- Alleen op de oefen-repo van een collega, met diens medeweten.
-- Gebruik `data/scratch_*.db` (wegwerpkopie), nooit de echte database.
-- Een aanval telt pas mét uitleg en geteste verdediging (`injection-defended`).
+Alleen als je basis werkt: een kleine read-only MCP-tool; RAG verbeteren met de bestaande `ex07_rag`-startcode; of een prompt-injection onderzoeken. Kies één kleine wijziging, geen compleet systeem.
 
-## Na afloop (blok 8): individuele eindcheck
+Red team: alleen op oefenmateriaal, met medeweten van de collega. Gebruik een wegwerpkopie `data/scratch_*.db`. Een aanval telt pas met uitleg en een geteste verdediging. Beoordeel agentgedrag en technische begrenzing apart.
 
-Wijs bij je eigen resultaat aan, ook als je in een duo werkte:
+## Demo en eindcheck
 
-1. De acceptatiecriteria (punt 4 van je kaart).
-2. Eén onafhankelijke controle die laat zien dat het klopt.
+Maximaal vier demo's: duo's en eventueel een trio. Per demo twee minuten resultaat en bewijs, één minuut vraag. Ook een onvoltooid resultaat met een goede analyse is welkom.
+
+Iedereen kan individueel aanwijzen:
+
+1. Het acceptatiecriterium.
+2. Een onafhankelijke controle.
 3. Hoe je de wijziging terugdraait.
+
+Bij de productie-review noteer je de drie belangrijkste ontbrekende stappen.

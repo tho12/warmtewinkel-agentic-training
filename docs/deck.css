@@ -181,3 +181,11 @@ ul.small li { font-size: 18px; margin-bottom: 6px; }
 .gterm span { color: var(--soft); }
 .predict { position: absolute; top: 58px; right: 72px; background: var(--lime); color: var(--dark); font-weight: 700; font-size: 15px; padding: 6px 14px; border-radius: 999px; }
 .predict::before { content: "\1F914  "; }
+
+/* Compacte codevoorbeelden en de optionele neuron-demo passen binnen 720px. */
+.slide[data-script-id="s26"] pre { font-size: 15px; line-height: 1.35; padding: 16px; }
+.slide[data-script-id="s26"] .card { padding: 18px; }
+.slide[data-script-id="s26"] .card p { font-size: 19px; }
+.slide[data-script-id="s13"] { padding-top: 40px; }
+.slide[data-script-id="s13"] h2 { font-size: 40px; }
+.slide[data-script-id="s13"] p { font-size: 19px; }

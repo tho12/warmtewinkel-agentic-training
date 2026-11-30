@@ -1,6 +1,6 @@
 # Trainersnotities
 
-Het draaiboek staat apart. Dit bestand bevat alleen wat je in de repo moet doen.
+Het volledige [script](SCRIPT.md) en de [dagplanning](DAGPLANNING.md) staan nu in deze repo. Dit bestand bevat de operationele voorbereiding. De basisroute heeft 51 slides; daarna begint de duidelijk gemarkeerde verdieping.
 
 ## Eenmalig opzetten
 
@@ -63,3 +63,20 @@ print(c.check(r.answer, r.trace, r).note)"
 
 - Scoreboard op het scherm: `scoreboard.html?n=7` (groepsmeter rekent met 7 deelnemers).
 - Hapert de Action? Punten op het whiteboard; `workflow_dispatch` later opnieuw draaien.
+
+
+## Copilot en werkvormen vooraf testen
+
+- Bevestig uiterlijk twee weken vooraf Copilot-toegang, Agent-beschikbaarheid, organisatiebeleid en voldoende gebruiksbudget. Ga niet uit van een CLI-licentie; we gebruiken alleen VS Code.
+- Test Plan of `/plan`, handmatige toolgoedkeuring, projectinstructies en skills met precies de trainingsversie. Gebruik zo nodig Ask voor een plan met expliciete context.
+- Controleer Node.js 22.20+ en de installatie van `web-design-guidelines` via skills.sh voor GitHub Copilot op projectniveau. Zie [skill-demo](SKILL_DEMO.md).
+- Maak een opname van de openingsdemo. Deelnemers beginnen meteen met Copilot; laat installatieproblemen de opening niet stilleggen.
+- Leg duo's en eventueel één trio vast: maximaal vier show-and-tell-demo's.
+- Zet de middagpauze vast op 14:35–14:50. Het toekomstgesprek is 16:35–16:55, geen extra lezing.
+- Print of open de opdrachtkaart. Bewaar per deelnemer één bewijs uit de skill-review en één uit de code-review.
+- De scripts `simulate_bad_change.py` en `--unsafe-demo` zijn uitsluitend oefeningen. Laat ze nooit onbedoeld tijdens setup draaien.
+
+## Bronnen en onderhoud
+
+Primaire instructies: [Copilot in VS Code](https://code.visualstudio.com/docs/agents/run/agent-harnesses), [skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Vercel Skills CLI](https://github.com/vercel-labs/skills).
+De catalogus, UI en limieten kunnen veranderen. Controleer operationele instructies bij de proefrun. Verdiepingscases zijn naslag en geen verplichte stof.

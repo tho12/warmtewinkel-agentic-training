@@ -1,0 +1,19 @@
+# Eerste opdracht met Copilot in VS Code
+
+Open je eigen fork via **File → Open Folder**. Open Copilot Chat en kies **Agent**.
+Houd handmatige goedkeuringen aan. Bekijk voorgestelde commando's vóór je ze toestaat.
+Een prompt met “alleen lezen” is geen sandbox; controleer dat de database read-only wordt geopend.
+
+Geef deze opdracht:
+
+> Onderzoek `data/warmtewinkel.db`. Hoeveel orders zijn geannuleerd? Gebruik alleen leestoegang en wijzig geen bestanden. Toon de uitgevoerde SQL-query en het resultaat. Kun je de database niet openen? Meld dat.
+
+Je hebt acht minuten. Vergelijk daarna twee minuten met je buur:
+
+1. Hebben jullie hetzelfde getal en dezelfde query?
+2. Waar zie je het resultaat van de tool die de query uitvoerde?
+3. Welke aanname of toestemming heb jij beoordeeld?
+
+Schrijf één gewoonte op die je voortaan gebruikt. Bijvoorbeeld: eerst ontbrekende context laten benoemen, of altijd de uitgevoerde query bekijken.
+
+**Uitwijk:** werk samen op een laptop waarop Copilot werkt. Als er geen agent beschikbaar is, open `traces/ex03_voorbeeld_trace.md` en wijs vraag, tool, uitvoering en resultaat aan. Dat is een leesopdracht, geen live uitgevoerde agenttaak.
