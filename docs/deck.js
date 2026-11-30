@@ -5,7 +5,7 @@ let current = 0;
 
 function fit() {
   const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-  document.getElementById("deck").style.transform = `scale(${s})`;
+  document.getElementById("deck").style.transform = `translate(-50%, -50%) scale(${s})`;
 }
 function show(i) {
   current = Math.max(0, Math.min(slides.length - 1, i));
