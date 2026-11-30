@@ -8,6 +8,7 @@ uv run pytest exercises/ex05_review -q
 ```
 
 Commit eerst je huidige stand (`git add -A && git commit -m "start blok 5"`). Dan kun je straks terug.
+Nieuw met git? Zie het [git-spiekbriefje in de README](../../README.md#git-spiekbriefje-nodig-vanaf-blok-4).
 
 ## 1. Vind de fout (8 min)
 

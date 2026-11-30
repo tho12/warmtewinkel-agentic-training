@@ -52,6 +52,22 @@ WarmteWinkel B.V. bestaat niet.
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
 | `claim.py`, `scoreboard/` | Scoreboard: claims als GitHub-issue, telling via een Action | |
 
+## Git-spiekbriefje (nodig vanaf blok 4)
+
+Nog niet veel met git gewerkt? Deze zeven commando's zijn genoeg voor vandaag.
+
+| Commando | Wat het doet | Wanneer |
+|---|---|---|
+| `git status` | Welke bestanden zijn gewijzigd? | Altijd als eerste |
+| `git diff` | Wat is er precies veranderd, regel voor regel? | Vóór je een wijziging van een agent accepteert |
+| `git add -A && git commit -m "uitleg"` | Leg de huidige stand vast | Vóór je een agent loslaat, en na elke stap die werkt |
+| `git log --oneline -5` | De laatste vijf vastgelegde stappen | Om te zien wat er gebeurd is |
+| `git revert <commit>` | Maak één commit ongedaan met een nieuwe commit | Als een wijziging fout blijkt (blok 5) |
+| `git switch -c mijn-branch` | Maak een eigen kopie (branch) en ga erop werken | Bij de sprint, track Shipper |
+| `git restore <bestand>` | Gooi niet-vastgelegde wijzigingen in een bestand weg | Als de agent een bestand verprutste |
+
+Gouden regel: **commit vóór je een agent loslaat**. Dan kun je altijd terug.
+
 ## Handige commando's
 
 ```bash
