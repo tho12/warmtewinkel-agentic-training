@@ -1,4 +1,4 @@
-"""Claim vrijwillig middagbewijs voor het scoreboard (vanaf 13:15).
+"""Claim vrijwillig middagbewijs voor het scoreboard (na de lunch).
 
     uv run claim.py hello-world
     uv run claim.py bug-caught --evidence "join telde verzendkosten per regel; zie commit abc123"

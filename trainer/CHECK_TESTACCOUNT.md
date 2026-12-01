@@ -1,6 +1,6 @@
 # Proefrun met een deelnemersaccount
 
-Dit is voorbereiding door de trainer, geen huiswerk voor deelnemers. Meet of de setup binnen 45 minuten haalbaar is en test de duo-uitwijk.
+Dit is voorbereiding door de trainer, geen huiswerk voor deelnemers. Meet hoe lang de setup duurt en test de duo-uitwijk.
 
 Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid als de deelnemers. Noteer versie, model, duur en afwijkingen. Een lokale test of CI vervangt dit niet.
 
@@ -21,9 +21,9 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] JSON-bestand met Copilot gemaakt, lokaal gevalideerd, daarna inhoudelijk gecontroleerd.
 - [ ] Copilot helpt de loop-TODO’s invullen; vaste simulatievraag en scenario-evals uitgevoerd. Geen live modelkwaliteit geclaimd.
 - [ ] Projectregel vóór en na getest. Voor `applyTo` expliciet een passend bestand toegevoegd.
-- [ ] Skill gelezen, geïnstalleerd en naar `.github/skills` verplaatst; loading en één bevinding gecontroleerd. De hele oefening inclusief demo past in twintig minuten.
+- [ ] Skill gelezen, geïnstalleerd en naar `.github/skills` verplaatst; loading en één bevinding gecontroleerd. Noteer hoe lang de oefening inclusief demo duurt.
 - [ ] Review-oefening: onafhankelijke test, herstelcommit, gesimuleerde fout en revert. Gebruik een eigen fork, niet de trainercheckout.
-- [ ] Sprint afgebakend tot 45 minuten. Drie demo’s passen in tien minuten.
+- [ ] Sprintopdrachten zijn klein genoeg om in één sessie iets te laten zien.
 
 ## Trainer afronding
 
@@ -35,5 +35,5 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 ## Competitie pas na de lunch
 
 - [ ] Ochtendcommando’s en check_setup.py maken geen claims. De lokale evals worden zonder --claim besproken.
-- [ ] Na 13:15 werkt de vrijwillige hello-world-claim; oud setup-, agent-loop-, boundary- en evalbewijs telt niet mee.
+- [ ] Na de lunch werkt de vrijwillige hello-world-claim; oud setup-, agent-loop-, boundary- en evalbewijs telt niet mee.
 - [ ] Een middagclaim bevat controleerbaar nieuw bewijs; iemand die niet meespeelt kan alle opdrachten blijven doen.

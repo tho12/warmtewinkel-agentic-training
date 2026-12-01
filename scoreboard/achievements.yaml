@@ -1,4 +1,4 @@
-# Vanaf 13:15: alleen nieuw middagbewijs. Inactieve ochtendclaims tellen nooit mee.
+# Na de lunch: alleen nieuw middagbewijs. Inactieve ochtendclaims tellen nooit mee.
 # Punten per achievement. 'basis: true' = onderdeel van de basisset (groepsmeter op het scherm).
 # Grondigheid weegt zwaarder dan snelheid.
 setup-ok: {actief: false, punten: 0, basis: false, uitleg: "Setup gecontroleerd door je agent"}

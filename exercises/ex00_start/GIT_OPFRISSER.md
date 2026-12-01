@@ -1,4 +1,4 @@
-# Git-opfrisser — zes minuten
+# Git-opfrisser
 
 Voor wie git nog niet (goed) kent. Je werkt in je eigen fork, dus je kunt niets kapotmaken.
 Typ de commando's in de terminal van VS Code (*Terminal → New Terminal*). Lees na elk commando wat git zegt.

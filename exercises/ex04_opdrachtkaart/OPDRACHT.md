@@ -10,11 +10,11 @@ Vul `OPDRACHTKAART.md` in of gebruik de builder in het deck. Geef expliciet aan 
 Laat Copilot eerst een plan maken via Plan of `/plan`. Als die optie ontbreekt, gebruik Ask met de relevante bestanden als context. Beoordeel de scope; ga daarna naar Agent om uit te voeren.
 Handmatige goedkeuringen blijven aan. Bekijk commando's en wijzigingsvoorstellen; een instructie is geen technische begrenzing.
 
-Dertien minuten werken, daarna twee minuten vergelijken: welke aanname moest je verduidelijken? Wat bewijst jouw controle?
+Werk de kaart uit en vergelijk daarna met je buur: welke aanname moest je verduidelijken? Wat bewijst jouw controle?
 
 ## 2 Eén projectregel testen: voor en na
 
-Neem tien minuten. Copilot kent drie plekken voor vaste regels:
+Copilot kent drie plekken voor vaste regels:
 
 | Bestand | Voor wie | Wanneer gebruikt |
 |---|---|---|

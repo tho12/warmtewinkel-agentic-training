@@ -12,11 +12,11 @@ WarmteWinkel B.V. bestaat niet.
 - **Standaard:** GitHub Copilot in **Visual Studio Code (VS Code)**; niet de aparte Visual Studio IDE
 - **Scoreboard:** `docs/scoreboard.html` — pas na de lunch, vrijwillig; de ochtend telt niet mee
 
-## Setup doen we samen op de dag — 09:20–10:05
+## Setup doen we samen op de dag
 
 **Geen voorbereidend huiswerk.** Neem je laptop en lader mee en zorg dat je kunt inloggen op je werk- en GitHub-account, inclusief MFA. Je hoeft vooraf niets te installeren, te clonen of te testen. De trainer regelt met de organisatie de Copilot-toegang, installatiebevoegdheden en een werkende uitwijk; dat is geen deelnemersopdracht.
 
-### 1. Installeren — eerste 15 minuten
+### 1. Installeren
 
 Open samen de installatiepagina’s voor [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), [GitHub CLI](https://cli.github.com) en [Node.js](https://nodejs.org). Gebruik goedgekeurde installers; de trainer helpt bij besturingssysteem en rechten. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
 
@@ -30,7 +30,7 @@ node --version
 npx --version
 ```
 
-### 2. Aanmelden en de oefenmap openen — volgende 15 minuten
+### 2. Aanmelden en de oefenmap openen
 
 ```bash
 gh auth login
@@ -50,7 +50,7 @@ git config user.email "jij@voorbeeld.nl"
 
 Open de map in VS Code via **File → Open Folder**. Meld je bij GitHub Copilot aan met het account waarvoor de organisatie toegang heeft geregeld. Open Copilot Chat, controleer **Agent** en houd handmatige goedkeuringen aan. VS Code is onze app; Copilot CLI en de aparte Visual Studio IDE zijn niet nodig.
 
-### 3. Samen controleren — laatste 15 minuten
+### 3. Samen controleren
 
 ```bash
 uv run --python 3.12 check_setup.py
@@ -60,7 +60,7 @@ Vraag daarna aan Copilot: *“Draai `uv run check_setup.py --agent` en vertel me
 
 Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor een afwijkende scoreboardrepo of de latere [live route](trainer/LIVE_ENDPOINTS.md). Vandaag gebruiken we standaard simulatie en uitsluitend synthetische oefendata.
 
-**Na 30 minuten nog geblokkeerd?** Ga met hulp van de trainer op een werkende laptop in een duo verder. Wissel bediener en reviewer. De trainer kan een vooraf geteste, goedgekeurde reserveomgeving aanbieden; een Codespace is geen verplichte tweede setup. Ben je eerder klaar, verken dan de mappen en noteer een vraag. Begin nog niet met oefeningen vooruit.
+**Loop je vast?** Ga met hulp van de trainer op een werkende laptop in een duo verder. Wissel bediener en reviewer. De trainer kan een vooraf geteste, goedgekeurde reserveomgeving aanbieden; een Codespace is geen verplichte tweede setup. Ben je eerder klaar, verken dan de mappen en noteer een vraag. Begin nog niet met oefeningen vooruit.
 
 ## Structuur
 
@@ -108,7 +108,7 @@ uv run llm.py                          # beschikbare simulatievragen
 uv run pytest -q                       # tests
 ```
 
-## Middag: vrijwillige competitie vanaf 13:15
+## Middag: vrijwillige competitie na de lunch
 
 Alleen nieuw bewijs uit middagopdrachten telt. Geen punten voor setup, ochtendwerk of snelheid. Dezelfde begeleiding voor wie niet meedoet. Bekijk bewijs met een buur voordat je claimt; vermeld samenwerking in de toelichting.
 

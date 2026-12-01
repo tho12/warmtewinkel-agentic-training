@@ -53,9 +53,9 @@ Klik ontluchten → E37 → laat voorspellen → lawaai → korting. `uv run exe
 
 Gebruik eerst `.github/copilot-instructions.md` met één regel: noem bij SQL de gebruikte tabellen. Nieuwe chat vóór en na, dezelfde vraag. Inspecteer de gebruikte instructies. Voor padregels in `sql.instructions.md` voeg je in beide chats hetzelfde `.sql`- of `.py`-bestand als context toe: alleen vragen om SQL activeert `applyTo` niet noodzakelijk.
 
-## Skill — onderdeel van de twintig minuten
+## Skill — onderdeel van de skill-oefening
 
-Deelnemers lezen vier minuten. Gebruik maximaal twee minuten van de vier installatieminuten om één route te tonen. Volg SKILLS_BEOORDELEN.md: vaste CLI, telemetry uit, projectscope, hele map naar `.github/skills`. Lees de actuele SKILL.md: de huidige web-design-guidelines gebruikt een meegeleverd referentiebestand. Nieuwe chat, loading controleren, maximaal drie bevindingen en één daarvan zelf toetsen. Vangnet: lokale trainingsskill; benoem expliciet wanneer je losse context in plaats van automatische loading gebruikt.
+Deelnemers lezen eerst. Toon daarna kort één installatieroute. Volg SKILLS_BEOORDELEN.md: vaste CLI, telemetry uit, projectscope, hele map naar `.github/skills`. Lees de actuele SKILL.md: de huidige web-design-guidelines gebruikt een meegeleverd referentiebestand. Nieuwe chat, loading controleren, maximaal drie bevindingen en één daarvan zelf toetsen. Vangnet: lokale trainingsskill; benoem expliciet wanneer je losse context in plaats van automatische loading gebruikt.
 
 ## Review en scoreboard
 

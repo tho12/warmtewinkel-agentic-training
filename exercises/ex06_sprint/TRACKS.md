@@ -1,8 +1,8 @@
-# Creatieve sprint — vijfenveertig minuten
+# Creatieve sprint
 
 Gebruik **Copilot in VS Code**. Werk alleen, in een duo of in één trio. Wissel in een duo halverwege de rollen: één bedient Copilot, de ander reviewt.
 
-Tijd: 3 minuten afbakenen, 35 minuten bouwen, 7 minuten controleren en de demo voorbereiden. Begin met een opdrachtkaart; eindig met één werkend onderdeel en bewijs.
+Eerst afbakenen, dan bouwen, en tot slot controleren en de demo voorbereiden. Begin met een opdrachtkaart; eindig met één werkend onderdeel en bewijs.
 
 | Basis | Opdracht | Bewijs |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Red team: alleen op oefenmateriaal, met medeweten van de collega. Gebruik een we
 
 ## Demo en eindcheck
 
-Drie demo's: twee duo's en één trio voor zeven deelnemers. Per demo twee minuten resultaat en bewijs, één minuut vraag. Ook een onvoltooid resultaat met een goede analyse is welkom.
+Drie demo's: twee duo's en één trio voor zeven deelnemers. Per demo kort resultaat en bewijs, daarna één vraag. Ook een onvoltooid resultaat met een goede analyse is welkom.
 
 Iedereen kan individueel aanwijzen:
 
