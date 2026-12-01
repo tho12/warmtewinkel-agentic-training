@@ -31,7 +31,7 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 
 - [ ] `bash trainer/proefrun.sh` groen; opnames en lokale trace klaar.
 - [ ] Interne beleids- en licentieclaims met Valcon/klant bevestigd.
-- [ ] Copilot-tegoed: de Free-tier liet bij de proefrun 200 credits zien (1 credit = $0,01). Noteer de stand vóór en ná de hele proefrun en reken om naar zeven deelnemers. Bevestig ook of de Free-tier op een eigen account binnen het Valcon-beleid voor deze training valt.
+- [ ] Copilot-tegoed: de Free-tier liet bij de proefrun 200 credits zien (1 credit = $0,01). Noteer de stand vóór en ná de hele proefrun en reken om naar zeven deelnemers. Deelnemers gebruiken Copilot Free op een GitHub-account dat aan de organisatie gekoppeld is.
 - [ ] Actueel model, instructiebestanden, skillversie en datavoorwaarden vastgelegd.
 - [ ] Bij storing: duo of zichtbare lokale simulatie. Geen nieuwe tools of accounts improviseren.
 
