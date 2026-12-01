@@ -35,7 +35,7 @@ Alle commando's draaien vanuit de hoofdmap van de repo. De werkomgeving is **Git
 **Wat ze moeten zien:** de agent voert zelf iets uit, en jij keurt goed. Het juiste antwoord is 150.
 **Als het misgaat:** na twee minuten vastgelopen? Speel de opname af en zeg wat er misging. Start geen tweede demo.
 
-## D2 · Een LLM is een HTTP-API (slide 26, 3 min)
+## D2 · Een LLM is een HTTP-API (slide 27, 3 min)
 
 1. `bash exercises/ex02_api/01_curl.sh`
 2. Scroll naar `choices`, dan naar `usage`. "Dit is alles: tekst erin, tekst eruit, en tokens als rekening."
@@ -43,7 +43,7 @@ Alle commando's draaien vanuit de hoofdmap van de repo. De werkomgeving is **Git
 
 **Als het misgaat:** rate limit of geen netwerk? Laat een opgeslagen antwoord zien in `fixtures/classify/` en vertel wat er zou gebeuren.
 
-## D3 · De agent-loop draait (slide 39–41, 3 min)
+## D3 · De agent-loop draait (slide 40–42, 3 min)
 
 Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan bouwen.
 
@@ -53,7 +53,7 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
 
 **Als het misgaat:** `LLM_OFFLINE=1` voor het commando zetten; de opgeslagen run laat hetzelfde zien.
 
-## D4 · Schrijf-tool zonder grens (slide 44, optioneel, 4 min)
+## D4 · Schrijf-tool zonder grens (slide 45, optioneel, 4 min)
 
 **Doel:** het verschil tussen agentgedrag en technische begrenzing. Altijd op een wegwerpkopie.
 
@@ -63,7 +63,7 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
    (commando in [TRAINER.md](TRAINER.md), kopje Demo's).
 4. "Geen schade, toch een incident. Je hebt beide lagen nodig."
 
-## D5 · RAG: van zoeken naar antwoord met bron (slide 49, 3 min)
+## D5 · RAG: van zoeken naar antwoord met bron (slide 50, 3 min)
 
 1. Op de slide "Welke stukken krijgt het model te zien?": ontluchten (staat er al) → **Foutcode E37** → laat eerst voorspellen → **'Lawaai'** → **Korting?**
 2. Optioneel in de terminal: `uv run exercises/ex07_rag/retrieval.py` → recall@3 = 86%, de lawaai-vraag wordt gemist. Een retrieval-eval zonder LLM.
@@ -72,7 +72,7 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
 **Wat ze moeten zien:** het juiste stuk vinden is het halve werk; een gevonden stuk kan ook een aanval zijn.
 **Als het misgaat:** stap 1 en 2 werken zonder LLM; sla stap 3 over.
 
-## D6 · Vaag vs. specifiek (slide 56, 6 min)
+## D6 · Vaag vs. specifiek (slide 58, 6 min)
 
 1. Vraag de zaal eerst: "Welke twee keuzes laat ik open?"
 2. Nieuwe Copilot-chat, **Agent**. Typ: `Maak een klachtenrapport van de tickets.` Of gebruik het opgeslagen resultaat.
@@ -82,7 +82,7 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
 
 **Als het misgaat:** gebruik de opname of het opgeslagen resultaat.
 
-## D7 · Projectregels: voor en na (slide 59, 3 min)
+## D7 · Projectregels: voor en na (slide 61, 3 min)
 
 **Doel:** laten zien dat een regel in een instructiebestand het gedrag verandert, en hoe je controleert of het bestand gebruikt is.
 
@@ -95,7 +95,7 @@ Doe dit nadat je de loop op de slide hebt doorgeklikt, vóór de deelnemers gaan
 **Als het misgaat:** volgt hij de regel niet, dan is dat precies de les: een bestand schrijven is nog geen bewijs dat het gebruikt wordt.
 Haal het bestand na de demo weer weg, zodat het de volgende oefeningen niet beïnvloedt.
 
-## D8 · Een skill via skills.sh (slide 60–61, 5 min, vóór de deelnemers beginnen)
+## D8 · Een skill via skills.sh (slide 62–63, 5 min, vóór de deelnemers beginnen)
 
 **Doel:** één keer de hele route voordoen: vinden, lezen, toevoegen, laden, gebruiken, controleren.
 
@@ -107,7 +107,7 @@ Haal het bestand na de demo weer weg, zodat het de volgende oefeningen niet beï
 
 **Als het misgaat:** gebruik de lokale reserveskill `exercises/ex04_opdrachtkaart/fallback-skill/` (instructie in de oefening). Benoem dat je dan expliciete context gebruikt.
 
-## D9 · De "refactor" van de agent (slide 69, blok 5 stap 4)
+## D9 · De "refactor" van de agent (slide 71, blok 5 stap 4)
 
 Deelnemers draaien zelf `uv run trainer/simulate_bad_change.py`, ná hun herstelcommit. Doe op je eigen scherm mee:
 
@@ -115,7 +115,7 @@ Deelnemers draaien zelf `uv run trainer/simulate_bad_change.py`, ná hun herstel
 2. Draai de onafhankelijke test: rood.
 3. `git revert HEAD`: groen.
 
-## D10 · Het scoreboard als pipeline (slide 76, 2 min)
+## D10 · Het scoreboard als pipeline (slide 78, 2 min)
 
 1. Open op GitHub het tabblad **Actions** en de laatste run van `scoreboard`.
 2. Volg de stappen: issue aangemaakt, Action telt, `scores.json` gecommit, Pages ververst.

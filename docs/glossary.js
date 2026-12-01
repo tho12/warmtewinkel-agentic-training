@@ -1,6 +1,21 @@
 // Begrippenlijst: tooltips in het deck + appendix-slides. Bewerk hier.
 window.WW_TERMS = [
 {
+"term": "Grounding",
+"re": "grounding",
+"def": "Een antwoord laten steunen op een bron die je kunt controleren, zoals een document of een query, in plaats van op wat het model uit zijn training haalt."
+},
+{
+"term": "Knowledge graph",
+"re": "knowledge graphs?",
+"def": "Legt dingen en hun relaties vast, zoals klant → plaatst → order. Zegt niet vanzelf wat iets betekent of wat mag."
+},
+{
+"term": "Ontologie",
+"re": "ontologie",
+"def": "Een gedeeld model van een organisatie: welke dingen er zijn, wat ze betekenen, hoe ze samenhangen en welke acties mogen."
+},
+{
 "term": "API",
 "re": "API'?s?",
 "def": "Een manier waarop programma's met elkaar praten: jij stuurt een verzoek (JSON), je krijgt een antwoord terug."

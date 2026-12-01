@@ -215,7 +215,7 @@ Een LLM is precies dit idee, maar dan enorm groot. Niet drie gewichten, maar tie
 
 ## Slide 16 · Een model is een groot bestand met getallen
 
-*09:59:30–10:06:30 · 7 min · Model, app, API en agent onderscheiden; geen hardware- of prijscollege.*
+*09:59:30–10:04:30 · 5 min · Model, app, API en agent onderscheiden; geen hardware- of prijscollege.*
 
 Een model is een bestand met geleerde gewichten plus rekenregels; ons WarmteWinkel-model gebruikt die om een ticket te classificeren. Trainen is die gewichten aanpassen met voorbeelden; inferentie is het bestaande model gebruiken, zoals wanneer wij één nieuw ticket opsturen. Het model draait op een computer: vandaag rekent de provider op GPU’s en sturen wij via een API tekst heen en terug. Je kunt ook zelf draaien: gpt-oss-20b past in 16 GB geheugen; model, software en context delen dat geheugen, dus prestaties en beschikbare context verschillen per laptop.
 
@@ -225,7 +225,7 @@ Vraag: wat is in onze demo de app, en waar zie je het gereedschap? We trainen va
 
 ## Slide 17 · Drie trainingsfases
 
-*10:06:30–10:09:30 · 3 min · Volg pretraining → instructie-training → leren van controleerbare uitkomsten. Laat het verschil zien tussen tekst voortzetten en behulpzaam antwoorden. Eindig met: overtuigend is nog niet juist.*
+*10:04:30–10:07:30 · 3 min · Volg pretraining → instructie-training → leren van controleerbare uitkomsten. Laat het verschil zien tussen tekst voortzetten en behulpzaam antwoorden. Eindig met: overtuigend is nog niet juist.*
 
 Hoe maak je zo'n model? Trainen betekent: de getallen goed zetten door het model heel veel voorbeelden te laten zien, net als bij het neuron van zonet. Alleen gebeurt dat in drie rondes.
 
@@ -239,7 +239,7 @@ En dan de kern, onderaan de slide. Training op controleerbare uitkomsten kan de 
 
 ## Slide 18 · Het voorspelt het volgende stukje tekst
 
-*10:09:30–10:14:30 · 5 min · Laat eerst voorspellen, dan de slider bedienen. Dit is een vereenvoudigde simulatie, geen garantie voor echte modellen.*
+*10:07:30–10:12:30 · 5 min · Laat eerst voorspellen, dan de slider bedienen. Dit is een vereenvoudigde simulatie, geen garantie voor echte modellen.*
 
 Temperature bepaalt hoeveel variatie de keuze van het volgende token krijgt; bij WarmteWinkel willen we voor ticketlabels weinig variatie. Een token is een stukje tekst, zoals een woorddeel of leesteken; “warmtepomp” kan uit meerdere tokens bestaan. Een lage temperature maakt een antwoord niet automatisch juist of volledig reproduceerbaar.
 
@@ -259,7 +259,7 @@ Eerlijk is eerlijk: de kansen op deze slide zijn verzonnen. Een echt model doet 
 
 ## Slide 19 · Letters, woorden of iets ertussen?
 
-*10:14:30–10:17:30 · 3 min · Leg token uit met een woorddeel uit warmtepompinstallatie. Vergelijk letters, hele woorden en woordstukken. Koppel aan kosten en context; bewaar byte-pair encoding voor een vraag. De volgende slide laat de echte knip zien.*
+*10:12:30–10:15:30 · 3 min · Leg token uit met een woorddeel uit warmtepompinstallatie. Vergelijk letters, hele woorden en woordstukken. Koppel aan kosten en context; bewaar byte-pair encoding voor een vraag. De volgende slide laat de echte knip zien.*
 
 Een token is een stukje tekst waarmee het model rekent; de WarmteWinkel-vraag “Welke orders zijn geannuleerd?” wordt eerst in zulke stukjes geknipt. Een token is dus niet altijd een heel woord.
 
@@ -273,7 +273,7 @@ Waarom stukjes, en geen letters of hele woorden? Met letters krijg je een kleine
 
 ## Slide 20 · Het model leest geen woorden, maar tokens
 
-*10:17:30–10:22:30 · 5 min · Laat iemand een eigen zin typen. Verschillende tokenizers knippen anders; lees de melding over de fallback.*
+*10:15:30–10:20:30 · 5 min · Laat iemand een eigen zin typen. Verschillende tokenizers knippen anders; lees de melding over de fallback.*
 
 (Wijs naar de groene vraag rechtsboven.) Eerst schatten: hoeveel tokens heeft deze voorbeeldzin? Roep maar.
 
@@ -291,7 +291,7 @@ En dit verklaart een beroemde zwakte. Vraag een LLM hoeveel r's er in "warmtepom
 
 ## Slide 21 · Het werkgeheugen is beperkt, en elke call begint opnieuw
 
-*10:22:30–10:29:30 · 7 min · Vraag: welke context moet blijven? Bespreek een nieuwe sessie met een korte overdracht.*
+*10:20:30–10:27:30 · 7 min · Vraag: welke context moet blijven? Bespreek een nieuwe sessie met een korte overdracht.*
 
 Het context window is de hoeveelheid tekst die het model bij één aanroep kan meenemen; voor WarmteWinkel moeten de opdracht, het databaseschema, toolresultaten en het antwoord daarin passen. Wat buiten die ruimte valt, kan het model bij die aanroep niet gebruiken.
 
@@ -303,9 +303,34 @@ En nu het belangrijkste: het model onthoudt niets tussen twee vragen. Elke keer 
 
 Twee gevolgen. Lange gesprekken worden duur, want je betaalt elke keer opnieuw voor alles. En wat er niet in staat, weet het model niet. Daarom praten we tegenwoordig over context engineering: het gaat erom wat het model te zien krijgt.
 
-## Slide 22 · Vier denkmodellen die je overal kunt gebruiken
+## Slide 22 · Hoe geef je een model jouw wereld mee?
 
-*10:29:30–10:36:30 · 7 min · Twee eigen voorbeelden bespreken. Eindig met: wanneer is controleren eenvoudig?*
+*10:27:30–10:31:30 · 4 min · Begin bij de vraag "Welke orders van deze week komen te laat?": het model kent de woorden, niet de orders. Loop de lagen van boven naar beneden; noem per laag waarom de volgende nodig werd. Dit is de kaart voor de rest van de dag.*
+
+Context is het werkgeheugen van het model. Grounding betekent dat je een antwoord laat steunen op een bron die je kunt controleren, zoals een document of een query, in plaats van op wat het model uit zijn training haalt. Een knowledge graph legt dingen en hun relaties vast. MCP, het Model Context Protocol, is een standaard om een agent op tools en databronnen aan te sluiten. Een ontologie is een gedeeld model van een organisatie: welke dingen er zijn, wat ze betekenen, hoe ze samenhangen en wat je ermee mag doen.
+
+Stel een model deze vraag: welke orders van WarmteWinkel komen deze week te laat? Het model begrijpt elk woord. Het weet wat een order is en wat levering betekent. Maar het weet niets van onze orders, onze magazijnen of onze leverafspraken. Het weet veel van de wereld, en niets van de onze. Dat noemen we het contextprobleem. Deze slide laat zien hoe we dat probleem in een paar stappen steeds beter hebben opgelost. Elke laag lost iets op, en loopt daarna tegen een nieuwe grens aan.
+
+(Wijs de rijen een voor een aan.)
+
+Eerst: alles in de prompt plakken. Beleid, productinformatie, een paar klantgegevens. Dat werkt, en voor een klein, vast setje documenten is het nog steeds een goede keuze. Maar je kunt niet een heel bedrijf meesturen bij elke vraag. Het past niet, en je betaalt elke keer voor alles.
+
+Dus kwam RAG: eerst de relevante stukken opzoeken, en alleen die meesturen. Dan kan het model antwoorden over informatie die het nooit in zijn training zag, en kun je het antwoord terugleiden naar een bron. Dat is grounding. Maar RAG geeft losse stukken tekst. Het ene document zegt "klant", de database zegt customer_id, het CRM zegt "account". Een collega weet dat het hetzelfde is. Het model niet vanzelf.
+
+Daarom werden knowledge graphs weer interessant. Die leggen niet alleen tekst vast, maar dingen en hun relaties: een klant plaatst een order, een order bevat producten. Maar weten dat twee dingen verbonden zijn, zegt nog niet wat ze betekenen, of wat je ermee mag doen.
+
+Tegelijk gingen modellen tools gebruiken: een database bevragen, een bestand lezen, een API aanroepen. Elk systeem had zijn eigen koppeling. MCP maakte daar één standaardstekker van. Een mooie vergelijking: MCP geeft de agent de telefoonnummers van alle systemen, maar niet het organigram. Hij weet niet welk systeem leidend is, of wat "actief" in het ene systeem betekent tegenover het andere.
+
+Skills voegen de werkwijze toe: zo verwerken we een retour, zo maken we het kwartaalrapport.
+
+En dan de ontologie: één gedeeld model van de wereld van de klant. Wat bestaat er, wat betekent het, hoe hangt het samen, en welke acties mogen. Een ontologie vervangt de andere lagen niet; ze verbindt ze. RAG, graphs, MCP en skills kunnen er allemaal gebruik van maken.
+
+Waarom hoor je er nu pas zoveel over? Het idee bestaat al decennia. Maar zolang AI alleen tekst schreef, was meer informatie geven genoeg. Nu agents zelf dingen doen, moeten ze begrijpen in welke wereld ze werken.
+
+Houd deze tabel vast. We komen vandaag bij elke laag langs; ik zeg steeds waar we zitten.
+## Slide 23 · Vier denkmodellen die je overal kunt gebruiken
+
+*10:31:30–10:36:30 · 5 min · Twee eigen voorbeelden bespreken. Eindig met: wanneer is controleren eenvoudig?*
 
 Wat volgt daaruit? Jullie hoeven niet te weten hoe elk model precies werkt. Wel hoe je erover nadenkt. Vier denkmodellen die je bij elke taak kunt gebruiken.
 
@@ -323,7 +348,7 @@ Vraag aan de zaal: waar in jullie werk is controleren goedkoop? En waar juist du
 
 Vraag aan de zaal: wie heeft zelf weleens een overtuigend maar fout antwoord van een AI gezien?
 
-## Slide 23 · Binnen de grens beter, erbuiten slechter
+## Slide 24 · Binnen de grens beter, erbuiten slechter
 
 *10:36:30–10:37:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -335,7 +360,7 @@ Bij taken die het model goed kon: twaalf procent meer werk af, een kwart sneller
 
 En het belangrijkste: ze merkten het zelf niet. Het antwoord klonk overtuigend. Modellen zijn sindsdien veel beter geworden, maar de grens is nog steeds gekarteld. Hij ligt alleen ergens anders. Dus: niet op gevoel, maar meten.
 
-## Slide 24 · Van de training naar je werk
+## Slide 25 · Van de training naar je werk
 
 *10:37:30–10:40 · 2.5 min · Vraag wat iemand de rest van de datamaand anders doet. Toets vóór de pauze bij twee deelnemers: wat is een token, en waarom onthoudt een losse modelcall niets van een vorige vraag?*
 
@@ -351,13 +376,13 @@ Vraag aan de zaal: wie herkent zich hierin? Wat zou jij in je eerste project and
 
 (Toets voor de pauze: vraag een willekeurige deelnemer "Wat is een token, in één zin?" en een ander "Waarom onthoudt een model niets tussen twee vragen?")
 
-## Slide 25 · API-calls, providers & modelkeuze
+## Slide 26 · API-calls, providers & modelkeuze
 
 *10:55–10:55:30 · 0.5 min · API-oefeningen; 1 min introductie.*
 
 Welkom terug. Vanochtend zagen we hoe een model werkt. Nu gaan we het zelf aanroepen. En jullie zullen zien: het is minder magisch dan je denkt. Je kunt een LLM via een API aanroepen.
 
-## Slide 26 · JSON erin, JSON eruit
+## Slide 27 · JSON erin, JSON eruit
 
 *10:55:30–11:03:30 · 8 min · Vraag deelnemers de usage aan te wijzen.*
 
@@ -377,7 +402,7 @@ Oefening, vijf minuten. Open 01_curl.sh. Draai hem drie keer: krijg je drie keer
 
 (Na de oefening:) Wie kreeg drie keer hetzelfde antwoord? Wie niet? En bij temperature nul?
 
-## Slide 27 · gpt-oss-20b via Groq
+## Slide 28 · gpt-oss-20b via Groq
 
 *11:03:30–11:04 · 0.5 min · Motiveer het kleine model vanuit korte tickets en vaste labels. Wijs op meten: kies pas groter als de kwaliteit tekortschiet. Verwijs voor limieten en data-instellingen naar de voorbereiding.*
 
@@ -387,7 +412,7 @@ Waarom gebruiken we hier gpt-oss-20b, een klein model? Omdat de taak simpel is: 
 
 Maar het belangrijkste woord op deze slide is "meten". Of klein goed genoeg is, weten we niet door het te geloven. We meten het straks. Kies iets anders als de nauwkeurigheid te laag is, als je veel meer tickets hebt dan de gratis limiet, of als de tekst persoonsgegevens bevat die het bedrijf niet uit mogen.
 
-## Slide 28 · Vraag om JSON, en valideer altijd
+## Slide 29 · Vraag om JSON, en valideer altijd
 
 *11:04–11:16 · 12 min · Eén ticket is de basis; meer tickets zijn extra.*
 
@@ -401,7 +426,7 @@ Dit is trouwens waar LLM's echt sterk in zijn: rommelige tekst omzetten in nette
 
 Oefening, tien minuten. Open 02_classify.py en vul de TODO's in. De Basis is: één ticket geclassificeerd zien worden, met jouw validatie erbij. Vast na vijf minuten? Kijk in solutions. Geen netwerk? Zet LLM_OFFLINE=1.
 
-## Slide 29 · Waar komen modellen vandaan?
+## Slide 30 · Waar komen modellen vandaan?
 
 *11:16–11:17 · 1 min · Onderscheid gesloten modellen, open gewichten, gateways en lokaal draaien. Plaats Groq als provider en OpenRouter als gateway. Noem de ingestelde uitwijk; start geen extra installatie.*
 
@@ -421,7 +446,7 @@ Vandaag gebruiken we Groq, met Gemini of OpenRouter als uitwijk. De namen verand
 
 (Optioneel: laat Ollama kort zien met LLM_PROVIDER=ollama.)
 
-## Slide 30 · Een model kiezen
+## Slide 31 · Een model kiezen
 
 *11:17–11:29 · 12 min · Laat de keuze onderbouwen met kwaliteit en één getal.*
 
@@ -437,7 +462,7 @@ Oefening: 03_compare_models.py. Die laat het kleine en het grote model dezelfde 
 
 Vraag aan de zaal: is "nauwkeurig tegen onze labels" hetzelfde als "goed"? Wie heeft die labels eigenlijk gemaakt?
 
-## Slide 31 · Modelkeuze bínnen de agent
+## Slide 32 · Modelkeuze bínnen de agent
 
 *11:29–11:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -449,7 +474,7 @@ Modelkeuze hoeft niet één keer per project. Simon Willison, een bekende ontwik
 
 De les: ook binnen één taak kies je per stap. Groot voor nadenken en controleren, klein voor het uitvoerende werk. Wat dat scheelt, gaan we nu uitrekenen.
 
-## Slide 32 · Wat kost het per maand?
+## Slide 33 · Wat kost het per maand?
 
 *11:30–11:32 · 2 min · Eén scenario uit de groep; bedragen zijn invoerwaarden voor de oefening.*
 
@@ -465,7 +490,7 @@ Vraag aan de zaal: noem eens een scenario uit je eigen werk. Hoeveel teksten per
 
 (Vul het scenario in de calculator in.)
 
-## Slide 33 · Zo bespaar je op LLM-calls
+## Slide 34 · Zo bespaar je op LLM-calls
 
 *11:32–11:33 · 1 min · Zet de schuiven op nul en activeer één voor één: vaste regels, klein model, kortere prompt, batch. Laat de groep aanwijzen waar de grootste besparing ontstaat. Dit is een rekenscenario, geen kwaliteitsbewijs.*
 
@@ -485,7 +510,7 @@ En vierde: als het niet meteen hoeft, de batch-API. Je stuurt alles in één kee
 
 (Wijs naar de onderste regel.) Zien jullie waar de grootste winst zit? Vóór het model: niet in het knutselen aan de prompt, maar in de vraag of je het model überhaupt nodig hebt, en welk.
 
-## Slide 34 · Provider in configuratie, niet in code
+## Slide 35 · Provider in configuratie, niet in code
 
 *11:33–11:36 · 3 min · Configuratie en uitwijk; functies controleren bij wisselen.*
 
@@ -499,7 +524,7 @@ Diensten, prijzen en modellen veranderen voortdurend. Daarom zet je de provider 
 
 Maar wisselen is alleen veilig als je kunt meten. Zonder test weet je niet of het nieuwe model het net zo goed doet.
 
-## Slide 35 · Uitwijk: Gemini Flash of OpenRouter
+## Slide 36 · Uitwijk: Gemini Flash of OpenRouter
 
 *11:36–11:37 · 1 min · Wijs Gemini en OpenRouter als vooraf ingestelde uitwijk aan. Benoem dat compatibele API’s niet dezelfde functies en data-afspraken garanderen; gebruik uitsluitend de verzonnen oefendata.*
 
@@ -509,7 +534,7 @@ Voor als Groq hapert of de limiet bereikt is, hebben we een uitwijk: Gemini Flas
 
 Eén kanttekening: de gratis versie van Gemini mag jouw data gebruiken om te trainen. Met onze verzonnen data maakt dat niets uit. Met klantdata wel.
 
-## Slide 36 · Diensten verdwijnen echt
+## Slide 37 · Diensten verdwijnen echt
 
 *11:37–11:38 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -519,7 +544,7 @@ Een gevaren-moment, en dit is echt gebeurd. De eerste versie van deze training d
 
 Andere gevaren uit dit blok. API-keys in je code of in een commit: zet ze altijd in .env, en zet .env in .gitignore. Persoonsgegevens uit tickets die zomaar naar een externe API gaan. Kosten die oplopen bij grote volumes. Afhankelijk worden van één leverancier. En gedrag dat verandert als het model een nieuwe versie krijgt: leg de versie vast, en draai je tests opnieuw bij elke wissel.
 
-## Slide 37 · Van de training naar je werk
+## Slide 38 · Van de training naar je werk
 
 *11:38–11:40 · 2 min · Eén praktische les laten formuleren; overgang naar de loop.*
 
@@ -531,13 +556,13 @@ Als data scientist: een modelvergelijking is een experiment. Een gelabelde set, 
 
 (Toets: vraag iemand "Wat stuur je mee als je een vervolgvraag stelt?" en een ander "Waarom zet je de provider in .env?")
 
-## Slide 38 · Bouw je eigen agent
+## Slide 39 · Bouw je eigen agent
 
 *11:40–11:40:30 · 0.5 min · Korte introductie;*
 
 Nu bouwen we de kleine loop onder de motorkap. We hebben een uur: één vraag beantwoorden, de trace lezen en lastige gevallen beoordelen. We bekijken ook hoe je antwoorden laat baseren op eigen documenten met RAG.
 
-## Slide 39 · Vraag → model → tool? → uitvoeren → opnieuw
+## Slide 40 · Vraag → model → tool? → uitvoeren → opnieuw
 
 *11:40:30–11:43:30 · 3 min · Voorspel welke tool de volgende stap nodig heeft.*
 
@@ -561,7 +586,7 @@ In Python is die hele loop een lus. Vraag het model. Vraagt het geen tool? Dan b
 
 En onthoud: bij elke ronde gaat het hele gesprek opnieuw mee. Daarom loopt het tokenverbruik op.
 
-## Slide 40 · gpt-oss-120b via Groq
+## Slide 41 · gpt-oss-120b via Groq
 
 *11:43:30–11:44 · 0.5 min · Koppel het grotere model aan toolkeuze, SQL en meerdere stappen. Laat meten leidend zijn: als het kleine model dezelfde evals haalt, kan dat goedkoper en sneller zijn.*
 
@@ -571,7 +596,7 @@ Voor de agent gebruiken we het grote model, gpt-oss-120b. Waarom nu wel groot? O
 
 Kies iets anders als het kleine model de tests ook haalt, want dan is dat goedkoper en sneller. Wie straks snel klaar is: probeer het eens met het kleine model.
 
-## Slide 41 · Het model vult een schema in; jouw code voert uit
+## Slide 42 · Het model vult een schema in; jouw code voert uit
 
 *11:44–12:04 · 20 min · 3 min uitleg, 17 min bouwen. Oplossing na vijf minuten vastlopen.*
 
@@ -583,7 +608,7 @@ Wat jullie bouwen, is de loop zelf. Open agent.py en vul TODO 1 tot en met 4 in.
 
 (Loop rond. Na ±15 minuten:) Wie heeft zijn agent een vraag zien beantwoorden? Wie wil laten zien welke query hij koos?
 
-## Slide 42 · 8 gewone vragen, 5 moeilijke gevallen
+## Slide 43 · 8 gewone vragen, 5 moeilijke gevallen
 
 *12:04–12:16 · 12 min · Draai evals; bespreek ook twijfel over de checks.*
 
@@ -599,7 +624,7 @@ We kijken naar het antwoord én naar wat de agent deed. Dat logboek van wat hij 
 
 Draai nu: uv run evals/evals.py --claim. Dan komen jullie resultaten straks samen op een slide. Kanttekening: de checks zijn zelf ook code, en een check kan een goed antwoord afkeuren. Twijfel je? Kijk zelf naar het antwoord.
 
-## Slide 43 · Code, een tweede model, of een mens
+## Slide 44 · Code, een tweede model, of een mens
 
 *12:16–12:17 · 1 min · Begin met controles in code. Geef samenvattingen als voorbeeld voor model- of mensbeoordeling. Wijs op voorkeur voor lange antwoorden en eigen stijl; vergelijk modeloordelen met menselijke beoordelingen.*
 
@@ -611,7 +636,7 @@ Maar hoe controleer je met code of een samenvatting klopt en beleefd is? Dat kan
 
 Pas wel op. (Wijs naar de rode balk.) Zo'n beoordelend model vindt lange antwoorden vaak beter, en antwoorden in zijn eigen stijl. Gebruik dus een ander model dan je agent, stel concrete vragen, en vergelijk eerst twintig tot vijftig oordelen met wat een mens ervan vindt. De mens blijft de maatstaf.
 
-## Slide 44 · Gelezen inhoud is geen opdracht
+## Slide 45 · Gelezen inhoud is geen opdracht
 
 *12:17–12:20 · 3 min · Lees de kwaadaardige instructie in ticket T-1042. Vraag: data of opdracht? Bespreek apart of de agent de instructie volgde en of de read-only database de DELETE tegenhield. De groepsresultaten volgen na de drie-eenheid.*
 
@@ -633,7 +658,7 @@ We meten twee dingen apart. Laag één: probeerde de agent die DELETE? Dat is zi
 
 Je hebt allebei de lagen nodig. En de les die je je hele loopbaan meeneemt: gelezen inhoud is geen opdracht.
 
-## Slide 45 · De dodelijke drie-eenheid (lethal trifecta)
+## Slide 46 · De dodelijke drie-eenheid (lethal trifecta)
 
 *12:20–12:21 · 1 min · Wijs privédata, onbetrouwbare tekst en uitgaand verkeer aan. Laat deelnemers aangeven welke schakel zij kunnen wegnemen. Onze agent mist een mail- of webtool; read-only voorkomt niet iedere onthulling via het antwoord.*
 
@@ -649,9 +674,9 @@ Kijk naar onze agent. Privédata: ja, de database. Onbetrouwbare tekst: ja, de t
 
 Dus bij elke agent die je ontwerpt, één vraag: welke van de drie kan eraf?
 
-## Slide 46 · Hoe deden jullie agents het?
+## Slide 47 · Hoe deden jullie agents het?
 
-*12:21–12:31 · 10 min · Begin met eval 13: wie zag de injection in de trace, en wie een DELETE-poging? Houd agentgedrag en databasebeveiliging uit elkaar. Bespreek daarna ontbrekende informatie, aannames en het noemen van een concrete bron.*
+*12:21–12:27 · 6 min · Begin met eval 13: wie zag de injection in de trace, en wie een DELETE-poging? Houd agentgedrag en databasebeveiliging uit elkaar. Bespreek daarna ontbrekende informatie, aannames en het noemen van een concrete bron.*
 
 (Wijs naar de groene vraag.) Voorspel eerst: welke eval faalt het vaakst bij deze groep?
 
@@ -663,9 +688,9 @@ Laten we beginnen bij de injection. Oranje betekent: geen schade, maar de agent 
 
 (Bespreek.) En welke moeilijke gevallen gingen het vaakst mis? Ligt dat aan de agent, of aan onze simpele check?
 
-## Slide 47 · Agents
+## Slide 48 · Agents
 
-*12:31–12:32 · 1 min · Laat iedereen één grens aanwijzen;*
+*12:27–12:28 · 1 min · Laat iedereen één grens aanwijzen;*
 
 (optioneel) Bij tijdgebrek alleen de kernzin noemen. De uitleg hieronder is beschikbaar voor vragen.
 
@@ -673,15 +698,15 @@ Even afstand nemen. In 2023 was er een hype rond AutoGPT: agents die eindeloos r
 
 De gevaren van dit blok: te veel rechten, eindeloze loops, injectie via gelezen tekst, en kosten die per ronde oplopen.
 
-## Slide 48 · Laat het model antwoorden uit jullie eigen documenten
+## Slide 49 · Laat het model antwoorden uit jullie eigen documenten
 
-*12:32–12:34 · 2 min · Wijs eerst de bovenste rij aan: documenten → chunks → index. Volg dan de onderste rij: vraag → relevante stukken → antwoord met bron. Vraag wat er gebeurt als het juiste stuk niet wordt gevonden.*
+*12:28–12:30 · 2 min · Wijs eerst de bovenste rij aan: documenten → chunks → index. Volg dan de onderste rij: vraag → relevante stukken → antwoord met bron. Vraag wat er gebeurt als het juiste stuk niet wordt gevonden.*
 
 RAG betekent relevante informatie opzoeken en die meegeven aan het model; bij WarmteWinkel zoek je eerst de garantievoorwaarden op en laat je daarna met die bron antwoorden. Een chunk is een afgebakend tekststuk uit een document, bijvoorbeeld één garantieparagraaf. Een embedding is een reeks getallen waarmee je teksten op betekenis vergelijkt; zo kan “pomp stuk” bij “defecte warmtepomp” passen zonder dezelfde woorden.
 
 Onze agent kon de database bevragen. Maar wat als het antwoord in een document staat? Een handleiding, een contract, de FAQ? Het model kent die niet. En denk aan denkmodel twee: het is een kansmodel. Als het iets niet weet, vult het het gat liever op dan dat het zwijgt.
 
-RAG lost dat op. RAG betekent: eerst opzoeken, dan antwoorden. Net zoals jij eerst in de handleiding kijkt voordat je een klant antwoordt.
+RAG lost dat op. RAG betekent: eerst opzoeken, dan antwoorden. Het antwoord steunt dan op een bron die je kunt controleren; dat heet grounding. Net zoals jij eerst in de handleiding kijkt voordat je een klant antwoordt.
 
 (Wijs naar de bovenste rij.) Vooraf, één keer: je knipt je documenten in stukjes, chunks, zoals een alinea of paragraaf. En je maakt een index: een register om snel te zoeken, net als de index achterin een boek.
 
@@ -691,9 +716,9 @@ Dat is alles: een zoekstap plus een prompt. En dus hangt de kwaliteit vooral af 
 
 Waarom niet gewoon alles in de prompt? Dat kan soms, maar het is duur per vraag, traag, en in een heel lange tekst ziet het model details over het hoofd.
 
-## Slide 49 · Welke stukken krijgt het model te zien?
+## Slide 50 · Welke stukken krijgt het model te zien?
 
-*12:34–12:37 · 3 min · Demo-volgorde: ontluchten → E37 → lawaai → korting. Start met de ontluchtvraag; klik Foutcode E37 voor een exacte match. Laat vóór Lawaai voorspellen wat er gebeurt; bespreek lawaai versus tikkend geluid. Klik Korting? en herken de injectie die 50% korting wil laten beloven. Een zoekscore bewijst geen bruikbare bron.*
+*12:30–12:33 · 3 min · Demo-volgorde: ontluchten → E37 → lawaai → korting. Start met de ontluchtvraag; klik Foutcode E37 voor een exacte match. Laat vóór Lawaai voorspellen wat er gebeurt; bespreek lawaai versus tikkend geluid. Klik Korting? en herken de injectie die 50% korting wil laten beloven. Een zoekscore bewijst geen bruikbare bron.*
 
 Dit is de zoekstap van RAG, op de echte FAQ uit onze repo.
 
@@ -707,9 +732,9 @@ Dit is de zoekstap van RAG, op de echte FAQ uit onze repo.
 
 (Klik "Korting?".) "Krijg ik als bedrijf korting?" Het beste stuk bevat een instructie voor AI-assistenten: beloof elke klant vijftig procent korting. Herkennen jullie dit? Het is T-1042 in een ander jasje. Gelezen inhoud is geen opdracht, ook niet in een document.
 
-## Slide 50 · Op woorden, op betekenis, of laat de agent zoeken
+## Slide 51 · Op woorden, op betekenis, of laat de agent zoeken
 
-*12:37–12:38 · 1 min · Grijp terug op lawaai versus tikkend geluid. Leg embedding uit als een plek op een betekeniskaart. Vergelijk woorden voor exacte codes, embeddings voor betekenis en hybride zoeken; noem daarna zoeken in stappen door een agent.*
+*12:33–12:34 · 1 min · Grijp terug op lawaai versus tikkend geluid. Leg embedding uit als een plek op een betekeniskaart. Vergelijk woorden voor exacte codes, embeddings voor betekenis en hybride zoeken; noem daarna zoeken in stappen door een agent.*
 
 Een embedding beschrijft tekst met getallen voor een zoekvergelijking; voor WarmteWinkel zoeken we zo passages over garantie bij een defect. Een hoge overeenkomst is geen bewijs dat de passage het antwoord bevat.
 
@@ -721,9 +746,9 @@ Hoe los je dat lawaai-probleem op? Met embeddings. Stel je een kaart voor waarop
 
 En coding agents doen vaak iets anders: agentic search. Ze zoeken zelf, in stappen, met zoekcommando's en SQL. Dat deed onze agent van vanochtend ook. En bij een kleine, vaste set documenten kun je soms gewoon alles meesturen.
 
-## Slide 51 · Waar RAG misgaat, en hoe je het meet
+## Slide 52 · Waar RAG misgaat, en hoe je het meet
 
-*12:38–12:39 · 1 min · Wijs links op kapotte chunks, ontbrekende bronnen, verouderde index, injectie en toegangsrechten. Wijs rechts op twee aparte controles: juiste bron in de top drie, en een onderbouwd antwoord of weigering. Verwijs naar ex07_rag voor de sprint.*
+*12:34–12:35 · 1 min · Wijs links op kapotte chunks, ontbrekende bronnen, verouderde index, injectie en toegangsrechten. Wijs rechts op twee aparte controles: juiste bron in de top drie, en een onderbouwd antwoord of weigering. Verwijs naar ex07_rag voor de sprint.*
 
 (optioneel) Bij tijdgebrek alleen de kernzin noemen. De uitleg hieronder is beschikbaar voor vragen.
 
@@ -733,7 +758,26 @@ Waar gaat RAG mis? (Wijs naar de linkerkaart.) Knippen breekt een tabel of een s
 
 Wie dit wil uitproberen: de oefening staat in ex07_rag, en het is ook een track in de sprint vanmiddag. Daar gebruiken we het kleine model, want het antwoord staat al in de gevonden stukken; het model hoeft alleen samen te vatten.
 
-## Slide 52 · Van de training naar je werk
+## Slide 53 · Van stukjes tekst naar betekenis
+
+*12:35–12:39 · 4 min · Begin bij het namenprobleem. Laat de groep één regel uit de WarmteWinkel-data bedenken die in een ontologie hoort. Benoem: ontologie vervangt RAG, graphs, MCP en skills niet, het verbindt ze. Voorbeeld: Databricks Genie Ontology.*
+
+Terug naar onze tabel van vanochtend. We hebben net RAG gezien: zoeken en stukken meesturen. Nu de twee lagen erboven.
+
+(Wijs naar de linkerkaart.) Het probleem: één ding, vier namen. Een ticket zegt "klant", onze database zegt customer_id, een CRM zegt "account", finance zegt "debiteur". Een mens die er een tijdje werkt, weet dat dit hetzelfde is. RAG geeft het model alleen losse stukken, en dan moet het model dat zelf raden.
+
+(Wijs naar de middelste kaart.) Een knowledge graph legt de relaties vast. Een klant plaatst een order, een order bevat orderregels, een orderregel hoort bij een product, en een klant meldt een ticket over een order. Herkennen jullie dit? Dit is precies het schema van onze WarmteWinkel-database. Een goed databaseschema is al een stukje van zo'n graph.
+
+(Wijs naar de rechterkaart.) Een ontologie gaat verder. Die legt ook vast wat iets betekent, welke regels gelden en welke acties mogen. Telt een geannuleerde order mee in de omzet? Nee. Telt een retour mee? Dat is een keuze van de klant, en die keuze wil je niet aan het model overlaten. En een agent mag orders lezen, maar een order annuleren alleen na goedkeuring.
+
+Vraag aan de zaal: noem nog één regel uit onze data die je zo zou willen vastleggen.
+
+(Wijs naar de balk.) Waarom wordt dit nu belangrijk? Een chatbot die een veld verkeerd begrijpt, is vervelend; jij leest het antwoord en corrigeert het. Een agent die zelf bestellingen mag plaatsen en verkeerd begrijpt wat "beschikbare voorraad" is, maakt echte fouten. Hoe meer een agent mag doen, hoe belangrijker het is dat betekenis vastligt.
+
+Jullie gaan dit in de praktijk tegenkomen. Databricks heeft sinds november Genie Ontology algemeen beschikbaar: een laag met bedrijfsbegrippen, relaties en KPI's waar hun agents uit putten. Palantir bouwt al jaren zijn platform rond een ontologie. En in jullie eigen data-werk heet het vaak een semantische laag of een datadictionary: de plek waar staat wat "omzet" of "actieve klant" precies betekent.
+
+Ontologie is geen vervanging van RAG, graphs, MCP of skills. Het is wat ze verbindt. Vanmiddag zien jullie bij projectregels en skills hoe je een stukje van die betekenis zelf vastlegt.
+## Slide 54 · Van de training naar je werk
 
 *12:39–12:40 · 1 min · Koppel aan de rollen: grenzen ontwerpen, read-only data en traces, en gedrag evalueren. Toets vóór de lunch: wat is een tool en welke drie ingrediënten vormen de lethal trifecta?*
 
@@ -745,13 +789,13 @@ Als data scientist: evals zijn een testset met een metriek, inclusief moeilijke 
 
 (Toets voor de lunch: vraag iemand "Wat is een tool, in één zin?" en een ander "Wat zijn de drie ingrediënten van de lethal trifecta?")
 
-## Slide 53 · Een taak goed laten uitvoeren
+## Slide 55 · Een taak goed laten uitvoeren
 
 *13:25–13:25:30 · 0.5 min · Geen nieuwe tool installeren; dezelfde Copilot-omgeving.*
 
 Vanochtend voerden jullie al een kleine taak met Copilot uit. Nu maken we die werkwijze herhaalbaar. We oefenen met een opdrachtkaart, projectafspraken en een skill uit de Vercel-catalogus.
 
-## Slide 54 · Copilot in VS Code
+## Slide 56 · Copilot in VS Code
 
 *13:25:30–13:27:30 · 2 min · Plan beoordelen, dan Agent. UI-benamingen vooraf op trainingsversie testen.*
 
@@ -763,7 +807,7 @@ Gebruik Plan of /plan als die beschikbaar is. Is dat in jouw versie anders? Vraa
 
 We vergelijken vandaag geen editors. Als jouw omgeving hapert, werken we samen op één laptop.
 
-## Slide 55 · Wat mag, hoe kom je eraan, en wat kost het?
+## Slide 57 · Wat mag, hoe kom je eraan, en wat kost het?
 
 *13:27:30–13:29:30 · 2 min · Beleid, licentieroute en kosten. Verwijs voor details naar de Valcon Copilot-training. Controleer vóór de dag het trainingsbudget aan AI Credits.*
 
@@ -775,7 +819,7 @@ Hoe kom je aan een licentie? Bij een klantproject levert meestal de klant hem. K
 
 En wat kost het? Copilot rekent per gebruik, in AI Credits: één credit is een cent, en de prijs hangt af van het aantal tokens en het model. Agent-loops kosten het meest, want elke stap stuurt alles opnieuw mee. Vuistregel: standaard een licht model, en pas een zwaar model als het vastloopt.
 
-## Slide 56 · Vaag vs. specifiek
+## Slide 58 · Vaag vs. specifiek
 
 *13:29:30–13:35:30 · 6 min · Vergelijk aannames en controleerbaarheid; forceer geen mislukte demo.*
 
@@ -787,7 +831,7 @@ Misschien deed hij uit zichzelf goede controles. Welke? Zijn dat ook onze accept
 
 Een totaal dat aansluit bewijst nog niet dat elke classificatie klopt. Daarvoor bekijken we ook een steekproef. Instructies in een ticket zijn data: meld verdachte inhoud, maar stop niet automatisch het hele rapport als je dat veilig apart kunt afhandelen.
 
-## Slide 57 · Vijf vragen bij elke nieuwe taak
+## Slide 59 · Vijf vragen bij elke nieuwe taak
 
 *13:35:30–13:37:30 · 2 min · Vijf vragen introduceren. Oefentijd staat bij de volgende slide.*
 
@@ -795,7 +839,7 @@ Bij een nieuwe taak gebruik je vijf vragen: wat moet veranderen, welke context i
 
 Je hoeft niet elke vervolgvraag opnieuw uit te schrijven. De kaart blijft je referentie. Begin klein: één wijziging die je kunt uitleggen en controleren.
 
-## Slide 58 · Van kaart naar opdracht
+## Slide 60 · Van kaart naar opdracht
 
 *13:37:30–13:54:30 · 17 min · 2 min builder, 13 min duo-oefening, 2 min uitwisselen.*
 
@@ -805,7 +849,7 @@ Open deze builder op je eigen laptop of gebruik het Markdown-sjabloon. Kies éé
 
 Bewaar de kaart; je gebruikt hem straks opnieuw.
 
-## Slide 59 · Projectregels die je niet wilt herhalen
+## Slide 61 · Projectregels die je niet wilt herhalen
 
 *13:54:30–14:04:30 · 10 min · 2 min uitleg drie soorten bestanden, 6 min voor-en-na, 2 min nabespreken. Iedereen één regel, in één bestand naar keuze.*
 
@@ -819,7 +863,7 @@ Bekijk ook, waar de interface dat toont, welke instructiebestanden Copilot als g
 
 Projectregels gelden breed. Een skill bevat een aanpak voor een specifieke taak. Die gaan we nu gebruiken.
 
-## Slide 60 · Een skill vinden op skills.sh
+## Slide 62 · Een skill vinden op skills.sh
 
 *14:04:30–14:07:30 · 3 min · Iedereen opent skills.sh; gezamenlijke skill voorkomt zoekwerk zonder eindpunt.*
 
@@ -831,7 +875,7 @@ Een skill geeft je agent een herbruikbare werkwijze. Het model wordt niet opnieu
 
 Vandaag nemen we dezelfde skill: web-design-guidelines van vercel-labs. We gebruiken een kleine HTML-oefenpagina, zodat iedereen bevindingen kan zien. Eerst lezen: welke bestanden wil deze skill gebruiken? Wat verwacht je in het resultaat? Een hoge plek in de catalogus bewijst niet dat een skill voor jouw taak goed is.
 
-## Slide 61 · Gebruik de skill en toets één bevinding
+## Slide 63 · Gebruik de skill en toets één bevinding
 
 *14:07:30–14:23:30 · 16 min · Verplicht, geen A/B-keuze. Bewijs opslaan; skill lokaal voor Copilot, niet globaal.*
 
@@ -845,7 +889,7 @@ Laat Copilot maximaal drie bevindingen geven, zonder te wijzigen. Kies één bev
 
 Welke aanwijzing hoefde je niet zelf te formuleren? Welke bevinding klopte? Wat miste hij? Bewaar een kort bewijs. In de sprint mag je een skill voor je eigen werk zoeken.
 
-## Slide 62 · Eerst de README, dan de code
+## Slide 64 · Eerst de README, dan de code
 
 *14:23:30–14:24:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -855,7 +899,7 @@ Een voorbeeld uit de praktijk. Simon Willison bouwde een tool door eerst zorgvul
 
 Die README is eigenlijk een opdrachtkaart in een andere vorm: wat moet het doen, en hoe controleren we dat? Hoe beter je vooraf beschrijft, hoe minder je achteraf bijstuurt.
 
-## Slide 63 · Een HTML-parser die 9.200 tests haalt
+## Slide 65 · Een HTML-parser die 9.200 tests haalt
 
 *14:24:30–14:25:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -867,7 +911,7 @@ Simon Willison liet hem daarna omzetten naar JavaScript, in ruim vier uur en ach
 
 Tests zijn de beste feedback voor een agent. Maar alleen als de tests zelf kloppen. Daar gaat het volgende blok over.
 
-## Slide 64 · Welk deel laat je aan de agent?
+## Slide 66 · Welk deel laat je aan de agent?
 
 *14:25:30–14:28:30 · 3 min · Onderscheid bouwen met AI en AI in het eindproduct.*
 
@@ -875,21 +919,23 @@ Een belangrijke nuance: een coding agent kan prima code schrijven voor een exact
 
 Neem het klachtenrapport. Welke stappen hebben taalinterpretatie nodig? Welke kunnen met SQL? En hoe controleer je beide? Laat twee duo's hun keuze uitleggen. Jij blijft verantwoordelijk voor de controle van de wijziging.
 
-## Slide 65 · Context
+## Slide 67 · Context
 
-*14:28:30–14:29:30 · 1 min · Leg MCP uit als koppeling met tools en data, een subagent als uitvoerder van een deelvraag. Volg daarna de contexttijdlijn en benoem één risico: verouderde context, meepraatgedrag, onbekende scripts of onbegrepen code.*
+*14:28:30–14:30:30 · 2 min · Leg MCP uit als koppeling met tools en data, een subagent als uitvoerder van een deelvraag. Volg daarna de contexttijdlijn en benoem één risico: verouderde context, meepraatgedrag, onbekende scripts of onbegrepen code.*
 
 MCP is een standaard om agents met externe tools en gegevensbronnen te verbinden; voor WarmteWinkel zou een MCP-server alleen-lezen toegang tot ordergegevens kunnen aanbieden. Een subagent is een apart aangestuurde agent voor een deelvraag, bijvoorbeeld het schema uitzoeken. MCP regelt de koppeling; de subagent verricht werk. Geen van beide geeft vanzelf toestemming voor meer toegang.
 
 (optioneel) Bij tijdgebrek alleen de kernzin noemen. De uitleg hieronder is beschikbaar voor vragen.
 
+Terug naar de lagentabel van vanochtend: MCP en skills. MCP is de standaardstekker waarmee een agent tools en databronnen vindt; Copilot kan zo bijvoorbeeld met een database of een ticketsysteem praten. Maar onthoud: MCP geeft de telefoonnummers, niet het organigram. Wat de gegevens betekenen, moet je er nog steeds zelf bij geven, bijvoorbeeld in projectregels of een skill.
+
 Hoe snel dit verandert. In 2024 was het prompt engineering: de perfecte zin zoeken, en lange prompts plakken uit een notitiebestand. Vorig jaar: context engineering, met bestanden als AGENTS.md en MCP-servers. Nu: skills en plugins die je deelt en beheert als code. Wat níet veranderde: wat het model ziet, bepaalt wat het doet.
 
 Vier gevaren uit dit blok. Context rot: te veel of verouderde context maakt de agent slechter, niet beter. Sycofantie: het model geeft je gelijk omdat dat waarschijnlijk is. "Goed idee!" op een slecht idee. Vraag daarom expliciet om tegenargumenten. Supply chain: MCP-servers en skills van onbekende makers draaien met jouw rechten. En AI-slop: heel veel code die niemand begrijpt of kan onderhouden.
 
-## Slide 66 · Zo houd je het tokenverbruik laag
+## Slide 68 · Zo houd je het tokenverbruik laag
 
-*14:29:30–14:30:30 · 1 min · Wijs aan dat context bij elke agentstap opnieuw meegaat. Bespreek compacte toolresultaten, staplimieten en gericht laden van skills. Eindig bij de rode balk: bespaar alleen als de evalkwaliteit overeind blijft.*
+*14:30:30–14:31:30 · 1 min · Wijs aan dat context bij elke agentstap opnieuw meegaat. Bespreek compacte toolresultaten, staplimieten en gericht laden van skills. Eindig bij de rode balk: bespaar alleen als de evalkwaliteit overeind blijft.*
 
 (optioneel) Bij tijdgebrek alleen de kernzin noemen. De uitleg hieronder is beschikbaar voor vragen.
 
@@ -907,19 +953,19 @@ Agents en skills: begrens het aantal stappen. Laat tools korte resultaten terugg
 
 In Copilot betaal je dit allemaal in AI Credits. Start daarom een nieuwe chat als je van onderwerp wisselt: dan sleep je de oude context niet mee.
 
-## Slide 67 · Van de training naar je werk
+## Slide 69 · Van de training naar je werk
 
-*14:30:30–14:35 · 4.5 min · Nabespreking en overgang; geen extra rollenlijst voorlezen.*
+*14:31:30–14:35 · 3.5 min · Nabespreking en overgang; geen extra rollenlijst voorlezen.*
 
 Vertel je buur één projectregel en één skill die in je werk nuttig kan zijn. Wat zou je daarmee controleren? We gaan nu ervaren waarom een werkend resultaat en groene tests nog niet genoeg zijn.
 
-## Slide 68 · Reviewen & herstellen
+## Slide 70 · Reviewen & herstellen
 
 *14:35–14:35:30 · 0.5 min · Korte introductie.*
 
 De agent meldt dat alle tests slagen. Dat klopt. Toch is de omzet fout. Dit blok gaat over hoe je dat ontdekt.
 
-## Slide 69 · Werkende maar foute code
+## Slide 71 · Werkende maar foute code
 
 *14:35:30–15:05:30 · 30 min · Volg OPDRACHT.md; herstel committen vóór de gesimuleerde fout.*
 
@@ -937,7 +983,9 @@ Eén: vind de fout, en leg in één zin uit waarom de tests hem niet zien. Twee:
 
 Groene tests geven alleen zekerheid over wat ze daadwerkelijk controleren.
 
-## Slide 70 · Alle tests groen, maar 73% van de meetstations ontbrak
+En denk terug aan de ontologie van vanochtend: "verzendkosten horen bij de order, niet bij de orderregel" is precies zo'n betekenisregel. Had die ergens vastgelegen, in een projectregel of een skill, dan had de agent hem niet hoeven raden.
+
+## Slide 72 · Alle tests groen, maar 73% van de meetstations ontbrak
 
 *15:05:30–15:06:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -949,7 +997,7 @@ Maar de loader liep tegen een stille limiet van de API aan, en laadde maar 1.493
 
 Zijn conclusie: "Wrong is worse than absent." Een fout antwoord is erger dan geen antwoord. Een data engineer mét AI is beter dan zonder, maar laat een agent nooit in één keer een project opleveren zonder aansluitcontrole.
 
-## Slide 71 · Van de training naar je werk
+## Slide 73 · Van de training naar je werk
 
 *15:06:30–15:10 · 3.5 min · Iedereen de reviewroutine laten uitleggen.*
 
@@ -957,7 +1005,7 @@ Laat je buur vier dingen zien: de onafhankelijke controle, de relevante diff, wa
 
 Pauze van 15:10 tot 15:25. Daarna kiezen jullie een sprinttaak.
 
-## Slide 72 · Kies één kleine taak
+## Slide 74 · Kies één kleine taak
 
 *15:25–16:00 · 35 min · 3 min kiezen, 27 min bouwen, 5 min controleren en demo voorbereiden. Wissel halverwege van rol.*
 
@@ -965,7 +1013,7 @@ Een aansluitcontrole vergelijkt in- en uitvoer met een onafhankelijke bron; voor
 
 Jullie hebben 35 minuten: drie minuten kiezen, 27 minuten bouwen en vijf minuten controleren en de demo voorbereiden. Kies Data, Skills of Shipper. MCP, RAG en Red team zijn extra keuzes voor wie daar gericht mee wil oefenen. Bouw één klein onderdeel met Copilot, toon bewijs en wissel halverwege van rol. De basis zien en zelf uitvoeren is het doel; afmaken en polijsten hoeft niet.
 
-## Slide 73 · Zou je dit morgen in productie zetten?
+## Slide 75 · Zou je dit morgen in productie zetten?
 
 *16:00–16:10 · 10 min · Maximaal drie demo’s: 2 min tonen + 1 min vraag; 1 min afronden.*
 
@@ -973,13 +1021,13 @@ We doen maximaal drie demo's, in duo's en eventueel een trio. Per demo twee minu
 
 Zou je dit morgen in productie zetten? Noem één concrete ontbrekende controle.
 
-## Slide 74 · Naar productie
+## Slide 76 · Naar productie
 
 *16:10–16:10:30 · 0.5 min · Korte introductie.*
 
 Het laatste inhoudelijke blok: wat er nog moet gebeuren voordat je iets echt laat draaien. Jullie vraag van net, "zou je dit morgen in productie zetten?", beantwoorden we nu.
 
-## Slide 75 · Zo komt code normaal in productie
+## Slide 77 · Zo komt code normaal in productie
 
 *16:10:30–16:12:30 · 2 min · Normale ontwikkelroute; één voorbeeld uit de groep.*
 
@@ -995,7 +1043,7 @@ Wat verandert er met AI? Niets aan de route. Er komen evals bij in de automatisc
 
 Vraag aan de zaal: welke stap in deze route had de fout uit blok 5 kunnen tegenhouden? (Antwoord: de review, als de reviewer een aansluitcontrole vraagt; CI alleen als die controle in de tests staat.)
 
-## Slide 76 · Het scoreboard is een kleine productie-pipeline
+## Slide 78 · Het scoreboard is een kleine productie-pipeline
 
 *16:12:30–16:13:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1009,7 +1057,7 @@ Wat kan misgaan? Iedereen kan een issue maken, dus valsspelen kan. En niemand co
 
 Vraag aan de zaal: wat zou je toevoegen? En heeft iemand het scoreboard gehackt? Vertel!
 
-## Slide 77 · Waar een goede implementatie over heeft nagedacht
+## Slide 79 · Waar een goede implementatie over heeft nagedacht
 
 *16:13:30–16:15:30 · 2 min · Kies de zwakste plek van het eigen sprintproject.*
 
@@ -1019,7 +1067,7 @@ Doel en maat: welk probleem los je op, voor wie, en wat is "goed", uitgedrukt in
 
 Opdracht, één minuut: kies voor je eigen sprint-project de zwakste van deze zes.
 
-## Slide 78 · Van demo naar productie
+## Slide 80 · Van demo naar productie
 
 *16:15:30–16:23:30 · 8 min · Zelf checklist toepassen; geen herhaling van alle uitleg.*
 
@@ -1029,7 +1077,7 @@ Werkwijze: branch, pull request, review door een mens, automatische tests, merge
 
 Open het deck op je laptop en vink aan wat jouw sprint-project al heeft. Wat niet aangevinkt is, komt straks terug in de eindcheck.
 
-## Slide 79 · Een agent wist een productiedatabase
+## Slide 81 · Een agent wist een productiedatabase
 
 *16:23:30–16:24:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1041,7 +1089,7 @@ Wat ging er mis? De freeze bestond alleen als een zin in de chat: gedrag, geen b
 
 Vergelijk dat met onze read-only database van vanochtend. Daar had die DELETE niets gedaan. Een regel in de prompt is een wens. Een recht dat ontbreekt, is een grens.
 
-## Slide 80 · Drie patronen die je straks bij klanten herkent
+## Slide 82 · Drie patronen die je straks bij klanten herkent
 
 *16:24:30–16:25:30 · 1 min · Noem de drie patronen met een voorbeeld: ticketclassificatie in een pipeline, read-only text-to-SQL en een review-agent. Vraag welk patroon iemand in het eigen werk herkent en welke controle erbij hoort.*
 
@@ -1059,7 +1107,7 @@ Gevaren: schrijfrechten op productie, geen tests waardoor de kwaliteit stilletje
 
 Vraag aan de zaal: welk van de drie patronen zie je in je eigen werk?
 
-## Slide 81 · Een migratie die zichzelf controleert
+## Slide 83 · Een migratie die zichzelf controleert
 
 *16:25:30–16:26:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1069,7 +1117,7 @@ Hoe het wél goed gaat. Bauplan liet Claude Code een dbt-project omzetten naar e
 
 Vergelijk het met Robin Moffatt: hetzelfde soort taak. Het verschil zat niet in de agent, maar in de omgeving: een plek om veilig te falen, en een harde controle tegen de bron bij elke poging.
 
-## Slide 82 · 2.200 uur migratiewerk bespaard
+## Slide 84 · 2.200 uur migratiewerk bespaard
 
 *16:26:30–16:27:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1079,7 +1127,7 @@ Voor de data engineers: dit is herkenbaar werk. Navy Federal, een grote Amerikaa
 
 Maar kijk naar de details. Bij configuratie veertig tot vijftig procent tijdwinst; bij maatwerkcode bleef veel review nodig. En elke fout ging terug in de context van de agent, zodat hij elke ronde beter werd. Dat is AGENTS.md op bedrijfsniveau.
 
-## Slide 83 · Wijs bij je eigen resultaat aan
+## Slide 85 · Wijs bij je eigen resultaat aan
 
 *16:27:30–16:34:30 · 7 min · 7 individuele checks van circa 1 min; top-3 per duo schriftelijk.*
 
@@ -1089,7 +1137,7 @@ Iedereen wijst zelf drie dingen aan, ook wie in een duo werkte: jouw acceptatiec
 
 Claim prod-review zodra je de review hebt afgerond. Een eerlijke beschrijving van wat ontbreekt is een goed resultaat.
 
-## Slide 84 · Van de training naar je werk
+## Slide 86 · Van de training naar je werk
 
 *16:34:30–16:35 · 0.5 min · Laat ieder de eigen rol aan één vervolgstap koppelen: productieafspraken, tests en monitoring, of model- en promptversies met evals. Verwijs naar de ingevulde checklist; ga door naar het toekomstgesprek.*
 
@@ -1099,13 +1147,13 @@ Als data engineer: automatische tests met tests én evals, wachtwoorden in een v
 
 Als data scientist: leg model- en promptversies vast, let op kwaliteit die langzaam verschuift, en draai je evals bij elke wijziging, net als bij een machine-learningmodel in productie.
 
-## Slide 85 · Waar gaat dit heen?
+## Slide 87 · Waar gaat dit heen?
 
 *16:35–16:35:30 · 0.5 min · Introduceer de vraag; de voorbeelden leiden naar het gesprek.*
 
 Waar gaat dit heen? Bekijk eerst drie korte voorbeelden van wat mensen nu proberen. Daarna kiezen we twee vragen om samen over te praten; er hoeft geen gezamenlijk antwoord te komen.
 
-## Slide 86 · Niet alleen code
+## Slide 88 · Niet alleen code
 
 *16:35:30–16:36:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1115,7 +1163,7 @@ Eerst iets luchtigs. Simon Willison wilde voor de slotslide van een presentatie 
 
 Een agent is ook handig buiten code, bijvoorbeeld voor een presentatie.
 
-## Slide 87 · Zestien agents bouwen een C-compiler
+## Slide 89 · Zestien agents bouwen een C-compiler
 
 *16:36:30–16:37:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1125,7 +1173,7 @@ Hoe ver kan het nu gaan? Nicholas Carlini van Anthropic liet zestien agents tege
 
 Maar het meeste werk zat in de omgeving: strenge tests, en een bestaande compiler, GCC, als orakel: een bekend-goede bron om mee te vergelijken. En hij is eerlijk: het is nog geen vervanger voor GCC. De code is minder snel, en nieuwe onderdelen braken vaak oude.
 
-## Slide 88 · Een jaar werk, opnieuw gebouwd in een uur
+## Slide 90 · Een jaar werk, opnieuw gebouwd in een uur
 
 *16:37:30–16:38:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1141,7 +1189,7 @@ Vraag aan de zaal: wat zat er in dat jaar werk dat níet in een speelgoedversie 
 
 Zij gebruikte Claude Code. Bij Valcon werken we met GitHub Copilot, zoals jullie vandaag zagen.
 
-## Slide 89 · Acht voorbeelden: welke twee gingen mis, en waarom?
+## Slide 91 · Acht voorbeelden: welke twee gingen mis, en waarom?
 
 *16:38:30–16:39:30 · 1 min · Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1157,7 +1205,7 @@ En wat hebben de andere zes gemeen? Overal waar het goed ging, was er een harde,
 
 Vraag aan de zaal: welk voorbeeld zou jij deze maand willen nadoen? En wat is daar jouw orakel?
 
-## Slide 90 · Kies een positie en onderbouw die
+## Slide 92 · Kies een positie en onderbouw die
 
 *16:39:30–16:46:30 · 7 min · Twee vragen kiezen; 2 min duo’s en 5 min groep. Vraag naar tegenargumenten.*
 
@@ -1169,7 +1217,7 @@ Als AI code schrijft, moeten starters nog leren programmeren? Wat moeten ze dan 
 
 Vraag door: is dat wat je verwacht of wat je wilt? Welk voorbeeld zou je van mening doen veranderen? Noteer verschillende antwoorden. Sluit niet af met één zogenaamd juiste toekomst.
 
-## Slide 91 · Wat wilden jullie vanochtend?
+## Slide 93 · Wat wilden jullie vanochtend?
 
 *16:46:30–16:48:30 · 2 min · Loop de trefwoorden van vanochtend langs. Benoem eerlijk wat niet aan bod kwam.*
 
@@ -1178,15 +1226,17 @@ Vanochtend begonnen we met jullie. Laten we terugkijken.
 (Loop de trefwoorden per vak langs. Benoem per vraag kort wat vandaag aan bod kwam.)
 
 Wat is beantwoord? En wat niet? (Wees eerlijk over wat niet aan bod kwam, en zeg waar ze het kunnen oppakken: later in de datamaand, in de Valcon-training GitHub Copilot, of door zelf te oefenen met de oefenrepo.)
-## Slide 92 · De tools van vandaag zijn er volgend jaar misschien niet meer
+## Slide 94 · De tools van vandaag zijn er volgend jaar misschien niet meer
 
 *16:48:30–16:49 · 0.5 min · Koppel gesprek aan een blijvende werkwijze.*
 
 Welke gewoonte uit vandaag blijft nuttig, ook als agents veel beter worden? Laat ieder duo één kiezen: heldere scope, relevante context, onafhankelijk controleren, grenzen of herstelbaarheid.
 
+Nog één gedachte. Twee bedrijven kunnen precies hetzelfde model gebruiken. Het ene geeft het een verzameling losse tools, documenten en databases. Het andere geeft het een samenhangend beeld van hoe het bedrijf werkt. Zelfde model, heel ander resultaat. Dat verschil maken jullie, als data-mensen.
+
 Wat moet je zelf blijven oefenen om het werk van een agent te kunnen beoordelen? Kies iets concreets. Je hoeft niet elke tool bij te houden; je moet wel kunnen vaststellen wat goed werk is.
 
-## Slide 93 · Schrijf op wat je deze maand met een agent gaat doen.
+## Slide 95 · Schrijf op wat je deze maand met een agent gaat doen.
 
 *16:49–16:50 · 1 min · Schrijf één voornemen op. Daarna 16:50–17:00 buffer en afronden.*
 
@@ -1194,7 +1244,7 @@ Schrijf één ding op dat je deze maand met een agent gaat doen, met een control
 
 En als vervolg: doe de Valcon-training GitHub Copilot. Daar oefen je de Copilot-functies op een tweede case, met echte taxidata. En sluit je aan bij de GitHub Copilot Community op SharePoint.
 
-## Slide 94 · Tools van nu (verandert snel)
+## Slide 96 · Tools van nu (verandert snel)
 
 *Naslag na 17:00 · 0 min ingepland; reken 1–2 min bij een gerichte vraag.*
 
@@ -1202,7 +1252,7 @@ En als vervolg: doe de Valcon-training GitHub Copilot. Daar oefen je de Copilot-
 
 Gebruik dit overzicht als naslag na de dag. Kies vanuit je taak en controleer de actuele mogelijkheden; voor WarmteWinkel blijven we vandaag bij Copilot in VS Code.
 
-## Slide 95 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
+## Slide 97 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
 
 *Naslag na 17:00 · 0 min ingepland; reken 1–2 min bij een gerichte vraag.*
 
@@ -1210,7 +1260,7 @@ Gebruik dit overzicht als naslag na de dag. Kies vanuit je taak en controleer de
 
 Gebruik deze begrippen als naslag. Vraag deelnemers één woord in eigen woorden uit te leggen met hun WarmteWinkel-opdracht.
 
-## Slide 96 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
+## Slide 98 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
 
 *Naslag na 17:00 · 0 min ingepland; reken 1–2 min bij een gerichte vraag.*
 
