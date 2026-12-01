@@ -7,7 +7,7 @@ Hij meldde: *"Klaar! Alle tests slagen."* Dat klopt:
 uv run pytest exercises/ex05_review -q
 ```
 
-Commit eerst je huidige stand (`git add -A && git commit -m "start blok 5"`). Dan kun je straks terug.
+Commit eerst je huidige stand: `git add -A` en daarna `git commit -m "start blok 5"`. Dan kun je straks terug.
 Nieuw met git? Zie het [git-spiekbriefje in de README](../../README.md#git-spiekbriefje).
 
 ## 1. Vind de fout

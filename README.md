@@ -16,42 +16,33 @@ WarmteWinkel B.V. bestaat niet.
 
 **Geen voorbereidend huiswerk.** Neem je laptop en lader mee en zorg dat je kunt inloggen op je werk- en GitHub-account, inclusief MFA. Je hoeft vooraf niets te installeren, te clonen of te testen. De trainer regelt met de organisatie de Copilot-toegang, installatiebevoegdheden en een werkende uitwijk; dat is geen deelnemersopdracht.
 
-### 1. Installeren
+### 1. Kijken wat je al hebt, en aanvullen
 
-Open een terminal: op Windows **PowerShell**, op een Mac **Terminal**. Typ de regels één voor één.
-
-**Windows**
+Iedereen werkt op Windows en heeft VS Code al. Open VS Code en daarna de terminal via **Terminal → New Terminal**. Onderin opent PowerShell. Typ de regels één voor één:
 
 ```powershell
-winget install -e --id Microsoft.VisualStudioCode
+git --version
+uv --version
+gh --version
+node --version
+```
+
+Krijg je een versienummer, dan is het programma er. Krijg je een rode melding dat de naam *niet wordt herkend*, installeer dan alleen dat programma:
+
+```powershell
 winget install -e --id Git.Git
 winget install -e --id astral-sh.uv
 winget install -e --id GitHub.cli
 winget install -e --id OpenJS.NodeJS.LTS
 ```
 
-**Mac** (met [Homebrew](https://brew.sh))
+**Sluit daarna VS Code helemaal af en open het opnieuw.** Pas dan kent de terminal de nieuwe programma's. Draai de vier versiecommando's nog een keer. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
 
-```bash
-brew install --cask visual-studio-code
-brew install git uv gh node
-```
-
-Geen `winget` of `brew`, of geen installatierechten? Gebruik de installers van [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), [GitHub CLI](https://cli.github.com) en [Node.js](https://nodejs.org); de trainer helpt bij rechten. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
-
-Open na installatie een nieuwe terminal in VS Code en controleer:
-
-```bash
-git --version
-uv --version
-gh --version
-node --version
-npx --version
-```
+Geen installatierechten of werkt `winget` niet? De trainer helpt, eventueel met de installers van [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), [GitHub CLI](https://cli.github.com) en [Node.js](https://nodejs.org).
 
 ### 2. Aanmelden en de oefenmap openen
 
-```bash
+```powershell
 gh auth login                                              # kies: GitHub.com → HTTPS → Login with a web browser
 gh repo fork tho12/warmtewinkel-agentic-training --clone   # eigen kopie op GitHub + naar je laptop
 cd warmtewinkel-agentic-training                           # ga de map in
@@ -111,10 +102,8 @@ Een commando bestaat uit een programma, een opdracht en opties: in `git commit -
 | `#` | Uitleg, wordt niet uitgevoerd | in de codeblokken hieronder |
 | `"..."` | Tekst met spaties als één geheel | `git commit -m "Eerste notitie"` |
 | `<...>` | Vul zelf in, zonder `< >` | `git restore <bestand>` |
-| `&&` | Daarna het volgende, als het eerste lukte (niet in de oude Windows PowerShell) | `git add -A && git commit -m "..."` |
 | `--version` | Toon de geïnstalleerde versie | `git --version` |
 | `-e`, `--id` (winget) | Precies deze naam; welk pakket | `winget install -e --id Git.Git` |
-| `--cask` (brew) | Een app met eigen venster | `brew install --cask visual-studio-code` |
 | `--clone` | Fork ook meteen naar je laptop halen | `gh repo fork … --clone` |
 | `uv run` | Voer een Python-script uit met de juiste Python en pakketten | `uv run check_setup.py` |
 | `--python 3.12` | Gebruik Python 3.12 | `uv run --python 3.12 check_setup.py` |
@@ -136,13 +125,13 @@ Nog niet veel met git gewerkt? We leggen het in de opening uit; vanaf blok 4 geb
 | `git pull upstream main` | Haal updates van de trainer op | Als de trainer zegt dat er iets is bijgewerkt |
 | `git status` | Welke bestanden zijn gewijzigd? | Altijd als eerste |
 | `git diff` | Wat is er precies veranderd, regel voor regel? | Vóór je een wijziging van een agent accepteert |
-| `git add -A && git commit -m "uitleg"` | Leg de huidige stand vast | Vóór je een agent loslaat, en na elke stap die werkt |
+| `git add -A`, dan `git commit -m "uitleg"` | Leg de huidige stand vast | Vóór je een agent loslaat, en na elke stap die werkt |
 | `git log --oneline -5` | De laatste vijf vastgelegde stappen | Om te zien wat er gebeurd is |
 | `git revert <commit>` | Maak één commit ongedaan met een nieuwe commit | Als een wijziging fout blijkt (blok 5) |
 | `git switch -c mijn-branch` | Maak een eigen kopie (branch) en ga erop werken | Bij de sprint |
 | `git restore <bestand>` | Gooi niet-vastgelegde wijzigingen in een bestand weg | Als de agent een bestand verprutste |
 
-Windows: gebruik in VS Code de terminal *Git Bash* of PowerShell 7. In de oude Windows PowerShell werkt `&&` niet; typ de commando's dan los na elkaar.
+De terminal in VS Code is PowerShell. Typ elk commando op een eigen regel en druk op Enter.
 
 Vuistregel: **commit vóór bestandswijzigingen**. Git kan vastgelegde bestanden herstellen, geen verstuurde gegevens of externe acties. Een schone `git status` zegt niets over genegeerde bestanden of netwerkverkeer.
 

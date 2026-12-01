@@ -18,7 +18,7 @@ programma  wat het moet doen  een optie   de waarde van die optie
 - **Een punt** `.` betekent: deze map. **Twee punten** `..` betekent: de map erboven.
 - **`<bestand>`** in een uitleg betekent: vul hier zelf iets in, zonder de `< >`.
 - **`#`** begint uitleg. Wat erna staat, voert de terminal niet uit; je hoeft het niet te typen.
-- **`&&`** betekent: voer het volgende commando uit als het eerste gelukt is. In de oude Windows PowerShell werkt dit niet; typ de commando's dan los na elkaar.
+- De terminal in VS Code is **PowerShell**. Typ elk commando op een eigen regel en druk op Enter.
 
 Handige toetsen: **pijltje omhoog** haalt het vorige commando terug, **Tab** vult bestands- en mapnamen aan, **Ctrl+C** stopt iets wat blijft draaien, en **q** sluit een lange lijst zoals `git log` of `git diff`.
 
@@ -57,11 +57,11 @@ Waarom is commit niet genoeg om te delen? Een commit staat alleen op je laptop. 
 
 ## Deel 2 · Zelf proberen
 
-Typ de commando's in de terminal van VS Code (*Terminal → New Terminal*). Lees na elk commando wat git zegt.
+Typ de commando's in de terminal van VS Code (*Terminal → New Terminal*, dat is PowerShell). Lees na elk commando wat git zegt.
 
 ### 1. Waar sta je?
 
-```bash
+```powershell
 git status
 ```
 
@@ -72,7 +72,7 @@ Zie je `not a git repository`? Dan staat de terminal in de verkeerde map. Open d
 
 Maak in VS Code in de hoofdmap een bestand `notities.md` met één regel, bijvoorbeeld `Vandaag leer ik werken met een agent.` Sla op.
 
-```bash
+```powershell
 git status
 ```
 
@@ -80,14 +80,14 @@ git status
 
 ### 3. Zet klaar en leg vast
 
-```bash
+```powershell
 git add notities.md
 git status
 ```
 
 Nu staat het groen onder *Changes to be committed*: klaargezet voor de volgende foto.
 
-```bash
+```powershell
 git commit -m "Eerste notitie"
 git log --oneline -3
 ```
@@ -96,7 +96,7 @@ In `git log` staat je commit nu bovenaan, met een code ervoor (de commit-ID). `-
 
 Krijg je `Please tell me who you are`? Stel dan je naam en e-mail in en commit opnieuw:
 
-```bash
+```powershell
 git config user.name "Voornaam Achternaam"
 git config user.email "jij@voorbeeld.nl"
 ```
@@ -107,7 +107,7 @@ Vergeet je `-m "..."`, dan opent git een teksteditor. Kom je in Vim terecht (ond
 
 Verander de regel in `notities.md` en sla op.
 
-```bash
+```powershell
 git diff
 ```
 
@@ -115,7 +115,7 @@ Rood met `-` is weg, groen met `+` is nieuw. Zo controleer je straks wat een age
 
 ### 5. Draai de wijziging terug
 
-```bash
+```powershell
 git restore notities.md
 git status
 ```
@@ -124,7 +124,7 @@ Je wijziging is weg en de map is weer schoon. Dit werkt alleen voor wat je nog n
 
 ### 6. Deel je commit met push
 
-```bash
+```powershell
 git push
 ```
 
@@ -134,7 +134,7 @@ Open je fork op GitHub (`gh repo view --web`; `--web` opent hem in de browser). 
 
 De trainer past de trainingsrepo soms aan tijdens de dag. Die wijzigingen haal je zo op:
 
-```bash
+```powershell
 git pull upstream main
 ```
 
@@ -146,7 +146,7 @@ Bij een klant werk je bijna nooit direct op `main`. Elke wijziging gaat als voor
 
 ### 1. Begin met de nieuwste versie
 
-```bash
+```powershell
 git switch main
 git pull
 ```
@@ -155,7 +155,7 @@ Zo voorkom je dat je werkt op een verouderde versie.
 
 ### 2. Maak een branch voor één taak
 
-```bash
+```powershell
 git switch -c fix-omzet
 ```
 
@@ -163,7 +163,7 @@ Geef de branch een naam die zegt wat je doet. Eén branch, één onderwerp.
 
 ### 3. Werk en commit in kleine stappen
 
-```bash
+```powershell
 git status
 git diff
 git add -A
@@ -174,7 +174,7 @@ Liever vijf kleine commits met duidelijke uitleg dan één grote "alles gefixt".
 
 ### 4. Stuur de branch naar GitHub
 
-```bash
+```powershell
 git push -u origin fix-omzet
 ```
 
@@ -182,7 +182,7 @@ git push -u origin fix-omzet
 
 ### 5. Open de pull request
 
-```bash
+```powershell
 gh pr create
 ```
 
@@ -219,7 +219,7 @@ Zijn de checks groen en is de PR goedgekeurd? Dan klik je op **Merge pull reques
 
 ### 8. Opruimen
 
-```bash
+```powershell
 git switch main
 git pull
 git branch -d fix-omzet

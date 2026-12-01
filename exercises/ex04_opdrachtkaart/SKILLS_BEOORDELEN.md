@@ -22,13 +22,12 @@ Installatieaantallen en scans zijn geen bewijs dat de skill goed of veilig is vo
 
 Voer in de VS Code-terminal, vanuit de hoofdmap van je fork, uit:
 
-```bash
-DISABLE_TELEMETRY=1 npx skills@1.5.0 add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines --agent github-copilot --copy
+```powershell
+$env:DISABLE_TELEMETRY=1
+npx skills@1.5.0 add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines --agent github-copilot --copy
 ```
 
-Wat staat hier? `npx` downloadt een Node-programma en voert het uit; `skills@1.5.0` is dat programma, vastgezet op versie 1.5.0. `add` voegt een skill toe uit de repo-URL die erachter staat. `--skill` kiest welke skill, `--agent github-copilot` voor welke agent, en `--copy` zet echte bestanden neer in plaats van een verwijzing. `DISABLE_TELEMETRY=1` vooraan zet voor dit ene commando het meesturen van gebruiksgegevens uit.
-
-Windows PowerShell kent die laatste schrijfwijze niet. Typ daar eerst `$env:DISABLE_TELEMETRY=1` en daarna het commando zonder `DISABLE_TELEMETRY=1` ervoor.
+Wat staat hier? `npx` downloadt een Node-programma en voert het uit; `skills@1.5.0` is dat programma, vastgezet op versie 1.5.0. `add` voegt een skill toe uit de repo-URL die erachter staat. `--skill` kiest welke skill, `--agent github-copilot` voor welke agent, en `--copy` zet echte bestanden neer in plaats van een verwijzing. De eerste regel, `$env:DISABLE_TELEMETRY=1`, zet in deze terminal het meesturen van gebruiksgegevens uit.
 
 GitHub Copilot en de skill zijn al geselecteerd. Bevestig **project scope**, niet global.
 Bekijk daarna `git status`: welke bestanden zijn toegevoegd? Open de geïnstalleerde `SKILL.md`.

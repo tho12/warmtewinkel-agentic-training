@@ -134,28 +134,29 @@ Vandaag typen we veel in de terminal. Dat is een venster waarin je opdrachten ty
 
 Opties schrijf je met één streepje of met twee. Eén streepje is de korte vorm, meestal één letter: min m. Twee streepjes is de lange vorm, een heel woord: min min message. Vaak betekenen ze hetzelfde. Sommige opties hebben een waarde nodig, zoals min m; andere niet, zoals min A, dat betekent: alles.
 
-Dan een paar tekens. Aanhalingstekens houden tekst met spaties bij elkaar. Zonder aanhalingstekens denkt de terminal dat "Eerste" en "notitie" twee losse dingen zijn. Een punt betekent: deze map. Staat er iets tussen punthaken, zoals bestand tussen kleiner-dan en groter-dan? Dan vul je daar zelf iets in, zonder die haken. Twee ampersands betekent: doe daarna het volgende, als het eerste gelukt is. Dat werkt niet in de oude Windows PowerShell; typ de commando's daar los.
+Dan een paar tekens. Aanhalingstekens houden tekst met spaties bij elkaar. Zonder aanhalingstekens denkt de terminal dat "Eerste" en "notitie" twee losse dingen zijn. Een punt betekent: deze map. Staat er iets tussen punthaken, zoals bestand tussen kleiner-dan en groter-dan? Dan vul je daar zelf iets in, zonder die haken. 
 
 Mappen. Met cd, change directory, stap je een map in. Cd punt punt gaat één map terug. En ls laat zien wat er in de map staat. Alles na een hekje is uitleg; dat typ je niet.
 
 Vier toetsen die je de hele dag gebruikt. Pijltje omhoog haalt je vorige commando terug, dan hoef je het niet opnieuw te typen. Tab vult namen van bestanden en mappen aan. Ctrl+C stopt iets wat blijft draaien. En q sluit een lange lijst, zoals git log.
 
 Bij elk nieuw commando vandaag staat onderaan de slide wat de opties betekenen. Vraag het gerust als iets onduidelijk is.
-## Slide 11 · Installeren
+## Slide 11 · Kijken wat je al hebt, en aanvullen
 
-*Laat iedereen tegelijk typen. Windows vraagt soms om toestemming of een herstart van de terminal. Bedrijfslaptop zonder rechten: direct naar de trainer.*
+*Iedereen heeft VS Code al. Laat eerst iedereen de vier versies checken; installeer alleen wat ontbreekt. Na winget: VS Code volledig herstarten, anders kent de terminal git of uv nog niet.*
 
-Eerst de programma's. Open een terminal. Een terminal is een venster waarin je commando's typt in plaats van te klikken. Op Windows heet dat PowerShell: druk op de Windows-toets en typ PowerShell. Op een Mac heet het Terminal: Cmd en spatie, en typ Terminal.
+Jullie hebben allemaal VS Code al. Daar zit een terminal in: een venster waarin je commando's typt in plaats van te klikken. Open hem via het menu Terminal, New Terminal. Onderin verschijnt PowerShell; dat is de terminal van Windows.
 
-Typ de regels op de slide één voor één en druk na elke regel op Enter. Op Windows gebruiken we winget, het installatieprogramma van Windows zelf. Op een Mac gebruiken we Homebrew; heb je dat nog niet, dan help ik je.
+Eerst kijken wat er al is. Typ de vier regels links, één voor één, en druk na elke regel op Enter. Min min version is een optie die elk programma kent: laat zien welke versie er geïnstalleerd is. Krijg je een versienummer? Dan is het programma er. Krijg je een rode melding dat de naam niet wordt herkend? Dan moet je dat programma nog installeren.
 
-Wat installeren we? VS Code is de editor waarin we de hele dag werken. Git houdt de geschiedenis van je project bij. uv regelt Python en de pakketten voor onze oefeningen. GitHub CLI, het commando gh, laat je vanuit de terminal met GitHub werken. En Node hebben we straks nodig om een skill te installeren.
+Wat zijn het? Git houdt de geschiedenis van je project bij. uv regelt Python en de pakketten voor onze oefeningen. GitHub CLI, het commando gh, laat je vanuit de terminal met GitHub werken. En Node hebben we straks nodig om een skill te installeren.
 
-(Wijs de regel onderaan aan.) Wat betekenen de stukjes? Winget is het programma, install is de opdracht. Min e betekent exact: installeer precies het pakket met deze naam, niet iets wat erop lijkt. Min min id zegt welk pakket. Op de Mac betekent min min cask: een programma met een eigen venster, zoals VS Code; zonder cask installeert brew een commando voor de terminal.
+Ontbreekt er iets? Installeer dan alleen dat, met de regel rechts. Winget is het installatieprogramma van Windows zelf. Install is de opdracht. Min e betekent exact: installeer precies het pakket met deze naam, niet iets wat erop lijkt. Min min id zegt welk pakket.
 
-Belangrijk: sluit daarna de terminal en open een nieuwe. Een terminal die al open stond, kent de nieuwe programma's nog niet.
+Belangrijk: heb je iets geïnstalleerd, sluit VS Code dan helemaal af en open het opnieuw. Een terminal in een VS Code dat al openstond, kent de nieuwe programma's nog niet. Draai daarna de vier versiecommando's nog een keer.
 
-(Lukt winget of brew niet, of zijn er geen installatierechten? Gebruik de installers van de websites; de links staan in de README. Bedrijfslaptop zonder rechten: direct naar mij.)
+(Lukt winget niet, of zijn er geen installatierechten? Direct naar mij; dan gebruiken we de installers van de websites.)
+
 ## Slide 12 · Aanmelden en de oefenrepo ophalen
 
 *gh auth login opent een browser met een code. Daarna Copilot: links het chat-icoon, aanmelden met het GitHub-account met licentie, Agent kiezen.*
@@ -175,15 +176,14 @@ Tot slot Copilot. Klik in VS Code op het chat-icoon, meld je aan met het GitHub-
 
 *Rood bij check_setup: lees de regel voor en los samen op. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.*
 
-Laatste stap: controleren. Open in VS Code de terminal via Terminal, New Terminal. Die staat dan meteen in de goede map.
+Laatste stap: controleren. Open in het nieuwe VS Code-venster met de oefenmap de terminal via Terminal, New Terminal. Die staat dan meteen in de goede map.
 
-Typ de vier versiecommando's. Min min version is een optie die elk programma kent: laat zien welke versie er geïnstalleerd is. Elke regel moet een versienummer geven. Krijg je "command not found" of "wordt niet herkend"? Dan is iets niet geïnstalleerd, of staat de terminal nog van vóór de installatie open.
-
-Dan uv run check_setup.py. Uv run betekent: voer dit Python-script uit met de juiste Python-versie en de juiste pakketten. Min min python 3.12 kiest Python 3.12. Dat is een klein script dat alles nakijkt. Je wilt een rijtje OK zien. Staat er FOUT, lees de regel dan voor; dan lossen we het samen op.
+Typ uv run check_setup.py. Uv run betekent: voer dit Python-script uit met de juiste Python-versie en de juiste pakketten. Min min python 3.12 kiest Python 3.12. Dat is een klein script dat alles nakijkt. Je wilt een rijtje OK zien. Staat er FOUT, lees de regel dan voor; dan lossen we het samen op.
 
 En dan het eerste werk voor Copilot. Typ in de chat: draai uv run check_setup.py --agent en vertel me de uitkomst. Min min agent is een optie van ons eigen script: dan meldt het dat een agent het draaide. Copilot vraagt toestemming om het commando uit te voeren. Lees het, en keur het goed. Dat is meteen je eerste kennismaking met een agent: hij doet een voorstel, jij beslist.
 
 Ben je klaar? Begin alvast aan de git-opfrisser in exercises/ex00_start. Straks doen we hem samen; dan kun je je buur helpen.
+
 ## Slide 14 · Git in vier plekken
 
 *Gebruik de foto-vergelijking. Vraag na afloop één deelnemer om add, commit, push en pull in eigen woorden uit te leggen.*
