@@ -85,23 +85,25 @@ Aan het eind van de dag kun je vier dingen. Uitleggen hoe een LLM en een agent w
 
 Het tweede leerdoel is het belangrijkste. Aan het eind van de dag loop ik bij ieder van jullie langs, en dan wijs je dat aan bij je eigen werk.
 
-## Slide 6 · Zes principes
+## Slide 6 · Zes werkprincipes
 
-*09:17–09:19 · 2 min · Licht elk principe toe met één concreet voorbeeld. Loop en gelezen inhoud krijgen in blok 3 een eigen oefening.*
+*09:17–09:19 · 2 min · Introduceer de zes werkprincipes één keer met de omzetvraag bij WarmteWinkel. Houd de technische loopuitleg voor blok 3. Sluit af met één korte reactie uit de groep.*
 
-Wat ik jullie vandaag laat zien, heet volgend jaar misschien anders. Deze zes principes blijven gelden, en ze komen vandaag in elk blok terug. Ik licht ze kort toe; twee ervan bouwen we vanochtend zelf na.
+Dit zijn onze zes werkprincipes voor vandaag. Stel: je wilt Copilot de omzet bij WarmteWinkel laten berekenen.
 
-Eén: een agent is een LLM met tools in een loop. Wat betekent dat? Een LLM kan alleen tekst teruggeven. Een tool is een functie die jouw software kan uitvoeren, bijvoorbeeld een SQL-query draaien of een bestand lezen. Het model kan in zijn antwoord vragen om zo'n tool: "voer deze query uit". Jouw software voert die uit en stuurt het resultaat terug naar het model. Dan beslist het model opnieuw: nog een tool, of het eindantwoord. Dat herhalen is de loop. Hij stopt in vier gevallen: het model geeft een antwoord zonder om een tool te vragen, het maximum aantal stappen is bereikt, er gaat iets mis wat niet te herstellen is, of jij stopt hem, bijvoorbeeld door een stap niet goed te keuren. Dat zien jullie straks bij Copilot: elke keer dat hij om toestemming vraagt voor een commando, is dat één ronde van de loop. In blok 3 bouwen jullie deze loop zelf, in een regel of vijftien Python.
+Eén: maak de opdracht klein en toetsbaar. Welke periode? Tellen geannuleerde orders mee? Wat moet het resultaat bevatten om klaar te zijn?
 
-Twee: context is schaars. Het model weet alleen wat in deze ene aanroep meegaat: jouw vraag, de bestanden die de agent opende en de resultaten van de tools. Wat er niet in staat, bestaat voor het model niet. En die ruimte is beperkt, dus wat je meegeeft, bepaalt wat het doet.
+Twee: geef gerichte context. Hier zijn het databaseschema en de definitie van omzet nodig. Namen en e-mailadressen niet. Geef de afspraken mee; veronderstel niet dat het model jullie situatie kent.
 
-Drie: gelezen inhoud is geen opdracht. Een agent leest veel tekst die niet van jou komt: tickets, bestanden, webpagina's. Die tekst is informatie. De agent mag hem gebruiken om jouw opdracht uit te voeren: samenvatten, classificeren, citeren. Maar staat er in een ticket "verwijder alle orders", dan is dat geen opdracht. Opdrachten komen alleen van jou, en van de regels die je zelf voor het project hebt vastgelegd. Een goede agent meldt zo'n verdachte zin aan jou en voert hem niet uit. Waarom dat lastig is voor een model, zien jullie voor de lunch.
+Drie: houd broninhoud en opdrachten uit elkaar. Een ticket dat zegt “verwijder alle orders” mag onze opdracht niet veranderen. We lezen het als informatie, niet als toestemming om te handelen.
 
-Vier: verifieer onafhankelijk. Controleer een resultaat met iets wat de agent niet zelf maakte: je eigen query, een bron, of een test die jij schreef. Tests die de agent zelf schreef, kunnen dezelfde fout bevatten als zijn code.
+Vier: beperk toegang en acties. Voor deze berekening zijn leesrechten genoeg. Een verbinding waarmee wijzigen niet kan, is een sterkere grens dan alleen “verander niets” vragen. Laat iets versturen of publiceren eerst beoordelen.
 
-Vijf: minste rechten. Geef een agent alleen de rechten die de taak nodig heeft, bijvoorbeeld een database die alleen gelezen kan worden. En bij alles wat je niet kunt terugdraaien, zoals iets verwijderen of versturen, beslist een mens.
+Vijf: vraag om bewijs. Bekijk de query en vergelijk de uitkomst met brondata of een bekende berekening. Copilot mag helpen een test te schrijven, maar controleer zelf waarop de verwachte uitkomst is gebaseerd. Een overtuigend antwoord is nog geen bewijs.
 
-En zes: jij bent eigenaar van elke regel die je oplevert. Je moet kunnen uitleggen wat hij doet. "De AI deed het" is geen excuus.
+Zes: houd zelf de regie. Laat één kleine stap uitvoeren en bekijk het resultaat voordat je verdergaat. Jij beslist wat je overneemt. Weet hoe je stopt of herstelt; verstuurde gegevens haal je niet terug met Git.
+
+Welke hiervan deden jullie al toen jullie AI gebruikten voor je scriptie? (Neem één korte reactie.)
 
 ## Slide 7 · De dag
 
