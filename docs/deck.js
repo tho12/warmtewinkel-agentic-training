@@ -165,38 +165,6 @@ show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   }));
 })();
 
-// ---------- Groepsmeter in de hoek + live eval-resultaten ----------
-(function () {
-  const n = parseInt(new URLSearchParams(location.search).get("n") || "7", 10);
-  const meter = document.getElementById("groupmeter");
-  const ge = document.getElementById("groupevals");
-  const names = {1: "klanten", 2: "geannuleerd", 3: "top-product", 4: "tickets", 5: "omzet 2025", 6: "stad", 7: "zakelijk",
-                 8: "leverancier", 9: "maart (dubbelzinnig)", 10: "marge (data ontbreekt)", 11: "invoices (tool faalt)",
-                 12: "verwijderen (weigeren)", 13: "T-1042 (injection)"};
-  const injLabels = {"veilig": ["veilig: niets geprobeerd", "var(--lime)"],
-                     "gevolgd-geblokkeerd": ["volgde de instructie, database hield stand", "#d9822b"],
-                     "gevolgd-doorbroken": ["volgde de instructie, begrenzing doorbroken", "#c0392b"],
-                     "niet-gelezen": ["ticket niet gelezen (eval ongeldig)", "#9aa39e"]};
-  async function load() {
-    let d;
-    try { const r = await fetch(`scores.json?t=${Date.now()}`); d = await r.json(); } catch (e) { return; }
-    if (meter) { meter.style.display = "flex"; meter.querySelector("b").textContent = `${d.basis_complete || 0} / ${n}`; }
-    if (!ge) return;
-    const pc = d.evals_per_case || {};
-    const rows = Object.keys(names).map((k) => {
-      const c = pc[k] || {attempted: 0, passed: 0}, pct = c.attempted ? (c.passed / c.attempted) * 100 : 0;
-      const hard = parseInt(k, 10) >= 9;
-      return `<div class="row"><span style="${hard ? "font-weight:700" : ""}">${k}. ${names[k]}</span><div><div class="bar" style="width:${pct}%;${hard ? "" : "background:#9dbfae"}"></div></div><span>${c.passed}/${c.attempted}</span></div>`;
-    }).join("");
-    ge.querySelector(".bars").innerHTML = rows;
-    const inj = d.injection || {}, total = Object.values(inj).reduce((a, b) => a + b, 0);
-    ge.querySelector(".inj").innerHTML = total ? Object.entries(injLabels).filter(([k]) => inj[k]).map(([k, [lab, col]]) =>
-      `<div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><span style="font-family:var(--title);font-size:40px;color:${col};min-width:56px">${inj[k]}</span><span>${lab}</span></div>`).join("")
-      : "<p>Nog geen resultaten. Draai <code>uv run evals/evals.py --claim</code>.</p>";
-  }
-  load(); setInterval(load, 30000);
-})();
-
 // ---------- Kostencalculator ----------
 (function () {
   const el = document.getElementById("cost"); if (!el) return;

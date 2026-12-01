@@ -37,7 +37,7 @@ for line in md.splitlines():
    for cell in table.rows[0].cells:
     sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'EAEAEA');cell._tc.get_or_add_tcPr().append(sh)
     for run in cell.paragraphs[0].runs:run.bold=True
-   doc.add_paragraph('Alle slides staan in dit script in dezelfde volgorde als het deck. De laatste twee slides zijn naslag.')
+   doc.add_paragraph('Alle slides staan in dit script in dezelfde volgorde als het deck. Na de afronding volgen verdiepende slides en begrippenlijsten als naslag.')
   else:doc.add_paragraph(title,style='Heading 1')
  elif line.startswith('*') and line.endswith('*'):
   p=doc.add_paragraph();p.add_run(line.strip('*')).italic=True

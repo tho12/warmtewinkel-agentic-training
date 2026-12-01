@@ -1,4 +1,4 @@
-"""Claim een achievement voor het scoreboard.
+"""Claim vrijwillig middagbewijs voor het scoreboard (na de lunch).
 
     uv run claim.py hello-world
     uv run claim.py bug-caught --evidence "join telde verzendkosten per regel; zie commit abc123"
@@ -53,6 +53,9 @@ def main() -> None:
     ach = achievements()
     if args.achievement not in ach:
         sys.exit(f"Onbekende achievement '{args.achievement}'. Kies uit: {', '.join(ach)}")
+
+    if ach[args.achievement].get("actief") is False:
+        sys.exit("Ochtendclaims tellen niet mee. Gebruik lokale feedback zonder score; claim alleen nieuw middagbewijs.")
 
     repo = training_repo()
     payload = {"achievement": args.achievement, "evidence": args.evidence}

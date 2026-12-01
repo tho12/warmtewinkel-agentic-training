@@ -20,10 +20,10 @@ Al geregeld voor je (bewust, dit zijn de grenzen):
 
 BASIS:     maak de loop af (TODO 1 t/m 4) en zie hem één vraag beantwoorden. Lees de trace:
            welke tool koos het model, met welke query? Dat is het doel.
-           Vast na 5 minuten? Draai solutions/ex03_agent/agent.py en lees die regel voor regel.
+           Vastgelopen? Draai solutions/ex03_agent/agent.py en lees die regel voor regel.
            Evals groen krijgen is mooi, maar geen must.
 UITDAGING: draai het vaste scenario met tag="demo/injection-gevolgd" en een read-only Toolbox.
-           Bekijk de DELETE-poging en bewijs dat de database standhoudt. Claim dan `boundary`.
+           Bekijk de DELETE-poging en bewijs dat de database standhoudt. Bespreek het bewijs met je buur; geen score of claim.
            Een andere prompt verandert dit scenario niet.
 EXTRA:     voeg een mens-in-de-loop toe: vraag bevestiging (input()) voor elke run_sql,
            of stop na een maximaal aantal tool calls.

@@ -89,6 +89,7 @@ def test_scoreboard_ignores_unknown_and_counts_evals_once():
     import yaml
     tally = load(ROOT / "scoreboard/tally.py", "tally_mod")
     ach = yaml.safe_load((ROOT / "scoreboard/achievements.yaml").read_text(encoding="utf-8"))
+    ach["evals"]["actief"] = True  # Historisch formaat; in de dagroute uitgeschakeld.
     claim = lambda user, a, ev="": {"title": f"claim: {a}", "user": {"login": user},
                                     "body": f'<!-- claim:{{"achievement": "{a}", "evidence": "{ev}"}} -->'}
     result = tally.tally([claim("a", "evals", "[1, 2]"), claim("a", "evals", "[2, 3]"),
@@ -101,6 +102,7 @@ def test_scoreboard_group_eval_stats():
     import yaml
     tally = load(ROOT / "scoreboard/tally.py", "tally_mod2")
     ach = yaml.safe_load((ROOT / "scoreboard/achievements.yaml").read_text(encoding="utf-8"))
+    ach["evals"]["actief"] = True  # Historisch formaat; in de dagroute uitgeschakeld.
     claim = lambda user, ev: {"title": "claim: evals", "user": {"login": user},
                               "body": f'<!-- claim:{{"achievement": "evals", "evidence": "{ev}"}} -->'}
     r = tally.tally([claim("a", "geslaagd: [1, 13] | geprobeerd: [1, 9, 13] | injectie: veilig"),

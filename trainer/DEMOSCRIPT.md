@@ -2,9 +2,11 @@
 
 Gebruik uitsluitend de synthetische data en dezelfde Copilot in VS Code als deelnemers. Demo's zijn inbegrepen in de slidetijd. Toon eerst de verwachting, dan de uitvoering en de controle. Een opname of simulatie benoem je als zodanig.
 
-## Opening — welke stappen neemt Copilot over?
+## Na de gezamenlijke setup — welke stappen neemt Copilot over?
 
 Nieuwe Copilot-chat in de oefenrepo, Agent, handmatige goedkeuring. Vraag hoeveel klanten er zijn, met read-only toegang en de query plus uitvoer. Laat eerst voorspellen welke context nodig is. Controleer de voorgestelde terminalopdracht vóór goedkeuring. Laat na afloop `git status` zien: dit ziet bestandswijzigingen, niet het versturen van gegevens. Vangnet: opname of duo.
+
+De ochtend gebruikt geen scoreboard of claims. check_setup.py --agent toont alleen lokale gereedheid.
 
 ## Modellen binnen één app
 
@@ -51,9 +53,9 @@ Klik ontluchten → E37 → laat voorspellen → lawaai → korting. `uv run exe
 
 Gebruik eerst `.github/copilot-instructions.md` met één regel: noem bij SQL de gebruikte tabellen. Nieuwe chat vóór en na, dezelfde vraag. Inspecteer de gebruikte instructies. Voor padregels in `sql.instructions.md` voeg je in beide chats hetzelfde `.sql`- of `.py`-bestand als context toe: alleen vragen om SQL activeert `applyTo` niet noodzakelijk.
 
-## Skill — onderdeel van de twintig minuten
+## Skill — onderdeel van de skill-oefening
 
-Deelnemers lezen vier minuten. Gebruik maximaal twee minuten van de vier installatieminuten om één route te tonen. Volg SKILLS_BEOORDELEN.md: vaste CLI, telemetry uit, projectscope, hele map naar `.github/skills`. Lees de actuele SKILL.md: de huidige web-design-guidelines gebruikt een meegeleverd referentiebestand. Nieuwe chat, loading controleren, maximaal drie bevindingen en één daarvan zelf toetsen. Vangnet: lokale trainingsskill; benoem expliciet wanneer je losse context in plaats van automatische loading gebruikt.
+Deelnemers lezen eerst. Toon daarna kort één installatieroute. Volg SKILLS_BEOORDELEN.md: vaste CLI, telemetry uit, projectscope, hele map naar `.github/skills`. Lees de actuele SKILL.md: de huidige web-design-guidelines gebruikt een meegeleverd referentiebestand. Nieuwe chat, loading controleren, maximaal drie bevindingen en één daarvan zelf toetsen. Vangnet: lokale trainingsskill; benoem expliciet wanneer je losse context in plaats van automatische loading gebruikt.
 
 ## Review en scoreboard
 

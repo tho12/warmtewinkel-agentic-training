@@ -2,11 +2,11 @@
 
 Een skill biedt herbruikbare instructies, soms met referentiebestanden en scripts. Het model wordt niet opnieuw getraind. Wat de agent kan uitvoeren hangt ook af van zijn tools en rechten.
 
-## Gezamenlijke oefening van twintig minuten
+## Gezamenlijke oefening
 
 Voorbereiding: Node.js 18 of hoger, werkende Copilot in VS Code, eigen fork geopend. De trainer test deze route vooraf met de trainingsversie. We zetten skills vast op 1.5.0: die ondersteunt Node 18; de nieuwste CLI kan een hogere Node-versie vereisen.
 
-### 1 Lezen en kiezen — vier minuten
+### 1 Lezen en kiezen
 
 Open [skills.sh](https://skills.sh), de Vercel-catalogus met skills van verschillende makers.
 Zoek [web-design-guidelines van vercel-labs](https://skills.sh/vercel-labs/agent-skills/web-design-guidelines).
@@ -18,7 +18,7 @@ Lees de `SKILL.md` én de referenties die hij nodig heeft. Bekijk:
 
 Installatieaantallen en scans zijn geen bewijs dat de skill goed of veilig is voor jouw toepassing.
 
-### 2 Toevoegen en laden — vier minuten
+### 2 Toevoegen en laden
 
 Voer in de VS Code-terminal, vanuit de hoofdmap van je fork, uit:
 
@@ -34,7 +34,7 @@ Open `.github/skills/web-design-guidelines/SKILL.md` en controleer de skill in C
 
 Start een nieuwe Copilot-chat. Gebruik de skillselectie of **Chat: Configure Skills** als jouw versie die toont; anders inspecteer de beschikbare skills via de chat en de werkelijk gelezen bestanden.
 
-### 3 Toepassen en controleren — acht minuten
+### 3 Toepassen en controleren
 
 Open `exercises/ex04_opdrachtkaart/skill_demo.html` in een browser. Deze kleine oefenpagina bevat bewust problemen; wijzig hem nog niet.
 
@@ -45,7 +45,7 @@ Geef Copilot deze opdracht:
 Bevestig één bevinding zelf. Kijk in de code en probeer de pagina met het toetsenbord. Een bronverwijzing van de agent kan ook fout zijn.
 Sla kort op in `skill-bewijs.md`: de gebruikte skill, een gelezen instructie, een bevinding en jouw controle.
 
-### 4 Bespreken — vier minuten
+### 4 Bespreken
 
 Wat hoefde je niet opnieuw uit te leggen? Welke bevinding klopte? Wat miste de agent? Welke vaardigheid heb je zelf nodig om deze review te beoordelen?
 
