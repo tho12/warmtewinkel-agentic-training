@@ -18,7 +18,26 @@ WarmteWinkel B.V. bestaat niet.
 
 ### 1. Installeren
 
-Open samen de installatiepagina’s voor [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), [GitHub CLI](https://cli.github.com) en [Node.js](https://nodejs.org). Gebruik goedgekeurde installers; de trainer helpt bij besturingssysteem en rechten. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
+Open een terminal: op Windows **PowerShell**, op een Mac **Terminal**. Typ de regels één voor één.
+
+**Windows**
+
+```powershell
+winget install -e --id Microsoft.VisualStudioCode
+winget install -e --id Git.Git
+winget install -e --id astral-sh.uv
+winget install -e --id GitHub.cli
+winget install -e --id OpenJS.NodeJS.LTS
+```
+
+**Mac** (met [Homebrew](https://brew.sh))
+
+```bash
+brew install --cask visual-studio-code
+brew install git uv gh node
+```
+
+Geen `winget` of `brew`, of geen installatierechten? Gebruik de installers van [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), [GitHub CLI](https://cli.github.com) en [Node.js](https://nodejs.org); de trainer helpt bij rechten. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
 
 Open na installatie een nieuwe terminal in VS Code en controleer:
 
@@ -33,10 +52,11 @@ npx --version
 ### 2. Aanmelden en de oefenmap openen
 
 ```bash
-gh auth login
-gh repo fork tho12/warmtewinkel-agentic-training --clone
-cd warmtewinkel-agentic-training
-git remote -v
+gh auth login                                              # kies: GitHub.com → HTTPS → Login with a web browser
+gh repo fork tho12/warmtewinkel-agentic-training --clone   # eigen kopie op GitHub + naar je laptop
+cd warmtewinkel-agentic-training                           # ga de map in
+git remote -v                                              # origin = jouw fork, upstream = trainer
+code .                                                     # open de map in VS Code
 ```
 
 `origin` is jouw fork, `upstream` de trainerrepo. Heb je al een fork? Clone die met `gh repo clone <jouw-gebruikersnaam>/warmtewinkel-agentic-training`; laat de trainer helpen als `upstream` ontbreekt. Werk je in een duo, dan gebruiken jullie één oefenmap; deel geen wachtwoorden.
@@ -60,7 +80,7 @@ Vraag daarna aan Copilot: *“Draai `uv run check_setup.py --agent` en vertel me
 
 Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor een afwijkende scoreboardrepo of de latere [live route](trainer/LIVE_ENDPOINTS.md). Vandaag gebruiken we standaard simulatie en uitsluitend synthetische oefendata.
 
-**Loop je vast?** Ga met hulp van de trainer op een werkende laptop in een duo verder. Wissel bediener en reviewer. De trainer kan een vooraf geteste, goedgekeurde reserveomgeving aanbieden; een Codespace is geen verplichte tweede setup. Ben je eerder klaar, verken dan de mappen en noteer een vraag. Begin nog niet met oefeningen vooruit.
+**Loop je vast?** Ga met hulp van de trainer op een werkende laptop in een duo verder. Wissel bediener en reviewer. De trainer kan een vooraf geteste, goedgekeurde reserveomgeving aanbieden; een Codespace is geen verplichte tweede setup. Ben je eerder klaar? Doe de [git-opfrisser](exercises/ex00_start/GIT_OPFRISSER.md).
 
 ## Structuur
 

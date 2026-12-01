@@ -37,7 +37,7 @@ Er is geen vaste klok. Neem pauzes wanneer het uitkomt; komen we niet alles door
 
 1. Rondvraag, doel en oefenafspraken
 2. Samen installeren, aanmelden en setup controleren
-3. Git-opfrisser, demo en eerste Copilot-opdracht
+3. Git-basis, pull requests, git-opfrisser, demo en eerste Copilot-opdracht
 4. Blok 1 · Modellen, tokens en context
 5. Blok 2 · Modelkeuze, data delen en JSON
 6. Blok 3 · Agent-loop, evals, RAG en ontologie

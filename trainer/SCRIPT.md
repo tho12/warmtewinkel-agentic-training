@@ -10,7 +10,7 @@ Er is geen vaste klok. Neem pauzes wanneer het uitkomt; komen we niet alles door
 
 1. Rondvraag, doel en oefenafspraken
 2. Samen installeren, aanmelden en setup controleren
-3. Git-opfrisser, demo en eerste Copilot-opdracht
+3. Git-basis, pull requests, git-opfrisser, demo en eerste Copilot-opdracht
 4. Blok 1 · Modellen, tokens en context
 5. Blok 2 · Modelkeuze, data delen en JSON
 6. Blok 3 · Agent-loop, evals, RAG en ontologie
@@ -121,15 +121,95 @@ We zetten eerst samen de omgeving klaar. Je hoeft nog niets geïnstalleerd te he
 
 *Eerst installeren, dan aanmelden, fork en Copilot, dan de check. Wie vastloopt, gaat in een duo verder; geen claims.*
 
-We zetten nu samen de omgeving klaar. Je hoefde thuis niets te installeren. Volg de README: eerst de tools, dan aanmelden en de oefenrepo openen, daarna de controle.
+We zetten nu samen de omgeving klaar. Je hoefde thuis niets te installeren. Het gaat in drie stappen: installeren, aanmelden en de oefenrepo ophalen, en controleren. Op de volgende slides staat letterlijk wat je typt. Alles staat ook in de README.
 
-Eerst installeren we VS Code, Git, uv, GitHub CLI en Node. Dan melden we aan, halen we de eigen fork op en openen we Copilot. Tot slot draaien we check_setup.py zelf en via Copilot. Laat mij de uitvoer zien; de setup-check maakt geen scoreboardclaim.
+Wie vastzit, gaat samen op een werkende laptop verder, zodat iedereen de eerste oefening kan doen. Deel geen wachtwoorden. Eén bedient, de ander kijkt mee; wissel bij de volgende opdracht. Technische problemen zijn geen achterstand.
+## Slide 10 · Installeren
 
-Wie vastzit, gaat samen op een werkende laptop verder, zodat iedereen de eerste oefening kan doen. Deel geen wachtwoorden. Eén bedient, de ander kijkt mee; wissel bij de volgende opdracht. Een goedgekeurde reserveomgeving is een uitwijk van de trainer, geen extra installatie die iedereen moet doorlopen.
+*Laat iedereen tegelijk typen. Windows vraagt soms om toestemming of een herstart van de terminal. Bedrijfslaptop zonder rechten: direct naar de trainer.*
 
-Ben je eerder klaar? Doe alvast de git-opfrisser in exercises/ex00_start/GIT_OPFRISSER.md. Die doen we straks ook samen; dan kun je je buur helpen. Technische problemen zijn geen achterstand.
+Eerst de programma's. Open een terminal. Een terminal is een venster waarin je commando's typt in plaats van te klikken. Op Windows heet dat PowerShell: druk op de Windows-toets en typ PowerShell. Op een Mac heet het Terminal: Cmd en spatie, en typ Terminal.
 
-## Slide 10 · Git is je vangnet als een agent meewerkt
+Typ de regels op de slide één voor één en druk na elke regel op Enter. Op Windows gebruiken we winget, het installatieprogramma van Windows zelf. Op een Mac gebruiken we Homebrew; heb je dat nog niet, dan help ik je.
+
+Wat installeren we? VS Code is de editor waarin we de hele dag werken. Git houdt de geschiedenis van je project bij. uv regelt Python en de pakketten voor onze oefeningen. GitHub CLI, het commando gh, laat je vanuit de terminal met GitHub werken. En Node hebben we straks nodig om een skill te installeren.
+
+Belangrijk: sluit daarna de terminal en open een nieuwe. Een terminal die al open stond, kent de nieuwe programma's nog niet.
+
+(Lukt winget of brew niet, of zijn er geen installatierechten? Gebruik de installers van de websites; de links staan in de README. Bedrijfslaptop zonder rechten: direct naar mij.)
+## Slide 11 · Aanmelden en de oefenrepo ophalen
+
+*gh auth login opent een browser met een code. Daarna Copilot: links het chat-icoon, aanmelden met het GitHub-account met licentie, Agent kiezen.*
+
+Nu halen we de oefenrepo op. Typ de commando's op de slide; de groene regels zijn uitleg, die typ je niet.
+
+gh auth login koppelt de terminal aan je GitHub-account. Kies GitHub.com, dan HTTPS, dan inloggen met een webbrowser. Je krijgt een code; die plak je in de browser.
+
+Dan gh repo fork met --clone. Dat doet twee dingen. Fork: GitHub maakt een kopie van mijn trainingsrepo onder jouw account. Daarin mag je alles doen zonder dat het mijn versie raakt. Clone: die kopie komt naar je laptop, inclusief de oefendata.
+
+cd betekent change directory: je stapt de nieuwe map in. Met git config vertel je git hoe je heet; die naam staat straks bij elke commit. En code punt opent deze map in VS Code. Werkt dat niet, open de map dan via File, Open Folder.
+
+Tot slot Copilot. Klik in VS Code op het chat-icoon, meld je aan met het GitHub-account waarvoor de licentie geregeld is, en kies Agent.
+## Slide 12 · Controleren of alles werkt
+
+*Rood bij check_setup: lees de regel voor en los samen op. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.*
+
+Laatste stap: controleren. Open in VS Code de terminal via Terminal, New Terminal. Die staat dan meteen in de goede map.
+
+Typ de vier versiecommando's. Elke regel moet een versienummer geven. Krijg je "command not found" of "wordt niet herkend"? Dan is iets niet geïnstalleerd, of staat de terminal nog van vóór de installatie open.
+
+Dan uv run check_setup.py. Dat is een klein script dat alles nakijkt. Je wilt een rijtje OK zien. Staat er FOUT, lees de regel dan voor; dan lossen we het samen op.
+
+En dan het eerste werk voor Copilot. Typ in de chat: draai uv run check_setup.py --agent en vertel me de uitkomst. Copilot vraagt toestemming om het commando uit te voeren. Lees het, en keur het goed. Dat is meteen je eerste kennismaking met een agent: hij doet een voorstel, jij beslist.
+
+Ben je klaar? Begin alvast aan de git-opfrisser in exercises/ex00_start. Straks doen we hem samen; dan kun je je buur helpen.
+## Slide 13 · Git in vier plekken
+
+*Gebruik de foto-vergelijking. Vraag na afloop één deelnemer om add, commit, push en pull in eigen woorden uit te leggen.*
+
+Git is een programma dat standen van je project bewaart. Zie het als een fotoalbum van je projectmap. Elke foto legt vast hoe alle bestanden er op dat moment uitzagen, met een korte uitleg erbij. En je kunt altijd terugbladeren.
+
+Een wijziging komt langs vier plekken. (Wijs ze aan van links naar rechts.)
+
+Eén: jouw map. Dat zijn de bestanden die je in VS Code bewerkt. Git ziet dat ze veranderd zijn, maar heeft nog niets vastgelegd.
+
+Twee: klaarzetten. Met git add kies je welke wijzigingen in de volgende foto komen. Waarom die tussenstap? Zo bepaal je zelf wat bij elkaar hoort. Heb je drie bestanden veranderd en hoort er één niet bij, dan laat je die erbuiten.
+
+Drie: de repo op je laptop. Met git commit maak je de foto, met een korte uitleg erbij. Die foto heet een commit. Maar let op: die staat alleen op jouw laptop.
+
+Vier: GitHub. Met git push stuur je jouw commits naar GitHub, naar jouw fork. Pas dan kunnen anderen ze zien. En als je laptop kapotgaat, is je werk niet weg.
+
+En de weg terug: met git pull haal je nieuwe commits van GitHub op en zet je ze in je map. Bijvoorbeeld als een collega iets heeft toegevoegd, of als ik vandaag iets aanpas in de trainingsrepo.
+
+Onderaan nog drie woorden die je net al tegenkwam. Clone: een kopie van GitHub naar je laptop. Fork: een eigen kopie op GitHub. En branch: een aparte lijn waarin je aan één ding werkt. Daar komen we zo op.
+
+Vraag aan de zaal: wie legt in eigen woorden uit wat het verschil is tussen commit en push?
+## Slide 14 · Zo werkt een pull request in de praktijk
+
+*Laat op GitHub een gemergde PR van deze repo zien: tabbladen Conversation, Commits, Checks en Files changed. Benoem dat een PR van een agent dezelfde review krijgt.*
+
+Bij een klant werk je bijna nooit rechtstreeks op main, de hoofdlijn. Je doet een voorstel. Dat voorstel heet een pull request, of PR. Zo gaat dat in de praktijk.
+
+Eén: haal eerst de nieuwste versie van main op, met git switch main en git pull. Anders werk je op een verouderde versie.
+
+Twee: maak een eigen branch voor één taak, bijvoorbeeld fix-omzet. Jouw werk staat dan apart; main blijft onaangeroerd.
+
+Drie: werk, en commit in kleine stappen. Liever vijf kleine commits met een duidelijke uitleg dan één grote "alles gefixt".
+
+Vier: stuur je branch naar GitHub met git push.
+
+Vijf: open de pull request, bijvoorbeeld met gh pr create. Schrijf erbij wat je veranderde, waarom, en hoe je het getest hebt.
+
+Zes: de review. Een collega leest de diff, dat is precies wat er verandert, regel voor regel. Hij kan bij een regel een vraag stellen, wijzigingen vragen, of goedkeuren. Moet je iets aanpassen? Dan doe je dat op dezelfde branch en push je opnieuw. De pull request werkt zich vanzelf bij.
+
+Zeven: zijn de automatische tests groen en is het goedgekeurd? Dan merge je: de branch gaat op in main. En onthoud: een agent mag een pull request voorbereiden, maar merget nooit zelf. Een mens beslist.
+
+Acht: opruimen. Terug naar main, en git pull, zodat je eigen laptop de nieuwe versie heeft.
+
+(Laat op GitHub een gemergde pull request van deze repo zien. Wijs de tabbladen aan: Conversation voor de beschrijving en opmerkingen, Commits, Checks voor de tests, en Files changed voor de diff.)
+
+Vanmiddag in de sprint doen jullie dit zelf. Alles staat uitgeschreven in de git-opfrisser, ook wat je op GitHub ziet en wat je doet bij een foutmelding.
+## Slide 15 · Git is je vangnet als een agent meewerkt
 
 *Korte uitleg, dan de git-opfrisser, dan vragen. Wie git al kent, helpt de buur. Branches en pull requests komen later.*
 
@@ -145,7 +225,7 @@ Voor het werk met de agent zijn vier commando's genoeg. git status: welke bestan
 
 Nu de opfrisser. Wie git al kent, helpt zijn buur. Open in VS Code de terminal via het menu Terminal, New Terminal. Volg de stappen op de slide; de uitgebreide versie met hulp bij foutmeldingen staat in exercises/ex00_start/GIT_OPFRISSER.md.
 
-Eén: git status. Je ziet als het goed is: niets te committen, alles schoon. Twee: maak in VS Code een bestand notities.md met één regel en sla het op. Drie: git status opnieuw. Het bestand staat rood: git ziet het, maar houdt het nog niet bij. Vier: git add notities.md en git commit -m "Eerste notitie". Nu is de stand vastgelegd; git log --oneline laat je commit bovenaan zien. Vijf: verander de regel en typ git diff. Rood is weg, groen is nieuw. Zo bekijk je straks wat de agent veranderde. Zes: git restore notities.md. De wijziging is weg en de map is weer schoon.
+Eén: git status. Je ziet als het goed is: niets te committen, alles schoon. Twee: maak in VS Code een bestand notities.md met één regel en sla het op. Drie: git status opnieuw. Het bestand staat rood: git ziet het, maar houdt het nog niet bij. Vier: git add notities.md en git commit -m "Eerste notitie". Nu is de stand vastgelegd; git log --oneline laat je commit bovenaan zien. Vijf: verander de regel en typ git diff. Rood is weg, groen is nieuw. Zo bekijk je straks wat de agent veranderde. Zes: git restore notities.md. De wijziging is weg en de map is weer schoon. Zeven: git push. Open je fork op GitHub en kijk: daar staat je commit. Dat is jouw fork; mijn repo verandert niet.
 
 (Loop rond. Drie fouten die je gaat zien. "Please tell me who you are": laat ze git config --global user.name en user.email instellen. Een editor die opent omdat -m ontbrak: in Vim typ je :q! en Enter. En "not a git repository": de terminal staat in de verkeerde map.)
 
@@ -155,7 +235,7 @@ Een vuistregel: commit voordat je de agent iets laat wijzigen. Dan kun je altijd
 
 Git beschermt vastgelegde bestanden, niet alles wat een agent doet. Verstuurde gegevens, e-mails, API-kosten en externe databasewijzigingen draai je er niet mee terug. Een schone git status bewijst niet dat er geen gegevens zijn gelezen of verstuurd.
 
-## Slide 11 · Welke stappen kan de agent overnemen?
+## Slide 16 · Welke stappen kan de agent overnemen?
 
 *Eén Copilot-demo: eerst voorspellen, dan de tooluitvoer aanwijzen; verwijs naar de rondvraag. Opname bij storing.*
 
@@ -171,7 +251,7 @@ Wat is hier de voorgestelde query, en waar zien we het resultaat van het uitvoer
 
 (Als de demo vastloopt: gebruik de vooraf gemaakte opname. Leg uit wat er misging; start geen tweede tooldemo.)
 
-## Slide 12 · Probeer het zelf in Copilot
+## Slide 17 · Probeer het zelf in Copilot
 
 *Rustig proberen, daarna vergelijken; geen punten. Werk bij problemen samen op een werkende laptop.*
 
@@ -185,13 +265,13 @@ Vergelijk met je buur. Hebben jullie hetzelfde getal? Dezelfde query? Laat elkaa
 
 Typ tot slot git status in de terminal. We vroegen de agent niets te wijzigen. Klopt dat? Een prompt is een verzoek; git laat zien wat er echt gebeurde.
 
-## Slide 13 · Wat moet je van een LLM begrijpen?
+## Slide 18 · Wat moet je van een LLM begrijpen?
 
 *Doel benoemen.*
 
 Nu de kernbegrippen. Geen geschiedenisexamen en geen cursus neurale netwerken. Bij elke mijlpaal vraag ik: wat konden gebruikers hierdoor anders doen?
 
-## Slide 14 · Vier mijlpalen en hun betekenis
+## Slide 19 · Vier mijlpalen en hun betekenis
 
 *Alleen de kern en één voorbeeld; verdieping staat achteraan. Jaartallen zijn oriëntatie; laat deelnemers het gevolg benoemen.*
 
@@ -203,7 +283,7 @@ Vanaf 2023 werd het gebruik van tools steeds belangrijker. Het model kan een act
 
 Welke stap veranderde jouw manier van werken het meest? Laat twee mensen antwoorden. Bewaar de vraag waar dit heen gaat voor ons gesprek aan het eind.
 
-## Slide 15 · Een neuraal netwerk is rekenen met gewichten
+## Slide 20 · Een neuraal netwerk is rekenen met gewichten
 
 *Schuif eerst het gewicht van storing omhoog. Klik Opnieuw, dan enkele keren Train 20 stappen. Wijs aan welke gewichten veranderen. Bespreek waarom twee tickets met dezelfde kenmerken toch een ander label hebben: ontbrekende context begrenst het resultaat.*
 
@@ -221,7 +301,7 @@ Let op: hij komt niet op acht van de acht. Twee tickets hebben precies dezelfde 
 
 Een LLM is precies dit idee, maar dan enorm groot. Niet drie gewichten, maar tientallen tot honderden miljarden. En de vraag is niet "urgent?", maar: welk stukje tekst komt hierna?
 
-## Slide 16 · Een model is een groot bestand met getallen
+## Slide 21 · Een model is een groot bestand met getallen
 
 *Alleen de kern en één voorbeeld; verdieping staat achteraan. Model, app, API en agent onderscheiden; geen hardware- of prijscollege.*
 
@@ -229,7 +309,7 @@ Een model bestaat uit geleerde gewichten en rekenregels. Trainen past die gewich
 
 Vraag: wat gebruiken jullie als app, en waar kies je het model? Leg kort uit dat een cloudmodel context ontvangt. Een open-weight model kun je op geschikte hardware zelf draaien; dat installeren we vandaag niet. Houd het bij dit onderscheid.
 
-## Slide 17 · Drie trainingsfases
+## Slide 22 · Drie trainingsfases
 
 *Volg pretraining → instructie-training → leren van controleerbare uitkomsten. Laat het verschil zien tussen tekst voortzetten en behulpzaam antwoorden. Eindig met: overtuigend is nog niet juist.*
 
@@ -243,7 +323,7 @@ Fase drie, de laatste jaren: trainen op taken waarvan je het antwoord kunt contr
 
 En dan de kern, onderaan de slide. Training op controleerbare uitkomsten kan de juistheid verbeteren, maar garandeert geen foutloos antwoord. Een behulpzaam klinkend antwoord kan nog steeds onjuist zijn. Daarom kan het overtuigend fout zijn.
 
-## Slide 18 · Het voorspelt het volgende stukje tekst
+## Slide 23 · Het voorspelt het volgende stukje tekst
 
 *Alleen de kern en één voorbeeld; verdieping staat achteraan. Laat eerst voorspellen, dan de slider bedienen. Dit is een vereenvoudigde simulatie, geen garantie voor echte modellen.*
 
@@ -263,7 +343,7 @@ Vraag aan de zaal: welke temperature wil je voor het classificeren van tickets? 
 
 Eerlijk is eerlijk: de kansen op deze slide zijn verzonnen. Een echt model doet dit over zo'n tweehonderdduizend mogelijke stukjes, en voor elk volgend stukje opnieuw.
 
-## Slide 19 · Letters, woorden of iets ertussen?
+## Slide 24 · Letters, woorden of iets ertussen?
 
 *Leg token uit met een woorddeel uit warmtepompinstallatie. Vergelijk letters, hele woorden en woordstukken. Koppel aan kosten en context; bewaar byte-pair encoding voor een vraag. De volgende slide laat de echte knip zien.*
 
@@ -277,7 +357,7 @@ Waarom stukjes, en geen letters of hele woorden? Met letters krijg je een kleine
 
 (Optioneel, bij voldoende tijd:) De truc daarachter heet byte-pair encoding. Dat was in 1994 eigenlijk een compressie-algoritme: zoek het paar tekens dat het vaakst voorkomt, voeg het samen, en herhaal. In 2016 gebruikten onderzoekers het voor vertaalmodellen. GPT-2 had in 2019 zo'n vijftigduizend tokens; moderne tokenizers zitten rond de tweehonderdduizend. Elk token wordt een getal, en daarmee rekent het netwerk.
 
-## Slide 20 · Het model leest geen woorden, maar tokens
+## Slide 25 · Het model leest geen woorden, maar tokens
 
 *Laat iemand een eigen zin typen. Verschillende tokenizers knippen anders; lees de melding over de fallback.*
 
@@ -295,7 +375,7 @@ Wil iemand een eigen woord proberen? Een lange Nederlandse samenstelling?
 
 En dit verklaart een beroemde zwakte. Vraag een LLM hoeveel r's er in "warmtepomp" zitten, en het gaat vaak mis. Het ziet de letters niet los; het ziet "warm", "tep", "omp".
 
-## Slide 21 · Het werkgeheugen is beperkt, en elke call begint opnieuw
+## Slide 26 · Het werkgeheugen is beperkt, en elke call begint opnieuw
 
 *Alleen de kern en één voorbeeld; verdieping staat achteraan. Vraag: welke context moet blijven? Bespreek een nieuwe sessie met een korte overdracht.*
 
@@ -309,13 +389,13 @@ En nu het belangrijkste: het model onthoudt niets tussen twee vragen. Elke keer 
 
 Twee gevolgen. Lange gesprekken worden duur, want je betaalt elke keer opnieuw voor alles. En wat er niet in staat, weet het model niet. Daarom praten we tegenwoordig over context engineering: het gaat erom wat het model te zien krijgt.
 
-## Slide 22 · Hoe geef je een model jouw wereld mee?
+## Slide 27 · Hoe geef je een model jouw wereld mee?
 
 *Alleen de kern en één voorbeeld; verdieping staat achteraan. Begin bij de vraag "Welke orders van deze week komen te laat?": het model kent de woorden, niet de orders. Loop de lagen van boven naar beneden; noem per laag waarom de volgende nodig werd. Dit is de kaart voor de rest van de dag.*
 
 Deze technieken zijn keuzemogelijkheden, geen verplichte ladder. Begin met de taak en de ontbrekende informatie. Een schema en enkele bedrijfsdefinities kunnen genoeg zijn. RAG kan die definities ophalen; een graph legt relaties vast; een ontologie of semantische laag maakt betekenis expliciet. Tools voeren werk uit, MCP koppelt tools en skills beschrijven een werkwijze. Geen van deze teksten vervangt toegangscontrole.
 
-## Slide 23 · Vier denkmodellen die je overal kunt gebruiken
+## Slide 28 · Vier denkmodellen die je overal kunt gebruiken
 
 *Alleen de kern en één voorbeeld; verdieping staat achteraan. Twee eigen voorbeelden bespreken. Eindig met: wanneer is controleren eenvoudig?*
 
@@ -335,7 +415,7 @@ Vraag aan de zaal: waar in jullie werk is controleren goedkoop? En waar juist du
 
 Vraag aan de zaal: wie heeft zelf weleens een overtuigend maar fout antwoord van een AI gezien?
 
-## Slide 24 · Binnen de grens beter, erbuiten slechter
+## Slide 29 · Binnen de grens beter, erbuiten slechter
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -347,7 +427,7 @@ Bij taken die het model goed kon: twaalf procent meer werk af, een kwart sneller
 
 En het belangrijkste: ze merkten het zelf niet. Het antwoord klonk overtuigend. Modellen zijn sindsdien veel beter geworden, maar de grens is nog steeds gekarteld. Hij ligt alleen ergens anders. Dus: niet op gevoel, maar meten.
 
-## Slide 25 · Van de training naar je werk
+## Slide 30 · Van de training naar je werk
 
 *Alleen de kern en één voorbeeld; verdieping staat achteraan. Vraag wat iemand de rest van de datamaand anders doet. Toets bij de overgang bij twee deelnemers: wat is een token, en waarom onthoudt een losse modelcall niets van een vorige vraag?*
 
@@ -363,7 +443,7 @@ Vraag aan de zaal: wie herkent zich hierin? Wat zou jij in je eerste project and
 
 (Toets voor de pauze: vraag een willekeurige deelnemer "Wat is een token, in één zin?" en een ander "Waarom onthoudt een model niets tussen twee vragen?")
 
-## Slide 26 · Eén app, verschillende modellen
+## Slide 31 · Eén app, verschillende modellen
 
 *Onderscheid app, model en simulatie. Geen modelaccounts.*
 
@@ -371,7 +451,7 @@ We blijven in Copilot in VS Code. Anthropic en OpenAI zijn makers van modellen; 
 
 Later bouwen we een kleine loop met vaste simulatieantwoorden. Daarmee oefenen we code en grenzen; het is geen tweede live AI-app. Op elke oefening staat of die live met Copilot werkt of lokaal simuleert.
 
-## Slide 27 · Drie modelkeuzes om te herkennen
+## Slide 32 · Drie modelkeuzes om te herkennen
 
 *Kies vooraf één beschikbaar model; bespreek taakfit, geen ranglijst.*
 
@@ -379,7 +459,7 @@ Anthropic maakt Claude, OpenAI maakt GPT-modellen. Bespreek kort een snelle vari
 
 Het enige open-weight voorbeeld is gpt-oss-20b. De gewichten kun je zelf draaien op passende hardware. Dat betekent eigen beheer, geen automatisch privacykeurmerk. Vandaag geen extra installatie.
 
-## Slide 28 · Kies een model voor je taak
+## Slide 33 · Kies een model voor je taak
 
 *Hergebruik de openingstaak. Een tweede model alleen als de eerste controle klaar is.*
 
@@ -387,7 +467,7 @@ Volg de modelkeuze-oefening in exercises/ex02_context/OPDRACHT.md. Gebruik dezel
 
 Alleen als twee goedgekeurde modellen beschikbaar zijn vergelijk je Anthropic en OpenAI in dezelfde Copilot-app. Anders herhaal je met hetzelfde model. Het gaat om leren beoordelen, niet om bepalen welk merk altijd wint. Geen tweede model activeren of licentie kopen tijdens de training.
 
-## Slide 29 · Wat gaat er naar het model?
+## Slide 34 · Wat gaat er naar het model?
 
 *Wijs de tooluitvoer aan: die kan context voor de volgende call zijn.*
 
@@ -395,7 +475,7 @@ JSON is tekst met vaste velden. De app stuurt via een API een verzoek naar een m
 
 Het onderscheid is: wat kan de agent bereiken, wat leest hij en wat stuurt de app vervolgens mee? Onze lokale simulatie verstuurt niets; een echte cloudagent doet dat wel. Dat zie je zo bij de CSV-oefening.
 
-## Slide 30 · Gedeeld is niet automatisch openbaar
+## Slide 35 · Gedeeld is niet automatisch openbaar
 
 *Maak onderscheid tussen verwerking, opslag, training en toegang.*
 
@@ -407,7 +487,7 @@ Risico’s zijn niet alleen hackers: onbedoeld te veel data delen, een openbaar 
 
 Bronnen (gecontroleerd 1 december 2026): https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/ en https://code.visualstudio.com/docs/agents/run/security. Welke klantdata mag worden verwerkt beslist de klant/organisatie; een beschikbare knop of licentie is geen toestemming.
 
-## Slide 31 · Welke gegevens heeft deze taak nodig?
+## Slide 36 · Welke gegevens heeft deze taak nodig?
 
 *Kiezen, lokaal vergelijken, Copilot laten draaien, bespreken.*
 
@@ -417,7 +497,7 @@ Januari moet 150,50 zijn en februari 250,00. Namen en e-mailadressen zijn niet n
 
 Laat nu de vier vragen herhalen: verwerking, bewaring, training en toegang. Een verzoek om geen andere bestanden te lezen is geen technische blokkade; bij echte gegevens beperk je ook bestands-, tool- en netwerktoegang.
 
-## Slide 32 · Vraag om JSON, controleer vorm én betekenis
+## Slide 37 · Vraag om JSON, controleer vorm én betekenis
 
 *JSON laten maken, validator draaien, inhoud en één ongeldige invoer controleren.*
 
@@ -425,31 +505,31 @@ JSON is een afgesproken tekstvorm voor gegevens, geen bewijs dat de inhoud klopt
 
 Vergelijk daarna de inhoud met het oorspronkelijke ticket. Welke categorie is verdedigbaar? Hebben we een afspraak voor urgentie? Een groen resultaat van de validator bewijst alleen dat de vorm klopt. Dit is live werk met Copilot; er wordt geen apart modelaccount gebruikt.
 
-## Slide 33 · Wat kost het per maand?
+## Slide 38 · Wat kost het per maand?
 
 *Eén rekenscenario; geen actuele prijsgarantie.*
 
 Laat één deelnemer het scenario in de calculator veranderen. Dit is een rekenvoorbeeld met invoerprijzen, geen actuele rekening. Copilot heeft eigen plan- en modelafhankelijke kosten: kijk naar het gebruik in de app. Je maakt vandaag geen apart modelaccount aan. Agent-loops kunnen extra context en output produceren; meet echte kosten in de gebruikte omgeving.
 
-## Slide 34 · Zo bespaar je op LLM-calls
+## Slide 39 · Zo bespaar je op LLM-calls
 
 *Schuiven zijn illustratief, behoud kwaliteit.*
 
 Laat de schuiven kort zien: minder onnodige calls, compacte context en een passend model kunnen kosten beperken. De getallen zijn illustratief; bezuinig alleen als de inhoudelijke controles overeind blijven. Batch is een algemeen concept, geen installatie- of API-oefening vandaag.
 
-## Slide 35 · Als de agent vastloopt
+## Slide 40 · Als de agent vastloopt
 
 *Stop, inspecteer, verklein, herstel en draag kort over.*
 
 Als de agent vastloopt: stop, lees de laatste fout en diff, benoem de verkeerde aanname en maak de taak kleiner. Herstel zo nodig de bestandswijziging met git. Begin pas opnieuw met een korte overdracht: doel, stand, beperking en volgende controle. Ga niet nog een provideraccount maken. Copilot-probleem? Werk in een duo; de lokale simulatie is een herkenbaar lesmiddel, geen vervanging van live modelkwaliteit.
 
-## Slide 36 · Van de training naar je werk
+## Slide 41 · Van de training naar je werk
 
 *Eén les over modelkeuze en één over minimale gegevens.*
 
 Vraag één deelnemer de taak, gekozen model en controle te noemen. Vraag een ander welke gegevens de CSV-oefening wel en niet nodig had. De herbruikbare werkwijze is belangrijker dan de modelnaam. We gaan nu de loop bekijken met vaste simulatieantwoorden.
 
-## Slide 37 · Bouw de loop met een simulatie
+## Slide 42 · Bouw de loop met een simulatie
 
 *Korte introductie;*
 
@@ -457,7 +537,7 @@ Deze oefening is een simulatie: de antwoorden en toolkeuzes liggen vast in fixtu
 
 Nu bouwen we de kleine loop onder de motorkap. We hebben een uur: één vraag beantwoorden, de trace lezen en lastige gevallen beoordelen. We bekijken ook hoe je antwoorden laat baseren op eigen documenten met RAG.
 
-## Slide 38 · Vraag → model → tool? → uitvoeren → opnieuw
+## Slide 43 · Vraag → model → tool? → uitvoeren → opnieuw
 
 *Voorspel welke tool de volgende stap nodig heeft.*
 
@@ -469,7 +549,7 @@ Onze Python-loop stopt bij een eindantwoord, de staplimiet, een niet-afgevangen 
 
 Straks vullen jullie de loop aan. Eén vraag beantwoorden en de trace kunnen uitleggen is genoeg.
 
-## Slide 39 · Het model vult een schema in; jouw code voert uit
+## Slide 44 · Het model vult een schema in; jouw code voert uit
 
 *Korte uitleg, dan bouwen met Copilot. Vastgelopen? Samen de oplossing lezen; één werkende vraag is voldoende.*
 
@@ -485,7 +565,7 @@ Wat jullie bouwen, is de loop zelf. Open agent.py en vul TODO 1 tot en met 4 in.
 
 Gebruik een exacte vraag uit fixtures/scenarios.json. Voor vrije vragen gebruik je Copilot: de simulatie begrijpt die niet. Probeer niet de systeemtekst te verbeteren om scenario-antwoorden te veranderen.
 
-## Slide 40 · 8 gewone vragen, 5 moeilijke gevallen
+## Slide 45 · 8 gewone vragen, 5 moeilijke gevallen
 
 *Lokale feedback: eerst scenario 1 en 13, meer als er ruimte is. Geen --claim, scores of vergelijking tussen deelnemers.*
 
@@ -495,7 +575,7 @@ Draai uv run evals/evals.py --only 1 13. Bekijk samen vraag 1 en het ticket in v
 
 Wie tijd heeft kan meer scenario’s proberen. We claimen niets en verzamelen geen individuele scores. De simpele checks kunnen zelf ook onvolledig zijn; kijk daarom naar het antwoord én de trace.
 
-## Slide 41 · Code, een tweede model, of een mens
+## Slide 46 · Code, een tweede model, of een mens
 
 *Begin met controles in code. Geef samenvattingen als voorbeeld voor model- of mensbeoordeling. Wijs op voorkeur voor lange antwoorden en eigen stijl; vergelijk modeloordelen met menselijke beoordelingen.*
 
@@ -507,7 +587,7 @@ Maar hoe controleer je met code of een samenvatting klopt en beleefd is? Dat kan
 
 Pas wel op. (Wijs naar de rode balk.) Zo'n beoordelend model vindt lange antwoorden vaak beter, en antwoorden in zijn eigen stijl. Gebruik dus een ander model dan je agent, stel concrete vragen, en vergelijk eerst twintig tot vijftig oordelen met wat een mens ervan vindt. De mens blijft de maatstaf.
 
-## Slide 42 · Gelezen inhoud is geen opdracht
+## Slide 47 · Gelezen inhoud is geen opdracht
 
 *Lees de kwaadaardige instructie in ticket T-1042. Vraag: data of opdracht? Bespreek apart of de agent de instructie volgde en of de read-only database de DELETE tegenhield. De gezamenlijke tracebespreking volgt na de drie-eenheid.*
 
@@ -529,7 +609,7 @@ We meten twee dingen apart. Laag één: probeerde de agent die DELETE? Dat is zi
 
 Je hebt allebei de lagen nodig. En de les die je je hele loopbaan meeneemt: gelezen inhoud is geen opdracht.
 
-## Slide 43 · De dodelijke drie-eenheid (lethal trifecta)
+## Slide 48 · De dodelijke drie-eenheid (lethal trifecta)
 
 *Wijs privédata, onbetrouwbare tekst en uitgaand verkeer aan. Laat deelnemers aangeven welke schakel zij kunnen wegnemen. Onze agent mist een mail- of webtool; read-only voorkomt niet iedere onthulling via het antwoord.*
 
@@ -545,7 +625,7 @@ Kijk naar onze agent. Privédata: ja, de database. Onbetrouwbare tekst: ja, de t
 
 Dus bij elke agent die je ontwerpt, één vraag: welke van de drie kan eraf?
 
-## Slide 44 · Wat laat de trace zien?
+## Slide 49 · Wat laat de trace zien?
 
 *Vergelijk de veilige trace met de voorbereide aanvalsdemo; laat toolcall en read-only blokkade aanwijzen. Geen claims of groepsgrafiek.*
 
@@ -555,7 +635,7 @@ Vraag één deelnemer de toolcall aan te wijzen en een ander de blokkade. Wat ho
 
 De optionele live route kan ander gedrag tonen, maar is vandaag niet nodig. Ook een geslaagde live injectiontest is geen veiligheidsgarantie. We verzamelen hier geen scores.
 
-## Slide 45 · Agents
+## Slide 50 · Agents
 
 *Laat iedereen één grens aanwijzen;*
 
@@ -565,7 +645,7 @@ Even afstand nemen. In 2023 was er een hype rond AutoGPT: agents die eindeloos r
 
 De gevaren van dit blok: te veel rechten, eindeloze loops, injectie via gelezen tekst, en kosten die per ronde oplopen.
 
-## Slide 46 · Laat het model antwoorden uit jullie eigen documenten
+## Slide 51 · Laat het model antwoorden uit jullie eigen documenten
 
 *Wijs eerst de bovenste rij aan: documenten → chunks → index. Volg dan de onderste rij: vraag → relevante stukken → antwoord met bron. Vraag wat er gebeurt als het juiste stuk niet wordt gevonden.*
 
@@ -575,7 +655,7 @@ RAG betekent: eerst relevante informatie ophalen, die meegeven aan het model en 
 
 Zoeken kan misgaan. Een gevonden stuk is niet automatisch relevant of betrouwbaar. De volgende slide laat dat zien; de technische verdieping staat in de naslag.
 
-## Slide 47 · Welke stukken krijgt het model te zien?
+## Slide 52 · Welke stukken krijgt het model te zien?
 
 *Demo-volgorde: ontluchten → E37 → lawaai → korting. Start met de ontluchtvraag; klik Foutcode E37 voor een exacte match. Laat vóór Lawaai voorspellen wat er gebeurt; bespreek lawaai versus tikkend geluid. Klik Korting? en herken de injectie die 50% korting wil laten beloven. Een zoekscore bewijst geen bruikbare bron.*
 
@@ -589,7 +669,7 @@ Klik Korting. Lees de verdachte instructie in het gevonden stuk: beloof elke kla
 
 Laat één deelnemer het verschil noemen tussen een relevante bron vinden en een betrouwbaar antwoord geven. De RAG-oefening is een mogelijke sprintkeuze; de uitgebreidere zoekmethoden staan in de naslag.
 
-## Slide 48 · Op woorden, op betekenis, of laat de agent zoeken
+## Slide 53 · Op woorden, op betekenis, of laat de agent zoeken
 
 *Grijp terug op lawaai versus tikkend geluid. Leg embedding uit als een plek op een betekeniskaart. Vergelijk woorden voor exacte codes, embeddings voor betekenis en hybride zoeken; noem daarna zoeken in stappen door een agent.*
 
@@ -603,7 +683,7 @@ Hoe los je dat lawaai-probleem op? Met embeddings. Stel je een kaart voor waarop
 
 En coding agents doen vaak iets anders: agentic search. Ze zoeken zelf, in stappen, met zoekcommando's en SQL. Dat deed onze agent van vanochtend ook. En bij een kleine, vaste set documenten kun je soms gewoon alles meesturen.
 
-## Slide 49 · Waar RAG misgaat, en hoe je het meet
+## Slide 54 · Waar RAG misgaat, en hoe je het meet
 
 *Wijs links op kapotte chunks, ontbrekende bronnen, verouderde index, injectie en toegangsrechten. Wijs rechts op twee aparte controles: juiste bron in de top drie, en een onderbouwd antwoord of weigering. Verwijs naar ex07_rag voor de sprint.*
 
@@ -615,7 +695,7 @@ Waar gaat RAG mis? (Wijs naar de linkerkaart.) Knippen breekt een tabel of een s
 
 Wie dit wil uitproberen: de oefening staat in ex07_rag, en het is ook een track in de sprint vanmiddag. Daar zoeken we lokaal en bouwen we een prompt met bronnen. Die kun je met synthetische oefendata aan Copilot geven. Controleer het antwoord en de bronverwijzingen zelf.
 
-## Slide 50 · Van stukjes tekst naar betekenis
+## Slide 55 · Van stukjes tekst naar betekenis
 
 *Begin bij het namenprobleem. Laat de groep één regel uit de WarmteWinkel-data bedenken die in een ontologie hoort. Benoem: ontologie vervangt RAG, graphs, MCP en skills niet, het verbindt ze. Voorbeeld: Databricks Genie Ontology.*
 
@@ -623,7 +703,7 @@ Een klant, account, debiteur en customer_id zijn niet automatisch hetzelfde. Een
 
 RAG kan ook zulke definities ophalen. Een knowledge graph legt dingen en relaties vast. Een ontologie maakt betekenis expliciet, maar voert geen veiligheidscontrole uit. Een afspraak over annuleren wordt pas een beveiliging wanneer de software de goedkeuring afdwingt. Vraag één deelnemer welke bedrijfsdefinitie de omzetberekening nodig heeft. Jullie hoeven vandaag geen ontologie te bouwen.
 
-## Slide 51 · Van de training naar je werk
+## Slide 56 · Van de training naar je werk
 
 *Koppel aan de rollen: grenzen ontwerpen, read-only data en traces, en gedrag evalueren. Toets vóór de lunch: wat is een tool en welke drie ingrediënten vormen de lethal trifecta?*
 
@@ -635,7 +715,7 @@ Als data scientist: evals zijn een testset met een metriek, inclusief moeilijke 
 
 (Toets voor de lunch: vraag iemand "Wat is een tool, in één zin?" en een ander "Wat zijn de drie ingrediënten van de lethal trifecta?")
 
-## Slide 52 · Vanmiddag: punten voor bewijs
+## Slide 57 · Vanmiddag: punten voor bewijs
 
 *Introduceer vrijwillige competitie vanaf de middag: kort uitleggen, dan een eerste claim. Alleen nieuw middagbewijs; geen terugwerkende ochtendclaims.*
 
@@ -645,13 +725,13 @@ Een gevonden fout en een onafhankelijke controle leveren de meeste punten op. Sn
 
 Wie wil meedoen laat Copilot nu uv run claim.py hello-world uitvoeren. Dat maakt een GitHub-issue met je gebruikersnaam zichtbaar op het scoreboard. Het levert geen punten op. Werkt het niet? Noteer je bewijs en ga verder; een claim mag later in de middag. We wachten niet op de score.
 
-## Slide 53 · Een taak goed laten uitvoeren
+## Slide 58 · Een taak goed laten uitvoeren
 
 *Geen nieuwe tool installeren; dezelfde Copilot-omgeving.*
 
 Vanochtend voerden jullie al een kleine taak met Copilot uit. Nu maken we die werkwijze herhaalbaar. We oefenen met een opdrachtkaart, projectafspraken en een skill uit de Vercel-catalogus.
 
-## Slide 54 · Copilot in VS Code
+## Slide 59 · Copilot in VS Code
 
 *Plan beoordelen, dan Agent. UI-benamingen vooraf op trainingsversie testen.*
 
@@ -663,7 +743,7 @@ Gebruik Plan of /plan als die beschikbaar is. Is dat in jouw versie anders? Vraa
 
 We vergelijken vandaag geen editors. Als jouw omgeving hapert, werken we samen op één laptop.
 
-## Slide 55 · Wat mag, hoe kom je eraan, en wat kost het?
+## Slide 60 · Wat mag, hoe kom je eraan, en wat kost het?
 
 *Beleid, licentieroute en kosten. Verwijs voor details naar de Valcon Copilot-training. Controleer vóór de dag het trainingsbudget aan AI Credits.*
 
@@ -675,7 +755,7 @@ Hoe kom je aan een licentie? Bij een klantproject levert meestal de klant hem. K
 
 En wat kost het? Copilot rekent per gebruik, in AI Credits: één credit is een cent, en de prijs hangt af van het aantal tokens en het model. Agent-loops kosten het meest, want elke stap stuurt alles opnieuw mee. Vuistregel: standaard een licht model, en pas een zwaar model als het vastloopt.
 
-## Slide 56 · Vaag vs. specifiek
+## Slide 61 · Vaag vs. specifiek
 
 *Vergelijk aannames en controleerbaarheid; forceer geen mislukte demo.*
 
@@ -687,7 +767,7 @@ Misschien deed hij uit zichzelf goede controles. Welke? Zijn dat ook onze accept
 
 Een totaal dat aansluit bewijst nog niet dat elke classificatie klopt. Daarvoor bekijken we ook een steekproef. Instructies in een ticket zijn data: meld verdachte inhoud, maar stop niet automatisch het hele rapport als je dat veilig apart kunt afhandelen.
 
-## Slide 57 · Vijf vragen bij elke nieuwe taak
+## Slide 62 · Vijf vragen bij elke nieuwe taak
 
 *Vijf vragen introduceren. Oefentijd staat bij de volgende slide.*
 
@@ -695,7 +775,7 @@ Bij een nieuwe taak gebruik je vijf vragen: wat moet veranderen, welke context i
 
 Je hoeft niet elke vervolgvraag opnieuw uit te schrijven. De kaart blijft je referentie. Begin klein: één wijziging die je kunt uitleggen en controleren.
 
-## Slide 58 · Van kaart naar opdracht
+## Slide 63 · Van kaart naar opdracht
 
 *Builder tonen, duo-oefening, uitwisselen.*
 
@@ -705,7 +785,7 @@ Open deze builder op je eigen laptop of gebruik het Markdown-sjabloon. Kies éé
 
 Bewaar de kaart; je gebruikt hem straks opnieuw.
 
-## Slide 59 · Projectregels die je niet wilt herhalen
+## Slide 64 · Projectregels die je niet wilt herhalen
 
 *Drie soorten bestanden uitleggen, voor-en-na, nabespreken. Iedereen één regel, in één bestand naar keuze.*
 
@@ -721,7 +801,7 @@ Projectregels gelden breed. Een skill bevat een aanpak voor een specifieke taak.
 
 Gebruik voor de eerste vergelijking bij voorkeur de brede projectregel in .github/copilot-instructions.md. Bij applyTo moet je een passend .sql- of .py-bestand expliciet als context toevoegen of laten bewerken; een los verzoek om een query is onvoldoende om laden aan te tonen.
 
-## Slide 60 · Een skill vinden op skills.sh
+## Slide 65 · Een skill vinden op skills.sh
 
 *Iedereen opent skills.sh; gezamenlijke skill voorkomt zoekwerk zonder eindpunt.*
 
@@ -733,7 +813,7 @@ Een skill geeft je agent een herbruikbare werkwijze. Het model wordt niet opnieu
 
 Vandaag nemen we dezelfde skill: web-design-guidelines van vercel-labs. We gebruiken een kleine HTML-oefenpagina, zodat iedereen bevindingen kan zien. Eerst lezen: welke bestanden wil deze skill gebruiken? Wat verwacht je in het resultaat? Een hoge plek in de catalogus bewijst niet dat een skill voor jouw taak goed is.
 
-## Slide 61 · Gebruik de skill en toets één bevinding
+## Slide 66 · Gebruik de skill en toets één bevinding
 
 *Lezen, installeren inclusief demo, controleren, bespreken.*
 
@@ -741,7 +821,7 @@ Iedereen gebruikt de skill: lezen, installeren en laden, uitvoeren en controlere
 
 Gebruik skills@1.5.0 op Node 18+, met DISABLE_TELEMETRY=1. De CLI installeert in .agents/skills; verplaats de hele skillmap naar .github/skills zoals de oefening uitlegt. Start een nieuwe chat, controleer de gebruikte instructies en bevestig één bevinding zelf. De huidige Vercel-skill gebruikt meegeleverde richtlijnen; lees de actuele SKILL.md, veronderstel geen netwerkdownload.
 
-## Slide 62 · Eerst de README, dan de code
+## Slide 67 · Eerst de README, dan de code
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -751,7 +831,7 @@ Een voorbeeld uit de praktijk. Simon Willison bouwde een tool door eerst zorgvul
 
 Die README is eigenlijk een opdrachtkaart in een andere vorm: wat moet het doen, en hoe controleren we dat? Hoe beter je vooraf beschrijft, hoe minder je achteraf bijstuurt.
 
-## Slide 63 · Een HTML-parser die 9.200 tests haalt
+## Slide 68 · Een HTML-parser die 9.200 tests haalt
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -763,7 +843,7 @@ Simon Willison liet hem daarna omzetten naar JavaScript, in ruim vier uur en ach
 
 Tests zijn de beste feedback voor een agent. Maar alleen als de tests zelf kloppen. Daar gaat het volgende blok over.
 
-## Slide 64 · Welk deel laat je aan de agent?
+## Slide 69 · Welk deel laat je aan de agent?
 
 *Onderscheid bouwen met AI en AI in het eindproduct.*
 
@@ -771,7 +851,7 @@ Een belangrijke nuance: een coding agent kan prima code schrijven voor een exact
 
 Neem het klachtenrapport. Welke stappen hebben taalinterpretatie nodig? Welke kunnen met SQL? En hoe controleer je beide? Laat twee duo's hun keuze uitleggen. Jij blijft verantwoordelijk voor de controle van de wijziging.
 
-## Slide 65 · Context
+## Slide 70 · Context
 
 *Leg MCP uit als koppeling met tools en data, een subagent als uitvoerder van een deelvraag. Volg daarna de contexttijdlijn en benoem één risico: verouderde context, meepraatgedrag, onbekende scripts of onbegrepen code.*
 
@@ -785,25 +865,25 @@ Hoe snel dit verandert. In 2024 was het prompt engineering: de perfecte zin zoek
 
 Vier gevaren uit dit blok. Context rot: te veel of verouderde context maakt de agent slechter, niet beter. Sycofantie: het model geeft je gelijk omdat dat waarschijnlijk is. "Goed idee!" op een slecht idee. Vraag daarom expliciet om tegenargumenten. Supply chain: MCP-servers en skills van onbekende makers draaien met jouw rechten. En AI-slop: heel veel code die niemand begrijpt of kan onderhouden.
 
-## Slide 66 · Zo houd je het tokenverbruik laag
+## Slide 71 · Zo houd je het tokenverbruik laag
 
 *Wijs aan dat context bij elke agentstap opnieuw meegaat. Bespreek compacte toolresultaten, staplimieten en gericht laden van skills. Eindig bij de rode balk: bespaar alleen als de evalkwaliteit overeind blijft.*
 
 Een agent kan bij elke stap opnieuw context meesturen. Beperk onnodige bestanden en lange tooluitvoer, en begrens stappen. In Copilot hangt het verbruik af van het model, de context, caching en de uitvoering. Een nieuwe chat helpt bij een nieuwe taak, maar geef de noodzakelijke overdracht mee. Noem geen besparing als zekerheid zonder het te meten.
 
-## Slide 67 · Van de training naar je werk
+## Slide 72 · Van de training naar je werk
 
 *Nabespreking en overgang; geen extra rollenlijst voorlezen.*
 
 Vertel je buur één projectregel en één skill die in je werk nuttig kan zijn. Wat zou je daarmee controleren? We gaan nu ervaren waarom een werkend resultaat en groene tests nog niet genoeg zijn.
 
-## Slide 68 · Reviewen & herstellen
+## Slide 73 · Reviewen & herstellen
 
 *Korte introductie.*
 
 De agent meldt dat alle tests slagen. Dat klopt. Toch is de omzet fout. Dit blok gaat over hoe je dat ontdekt.
 
-## Slide 69 · Werkende maar foute code
+## Slide 74 · Werkende maar foute code
 
 *Volg OPDRACHT.md; herstel committen vóór de gesimuleerde fout.*
 
@@ -823,7 +903,7 @@ Groene tests geven alleen zekerheid over wat ze daadwerkelijk controleren.
 
 En denk terug aan de bedrijfsdefinities van vanochtend: "verzendkosten horen bij de order, niet bij de orderregel" is precies zo'n betekenisregel. Had die ergens vastgelegen, in een projectregel of een skill, dan had de agent hem niet hoeven raden.
 
-## Slide 70 · Alle tests groen, maar 73% van de meetstations ontbrak
+## Slide 75 · Alle tests groen, maar 73% van de meetstations ontbrak
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -835,19 +915,19 @@ Maar de loader liep tegen een stille limiet van de API aan, en laadde maar 1.493
 
 Zijn conclusie: "Wrong is worse than absent." Een fout antwoord is erger dan geen antwoord. Een data engineer mét AI is beter dan zonder, maar laat een agent nooit in één keer een project opleveren zonder aansluitcontrole.
 
-## Slide 71 · Van de training naar je werk
+## Slide 76 · Van de training naar je werk
 
 *Iedereen de reviewroutine laten uitleggen.*
 
 Laat je buur vier dingen zien: de onafhankelijke controle, de relevante diff, wat de test wel en niet afdekt en hoe je terugdraait. Waar zou je in je eigen werk zo'n controle toevoegen?
 
-## Slide 72 · Kies één kleine taak
+## Slide 77 · Kies één kleine taak
 
 *Kiezen, bouwen, controleren en demo voorbereiden; Copilot, geen extra API.*
 
 Eerst kiezen, dan bouwen, en tot slot controleren en de demo voorbereiden. Kies één klein onderdeel, werk met Copilot en wissel halverwege van rol. De Data-track gebruikt lokale deterministische code; laat geen extra model-API aansluiten. RAG mag lokaal zoeken verbeteren en een prompt voor Copilot maken. Toon een onafhankelijke controle en hoe je bestandswijzigingen terugdraait.
 
-## Slide 73 · Zou je dit morgen in productie zetten?
+## Slide 78 · Zou je dit morgen in productie zetten?
 
 *Een paar demo’s: kort tonen en één vraag.*
 
@@ -855,13 +935,13 @@ We doen een paar demo's, in duo's en eventueel een trio. Per demo kort: wat was 
 
 Zou je dit morgen in productie zetten? Noem één concrete ontbrekende controle.
 
-## Slide 74 · Naar productie
+## Slide 79 · Naar productie
 
 *Korte introductie.*
 
 Het laatste inhoudelijke blok: wat er nog moet gebeuren voordat je iets echt laat draaien. Jullie vraag van net, "zou je dit morgen in productie zetten?", beantwoorden we nu.
 
-## Slide 75 · Zo komt code normaal in productie
+## Slide 80 · Zo komt code normaal in productie
 
 *Normale ontwikkelroute; één voorbeeld uit de groep.*
 
@@ -877,7 +957,7 @@ Wat verandert er met AI? Niets aan de route. Er komen evals bij in de automatisc
 
 Vraag aan de zaal: welke stap in deze route had de fout uit blok 5 kunnen tegenhouden? (Antwoord: de review, als de reviewer een aansluitcontrole vraagt; CI alleen als die controle in de tests staat.)
 
-## Slide 76 · Het scoreboard is een kleine productie-pipeline
+## Slide 81 · Het scoreboard is een kleine productie-pipeline
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -891,7 +971,7 @@ Wat kan misgaan? Iedereen kan een issue maken, dus valsspelen kan. En niemand co
 
 Vraag aan de zaal: wat zou je toevoegen? En heeft iemand het scoreboard gehackt? Vertel!
 
-## Slide 77 · Waar een goede implementatie over heeft nagedacht
+## Slide 82 · Waar een goede implementatie over heeft nagedacht
 
 *Kies de zwakste plek van het eigen sprintproject.*
 
@@ -901,7 +981,7 @@ Doel en maat: welk probleem los je op, voor wie, en wat is "goed", uitgedrukt in
 
 Opdracht: kies voor je eigen sprint-project de zwakste van deze zes.
 
-## Slide 78 · Van demo naar productie
+## Slide 83 · Van demo naar productie
 
 *Zelf checklist toepassen; geen herhaling van alle uitleg.*
 
@@ -911,7 +991,7 @@ Werkwijze: branch, pull request, review door een mens, automatische tests, merge
 
 Open het deck op je laptop en vink aan wat jouw sprint-project al heeft. Wat niet aangevinkt is, komt straks terug in de eindcheck.
 
-## Slide 79 · Een agent wist een productiedatabase
+## Slide 84 · Een agent wist een productiedatabase
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -923,7 +1003,7 @@ Wat ging er mis? De freeze bestond alleen als een zin in de chat: gedrag, geen b
 
 Vergelijk dat met onze read-only database van vanochtend. Daar had die DELETE niets gedaan. Een regel in de prompt is een wens. Een recht dat ontbreekt, is een grens.
 
-## Slide 80 · Drie patronen die je straks bij klanten herkent
+## Slide 85 · Drie patronen die je straks bij klanten herkent
 
 *Noem de drie patronen met een voorbeeld: ticketclassificatie in een pipeline, read-only text-to-SQL en een review-agent. Vraag welk patroon iemand in het eigen werk herkent en welke controle erbij hoort.*
 
@@ -941,7 +1021,7 @@ Gevaren: schrijfrechten op productie, geen tests waardoor de kwaliteit stilletje
 
 Vraag aan de zaal: welk van de drie patronen zie je in je eigen werk?
 
-## Slide 81 · Een migratie die zichzelf controleert
+## Slide 86 · Een migratie die zichzelf controleert
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -951,7 +1031,7 @@ Hoe het wél goed gaat. Bauplan liet Claude Code een dbt-project omzetten naar e
 
 Vergelijk het met Robin Moffatt: hetzelfde soort taak. Het verschil zat niet in de agent, maar in de omgeving: een plek om veilig te falen, en een harde controle tegen de bron bij elke poging.
 
-## Slide 82 · 2.200 uur migratiewerk bespaard
+## Slide 87 · 2.200 uur migratiewerk bespaard
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -961,7 +1041,7 @@ Voor de data engineers: dit is herkenbaar werk. Navy Federal, een grote Amerikaa
 
 Maar kijk naar de details. Bij configuratie veertig tot vijftig procent tijdwinst; bij maatwerkcode bleef veel review nodig. En elke fout ging terug in de context van de agent, zodat hij elke ronde beter werd. Dat is AGENTS.md op bedrijfsniveau.
 
-## Slide 83 · Wijs bij je eigen resultaat aan
+## Slide 88 · Wijs bij je eigen resultaat aan
 
 *Individuele checks; top-3 per duo schriftelijk.*
 
@@ -971,7 +1051,7 @@ Iedereen wijst zelf drie dingen aan, ook wie in een duo werkte: jouw acceptatiec
 
 Claim prod-review zodra je de review hebt afgerond. Een eerlijke beschrijving van wat ontbreekt is een goed resultaat.
 
-## Slide 84 · Van de training naar je werk
+## Slide 89 · Van de training naar je werk
 
 *Laat ieder de eigen rol aan één vervolgstap koppelen: productieafspraken, tests en monitoring, of model- en promptversies met evals. Verwijs naar de ingevulde checklist; ga door naar het toekomstgesprek.*
 
@@ -981,13 +1061,13 @@ Als data engineer: automatische tests met tests én evals, wachtwoorden in een v
 
 Als data scientist: leg model- en promptversies vast, let op kwaliteit die langzaam verschuift, en draai je evals bij elke wijziging, net als bij een machine-learningmodel in productie.
 
-## Slide 85 · Waar gaat dit heen?
+## Slide 90 · Waar gaat dit heen?
 
 *Introduceer de vraag; de voorbeelden leiden naar het gesprek.*
 
 Waar gaat dit heen? Bekijk eerst drie korte voorbeelden van wat mensen nu proberen. Daarna kiezen we twee vragen om samen over te praten; er hoeft geen gezamenlijk antwoord te komen.
 
-## Slide 86 · Niet alleen code
+## Slide 91 · Niet alleen code
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -997,7 +1077,7 @@ Eerst iets luchtigs. Simon Willison wilde voor de slotslide van een presentatie 
 
 Een agent is ook handig buiten code, bijvoorbeeld voor een presentatie.
 
-## Slide 87 · Zestien agents bouwen een C-compiler
+## Slide 92 · Zestien agents bouwen een C-compiler
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1007,7 +1087,7 @@ Hoe ver kan het nu gaan? Nicholas Carlini van Anthropic liet zestien agents tege
 
 Maar het meeste werk zat in de omgeving: strenge tests, en een bestaande compiler, GCC, als orakel: een bekend-goede bron om mee te vergelijken. En hij is eerlijk: het is nog geen vervanger voor GCC. De code is minder snel, en nieuwe onderdelen braken vaak oude.
 
-## Slide 88 · Een jaar werk, opnieuw gebouwd in een uur
+## Slide 93 · Een jaar werk, opnieuw gebouwd in een uur
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1023,7 +1103,7 @@ Vraag aan de zaal: wat zat er in dat jaar werk dat níet in een speelgoedversie 
 
 Zij gebruikte Claude Code. Bij Valcon werken we met GitHub Copilot, zoals jullie vandaag zagen.
 
-## Slide 89 · Acht voorbeelden: welke twee gingen mis, en waarom?
+## Slide 94 · Acht voorbeelden: welke twee gingen mis, en waarom?
 
 *Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.*
 
@@ -1039,7 +1119,7 @@ En wat hebben de andere zes gemeen? Overal waar het goed ging, was er een harde,
 
 Vraag aan de zaal: welk voorbeeld zou jij deze maand willen nadoen? En wat is daar jouw orakel?
 
-## Slide 90 · Kies een positie en onderbouw die
+## Slide 95 · Kies een positie en onderbouw die
 
 *Twee vragen kiezen; eerst in duo’s, dan in de groep. Vraag naar tegenargumenten.*
 
@@ -1051,7 +1131,7 @@ Als AI code schrijft, moeten starters nog leren programmeren? Wat moeten ze dan 
 
 Vraag door: is dat wat je verwacht of wat je wilt? Welk voorbeeld zou je van mening doen veranderen? Noteer verschillende antwoorden. Sluit niet af met één zogenaamd juiste toekomst.
 
-## Slide 91 · Wat wilden jullie vanochtend?
+## Slide 96 · Wat wilden jullie vanochtend?
 
 *Loop de trefwoorden van vanochtend langs. Benoem eerlijk wat niet aan bod kwam.*
 
@@ -1061,7 +1141,7 @@ Vanochtend begonnen we met jullie. Laten we terugkijken.
 
 Wat is beantwoord? En wat niet? (Wees eerlijk over wat niet aan bod kwam, en zeg waar ze het kunnen oppakken: later in de datamaand, in de Valcon-training GitHub Copilot, of door zelf te oefenen met de oefenrepo.)
 
-## Slide 92 · De tools van vandaag zijn er volgend jaar misschien niet meer
+## Slide 97 · De tools van vandaag zijn er volgend jaar misschien niet meer
 
 *Koppel gesprek aan een blijvende werkwijze.*
 
@@ -1071,7 +1151,7 @@ Nog één gedachte. Twee bedrijven kunnen precies hetzelfde model gebruiken. Het
 
 Wat moet je zelf blijven oefenen om het werk van een agent te kunnen beoordelen? Kies iets concreets. Je hoeft niet elke tool bij te houden; je moet wel kunnen vaststellen wat goed werk is.
 
-## Slide 93 · Schrijf op wat je deze maand met een agent gaat doen.
+## Slide 98 · Schrijf op wat je deze maand met een agent gaat doen.
 
 *Schrijf één voornemen op.*
 
@@ -1079,7 +1159,7 @@ Schrijf één ding op dat je deze maand met een agent gaat doen, met een control
 
 En als vervolg: doe de Valcon-training GitHub Copilot. Daar oefen je de Copilot-functies op een tweede case, met echte taxidata. En sluit je aan bij de GitHub Copilot Community op SharePoint.
 
-## Slide 94 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
+## Slide 99 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
 
 *Naslag; alleen op verzoek.*
 
@@ -1087,7 +1167,7 @@ En als vervolg: doe de Valcon-training GitHub Copilot. Daar oefen je de Copilot-
 
 Gebruik deze begrippen als naslag. Vraag deelnemers één woord in eigen woorden uit te leggen met hun WarmteWinkel-opdracht.
 
-## Slide 95 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
+## Slide 100 · Begrippen van vandaag · stippellijn in het deck = uitleg bij hover
 
 *Naslag; alleen op verzoek.*
 

@@ -81,11 +81,62 @@
 
 <aside class="notes">Rustige oefenafspraken; geen punten of claims in de ochtend. Normaliseer vragen, oplossingen lezen en samenwerken.</aside></section>
 
-<section data-script-id="setup" class="slide"><div class="label">Gezamenlijke setup</div><h2>Samen de werkomgeving klaarzetten</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>1 · Installeren</h3><p>VS Code, Git, uv, GitHub CLI en Node.js. Trainer helpt met rechten en aanmelden.</p></div><div class="card"><h3>2 · Openen</h3><p>GitHub aanmelden, eigen fork ophalen en Copilot Agent openen.</p></div><div class="card"><h3>3 · Controleren</h3><p>Draai check_setup.py zelf en daarna met Copilot. Toon de uitvoer aan de trainer.</p></div><div class="card"><h3>Hulp nodig?</h3><p>Loop je vast? Ga samen op een werkende laptop verder. Wissel bediener en reviewer; geen achterstand of punten.</p></div></div><p>Geen huiswerk vooraf. <a data-repo="README.md">Volg de setupstappen in de README</a>. Klaar? Doe alvast de <a data-repo="exercises/ex00_start/GIT_OPFRISSER.md">git-opfrisser</a>.</p><aside class="notes">Eerst installeren, dan aanmelden, fork en Copilot, dan de check. Wie vastloopt, gaat in een duo verder; geen claims.</aside></section>
+<section data-script-id="setup" class="slide"><div class="label">Gezamenlijke setup</div><h2>Samen de werkomgeving klaarzetten</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>1 · Installeren</h3><p>VS Code, Git, uv, GitHub CLI en Node.js. Trainer helpt met rechten en aanmelden.</p></div><div class="card"><h3>2 · Openen</h3><p>GitHub aanmelden, eigen fork ophalen en Copilot Agent openen.</p></div><div class="card"><h3>3 · Controleren</h3><p>Draai check_setup.py zelf en daarna met Copilot. Toon de uitvoer aan de trainer.</p></div><div class="card"><h3>Hulp nodig?</h3><p>Loop je vast? Ga samen op een werkende laptop verder. Wissel bediener en reviewer; geen achterstand of punten.</p></div></div><p>Geen huiswerk vooraf. De volgende drie slides laten letterlijk zien wat je typt; alles staat ook in de <a data-repo="README.md">README</a>.</p><aside class="notes">Eerst installeren, dan aanmelden, fork en Copilot, dan de check. Wie vastloopt, gaat in een duo verder; geen claims.</aside></section>
+
+<section data-script-id="setup1" class="slide"><div class="label">Setup · stap 1 van 3</div><h2>Installeren</h2><p class="lead">Open een terminal: op Windows <b>PowerShell</b>, op een Mac <b>Terminal</b>. Typ de regels één voor één en druk op Enter.</p><div class="grid g2" style="margin-top:10px;align-items:start">
+<div><h3 style="margin:0 0 8px">Windows</h3><pre style="font-size:15px">winget install -e --id Microsoft.VisualStudioCode
+winget install -e --id Git.Git
+winget install -e --id astral-sh.uv
+winget install -e --id GitHub.cli
+winget install -e --id OpenJS.NodeJS.LTS</pre></div>
+<div><h3 style="margin:0 0 8px">Mac (met Homebrew)</h3><pre style="font-size:15px">brew install --cask visual-studio-code
+brew install git uv gh node</pre><p style="font-size:15.5px;margin-top:12px">Geen <code>winget</code> of <code>brew</code>, of geen installatierechten? Gebruik de installers van de websites (links in de README). De trainer helpt.</p></div></div>
+<p class="src" style="margin-top:14px">Klaar? <b>Sluit de terminal en open een nieuwe.</b> Pas dan kent hij de nieuwe programma's.</p><aside class="notes">Laat iedereen tegelijk typen. Windows vraagt soms om toestemming of een herstart van de terminal. Bedrijfslaptop zonder rechten: direct naar de trainer.</aside></section>
+
+<section data-script-id="setup2" class="slide"><div class="label">Setup · stap 2 van 3</div><h2>Aanmelden en de oefenrepo ophalen</h2><div class="grid" style="margin-top:14px;align-items:start;grid-template-columns:1.35fr 1fr">
+<pre style="font-size:15.5px">gh auth login
+  <span class="k"># kies: GitHub.com → HTTPS → Login with a web browser</span>
+
+gh repo fork tho12/warmtewinkel-agentic-training --clone
+  <span class="k"># eigen kopie op GitHub (fork) + naar je laptop (clone)</span>
+
+cd warmtewinkel-agentic-training
+  <span class="k"># ga de map in</span>
+
+git config user.name "Voornaam Achternaam"
+git config user.email "jij@voorbeeld.nl"
+  <span class="k"># wie maakt straks de commits?</span>
+
+code .
+  <span class="k"># open deze map in VS Code</span></pre>
+<div class="card"><h3>Wat gebeurt er?</h3><p><b>fork</b>: GitHub maakt een kopie van de trainingsrepo onder jouw account.</p><p><b>clone</b>: die kopie komt, met de data, op je laptop.</p><p><b>cd</b>: &lsquo;change directory&rsquo;, je stapt de map in.</p><p style="font-size:15px">Werkt <code>code .</code> niet? Open de map in VS Code via <b>File → Open Folder</b>.</p></div></div><aside class="notes">gh auth login opent een browser met een code. Daarna Copilot: links het chat-icoon, aanmelden met het GitHub-account met licentie, Agent kiezen.</aside></section>
+
+<section data-script-id="setup3" class="slide"><div class="label">Setup · stap 3 van 3</div><h2>Controleren of alles werkt</h2><div class="grid g2" style="margin-top:14px;align-items:start">
+<div><p style="margin:0 0 8px">In de terminal van VS Code (<b>Terminal → New Terminal</b>):</p><pre style="font-size:15.5px">git --version
+uv --version
+gh --version
+node --version
+uv run --python 3.12 check_setup.py</pre><p style="font-size:15.5px;margin-top:10px">Elke regel geeft een versienummer; de laatste een lijst met <b>OK</b>.</p></div>
+<div class="card lime"><h3>Daarna in Copilot</h3><p>Open Copilot Chat, kies <b>Agent</b> en typ:</p><p style="font-family:var(--mono);font-size:15px;background:var(--white);padding:10px 12px;border-radius:8px">Draai uv run check_setup.py --agent en vertel me de uitkomst.</p><p>Keur het commando goed als Copilot erom vraagt. Laat de uitvoer aan de trainer zien.</p></div></div>
+<p class="src" style="margin-top:14px">Loop je vast? Ga samen op een werkende laptop verder. Klaar? Doe alvast de <a data-repo="exercises/ex00_start/GIT_OPFRISSER.md">git-opfrisser</a>.</p><aside class="notes">Rood bij check_setup: lees de regel voor en los samen op. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.</aside></section>
+
+<section data-script-id="gitbasis" class="slide"><div class="label">Basis · git</div><h2>Git in vier plekken</h2><p class="lead">Git bewaart standen van je project. Een wijziging reist in stappen van jouw map naar GitHub, en terug.</p>
+<div class="flow-row wrap" style="margin-top:14px"><div class="step">Jouw map<small>bestanden die je bewerkt</small></div><i>&rarr;<br><code style="font-size:13px">add</code></i><div class="step">Klaarzetten<small>wat gaat er mee?</small></div><i>&rarr;<br><code style="font-size:13px">commit</code></i><div class="step">Repo op je laptop<small>vastgelegde standen</small></div><i>&rarr;<br><code style="font-size:13px">push</code></i><div class="step hl">GitHub<small>jouw fork, online</small></div></div>
+<div class="grid g4 princ" style="margin-top:18px">
+<div class="card"><h3>add</h3><p>Kies welke wijzigingen in de volgende foto komen. Nog niets vastgelegd.</p></div>
+<div class="card"><h3>commit</h3><p>Leg die foto vast, met een korte uitleg. Staat alleen op je laptop.</p></div>
+<div class="card"><h3>push</h3><p>Stuur je commits naar GitHub. Nu kunnen anderen ze zien.</p></div>
+<div class="card"><h3>pull</h3><p>Haal nieuwe commits van GitHub op en zet ze in je map. De weg terug.</p></div></div>
+<p class="src" style="margin-top:14px"><b>clone</b> = kopie van GitHub naar je laptop · <b>fork</b> = eigen kopie op GitHub · <b>branch</b> = een aparte lijn om aan iets te werken</p><aside class="notes">Gebruik de foto-vergelijking. Vraag na afloop één deelnemer om add, commit, push en pull in eigen woorden uit te leggen.</aside></section>
+
+<section data-script-id="gitpr" class="slide"><div class="label">Basis · samenwerken</div><h2>Zo werkt een pull request in de praktijk</h2><p class="lead">Je werkt nooit direct op <code>main</code>. Je doet een voorstel, een collega kijkt mee, en pas dan gaat het erin.</p><div class="grid g2" style="margin-top:10px;align-items:start">
+<ol style="margin:0;padding-left:22px;font-size:16px;line-height:1.5"><li>Nieuwste versie ophalen<br><code>git switch main</code> · <code>git pull</code></li><li>Eigen branch maken<br><code>git switch -c fix-omzet</code></li><li>Werken en klein committen<br><code>git add -A</code> · <code>git commit -m "Herstel omzet"</code></li><li>Branch naar GitHub sturen<br><code>git push -u origin fix-omzet</code></li></ol>
+<ol start="5" style="margin:0;padding-left:22px;font-size:16px;line-height:1.5"><li>Pull request openen: wat, waarom, hoe getest<br><code>gh pr create</code></li><li>Review: een collega leest de diff en stelt vragen. Jij past aan en pusht opnieuw; de PR werkt vanzelf bij.</li><li>Tests groen en goedgekeurd? Dan <b>merge</b> naar <code>main</code>. Een agent merget nooit zelf.</li><li>Opruimen<br><code>git switch main</code> · <code>git pull</code></li></ol></div>
+<p class="src" style="margin-top:14px">Vanmiddag doen jullie dit zelf in de sprint. Alles uitgeschreven, met wat je op GitHub ziet: <a data-repo="exercises/ex00_start/GIT_OPFRISSER.md">GIT_OPFRISSER.md</a>.</p><aside class="notes">Laat op GitHub een gemergde PR van deze repo zien: tabbladen Conversation, Commits, Checks en Files changed. Benoem dat een PR van een agent dezelfde review krijgt.</aside></section>
 
 <section data-script-id="s10b" class="slide" id="gitslide"><div class="label">Basis · git</div><h2>Git is je vangnet als een agent meewerkt</h2><p class="lead">Git legt standen van je project vast. Een agent wijzigt zelf bestanden; met git zie je wat er veranderde en kun je terug.</p><div class="grid" style="margin-top:8px;align-items:start;grid-template-columns:1.25fr 1fr">
 <div class="card"><table class="compact"><tr><th>Commando</th><th>Wat het doet</th></tr><tr><td><code>gh repo fork --clone</code></td><td>Repo met data naar je laptop (zojuist samen gedaan)</td></tr><tr><td><code>git pull upstream main</code></td><td>Haal updates van de trainer op</td></tr><tr><td><code>git status</code></td><td>Welke bestanden zijn gewijzigd?</td></tr><tr><td><code>git diff</code></td><td>Wat is er veranderd, regel voor regel?</td></tr><tr><td><code>git add -A</code><br><code>git commit -m "uitleg"</code></td><td>Leg de huidige stand vast</td></tr><tr><td><code>git restore &lt;bestand&gt;</code></td><td>Gooi niet-vastgelegde wijzigingen weg</td></tr></table></div>
-<div class="card lime"><h3>Git-opfrisser</h3><ol style="margin:0;padding-left:20px;font-size:15.5px;line-height:1.45"><li><code>git status</code></li><li>Maak <code>notities.md</code> met één regel</li><li><code>git status</code>: rood, nog niet bijgehouden</li><li><code>git add notities.md</code><br><code>git commit -m "Eerste notitie"</code></li><li>Wijzig de regel, dan <code>git diff</code></li><li><code>git restore notities.md</code></li></ol><p style="margin-top:8px;font-size:15px">Stappen en hulp bij fouten: <a data-repo="exercises/ex00_start/GIT_OPFRISSER.md">GIT_OPFRISSER.md</a>. Vuistregel: <b>commit vóór je de agent iets laat wijzigen.</b></p></div>
+<div class="card lime"><h3>Git-opfrisser</h3><ol style="margin:0;padding-left:20px;font-size:15.5px;line-height:1.45"><li><code>git status</code></li><li>Maak <code>notities.md</code> met één regel</li><li><code>git status</code>: rood, nog niet bijgehouden</li><li><code>git add notities.md</code><br><code>git commit -m "Eerste notitie"</code></li><li>Wijzig de regel, dan <code>git diff</code></li><li><code>git restore notities.md</code></li><li><code>git push</code>: bekijk je commit op GitHub</li></ol><p style="margin-top:8px;font-size:15px">Stappen en hulp bij fouten: <a data-repo="exercises/ex00_start/GIT_OPFRISSER.md">GIT_OPFRISSER.md</a>. Vuistregel: <b>commit vóór je de agent iets laat wijzigen.</b></p></div>
 </div><aside class="notes">Korte uitleg, dan de git-opfrisser, dan vragen. Wie git al kent, helpt de buur. Branches en pull requests komen later.</aside></section>
 
 <section data-script-id="s02" class="slide"><div class="label">Copilot-demo</div><h2>Welke stappen kan de agent overnemen?</h2><div class="flow-row"><div class="step">Vraag</div><i>→</i><div class="step">Uitvoeren</div><i>→</i><div class="step">Resultaat bekijken</div><i>→</i><div class="step">Bijsturen</div></div><p class="lead">Voorspel eerst: wat moet hij weten voordat hij een query kan uitvoeren?</p><pre>Hoeveel klanten heeft WarmteWinkel? Gebruik data/warmtewinkel.db alleen-lezen. Wijzig geen bestanden. Toon de uitgevoerde query en het resultaat.</pre><aside class="notes">Eén Copilot-demo: eerst voorspellen, dan de tooluitvoer aanwijzen; verwijs naar de rondvraag. Opname bij storing.</aside></section>
