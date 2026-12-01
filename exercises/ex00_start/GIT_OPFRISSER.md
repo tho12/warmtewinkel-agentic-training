@@ -3,6 +3,27 @@
 Voor wie git nog niet (goed) kent. Eerst de begrippen, dan zelf proberen, dan hoe samenwerken met een pull request in de praktijk gaat.
 Je werkt in je eigen fork, dus je kunt niets kapotmaken bij een ander.
 
+## Deel 0 · Zo lees je een terminalcommando
+
+In de terminal typ je opdrachten in plaats van te klikken. Elk commando heeft dezelfde opbouw:
+
+```text
+git      commit          -m          "Eerste notitie"
+│        │               │           │
+programma  wat het moet doen  een optie   de waarde van die optie
+```
+
+- **Opties** passen aan wat een commando doet. Kort met één streepje (`-m`), lang met twee (`--message`). Vaak betekenen ze hetzelfde. Sommige opties hebben een waarde nodig, zoals `-m "uitleg"`; andere niet, zoals `-A`.
+- **Aanhalingstekens** `"..."` houden tekst met spaties bij elkaar, zodat het als één waarde telt.
+- **Een punt** `.` betekent: deze map. **Twee punten** `..` betekent: de map erboven.
+- **`<bestand>`** in een uitleg betekent: vul hier zelf iets in, zonder de `< >`.
+- **`#`** begint uitleg. Wat erna staat, voert de terminal niet uit; je hoeft het niet te typen.
+- **`&&`** betekent: voer het volgende commando uit als het eerste gelukt is. In de oude Windows PowerShell werkt dit niet; typ de commando's dan los na elkaar.
+
+Handige toetsen: **pijltje omhoog** haalt het vorige commando terug, **Tab** vult bestands- en mapnamen aan, **Ctrl+C** stopt iets wat blijft draaien, en **q** sluit een lange lijst zoals `git log` of `git diff`.
+
+Mappen: `cd naam` (*change directory*) stapt een map in, `cd ..` gaat er één terug, en `ls` laat zien wat er in de map staat.
+
 ## Deel 1 · De begrippen
 
 Git is een programma dat **standen van je project bewaart**. Zie het als een fotoalbum van je projectmap: elke foto legt vast hoe alle bestanden er op dat moment uitzagen, met een korte uitleg erbij. Je kunt altijd terugbladeren.
@@ -19,14 +40,14 @@ Git is een programma dat **standen van je project bewaart**. Zie het als een fot
 | Begrip | Wat het is | Commando |
 | --- | --- | --- |
 | **repository (repo)** | De projectmap mét de hele geschiedenis van alle foto's | |
-| **add** | Kiezen welke wijzigingen in de volgende foto komen. Er is nog niets vastgelegd. | `git add notities.md` of `git add -A` (alles) |
-| **commit** | De foto vastleggen, met een uitleg. Staat alleen op jóuw laptop. | `git commit -m "Wat en waarom"` |
+| **add** | Kiezen welke wijzigingen in de volgende foto komen. Er is nog niets vastgelegd. | `git add notities.md` of `git add -A` (`-A` = *all*: alle wijzigingen) |
+| **commit** | De foto vastleggen, met een uitleg. Staat alleen op jóuw laptop. | `git commit -m "Wat en waarom"` (`-m` = *message*: de uitleg) |
 | **push** | Jouw nieuwe commits naar GitHub sturen. Pas nu kunnen anderen ze zien. | `git push` |
 | **pull** | Nieuwe commits van GitHub ophalen en in je map zetten. | `git pull` |
 | **clone** | Een kopie van een repo van GitHub naar je laptop halen. Doe je één keer. | `git clone <url>` |
-| **fork** | Een eigen kopie van andermans repo op GitHub, onder jouw account. | `gh repo fork` |
-| **remote** | Een adres van een online kopie. Bij ons: `origin` = jouw fork, `upstream` = de repo van de trainer. | `git remote -v` |
-| **branch** | Een aparte lijn waarin je aan één ding werkt, zonder de hoofdlijn (`main`) te raken. | `git switch -c naam` |
+| **fork** | Een eigen kopie van andermans repo op GitHub, onder jouw account. | `gh repo fork` (met `--clone` ook meteen naar je laptop) |
+| **remote** | Een adres van een online kopie. Bij ons: `origin` = jouw fork, `upstream` = de repo van de trainer. | `git remote -v` (`-v` = *verbose*: toon de adressen) |
+| **branch** | Een aparte lijn waarin je aan één ding werkt, zonder de hoofdlijn (`main`) te raken. | `git switch -c naam` (`-c` = *create*: maak nieuw) |
 | **merge** | Een branch samenvoegen met een andere, meestal met `main`. | via een pull request |
 | **pull request (PR)** | Een voorstel op GitHub: "neem mijn branch op in `main`". Collega's kijken eerst mee. | `gh pr create` |
 
@@ -71,7 +92,7 @@ git commit -m "Eerste notitie"
 git log --oneline -3
 ```
 
-In `git log` staat je commit nu bovenaan, met een code ervoor (de commit-ID).
+In `git log` staat je commit nu bovenaan, met een code ervoor (de commit-ID). `--oneline` toont elke commit op één regel, `-3` alleen de laatste drie.
 
 Krijg je `Please tell me who you are`? Stel dan je naam en e-mail in en commit opnieuw:
 
@@ -107,7 +128,7 @@ Je wijziging is weg en de map is weer schoon. Dit werkt alleen voor wat je nog n
 git push
 ```
 
-Open je fork op GitHub (`gh repo view --web`). Je ziet `notities.md` en je commit staan. Dit is jouw fork; de repo van de trainer verandert niet.
+Open je fork op GitHub (`gh repo view --web`; `--web` opent hem in de browser). Je ziet `notities.md` en je commit staan. Dit is jouw fork; de repo van de trainer verandert niet.
 
 ### 7. Haal updates op met pull
 
@@ -157,7 +178,7 @@ Liever vijf kleine commits met duidelijke uitleg dan één grote "alles gefixt".
 git push -u origin fix-omzet
 ```
 
-`-u` hoeft alleen de eerste keer; daarna is `git push` genoeg.
+`-u` (*upstream*) laat git onthouden dat deze branch naar `origin`, jouw fork, gaat. Dat hoeft alleen de eerste keer; daarna is `git push` genoeg.
 
 ### 5. Open de pull request
 
@@ -204,7 +225,7 @@ git pull
 git branch -d fix-omzet
 ```
 
-Je lokale `main` heeft nu de gemergde wijziging, en de oude branch is weg.
+Je lokale `main` heeft nu de gemergde wijziging, en de oude branch is weg (`-d` = *delete*).
 
 ### Werkt een agent mee?
 

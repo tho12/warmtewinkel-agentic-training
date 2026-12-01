@@ -43,7 +43,7 @@ Draai het terug:
 ```bash
 git diff                 # wat is er veranderd?
 git restore exercises/ex05_review/revenue.py   # nog niet gecommit
-git revert <commit>      # wel gecommit
+git revert <commit>      # wel gecommit; <commit> = de code uit git log --oneline
 ```
 
 ## 5. Je beoordelingsroutine

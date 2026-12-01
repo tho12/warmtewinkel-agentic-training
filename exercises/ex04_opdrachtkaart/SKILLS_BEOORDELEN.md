@@ -26,6 +26,10 @@ Voer in de VS Code-terminal, vanuit de hoofdmap van je fork, uit:
 DISABLE_TELEMETRY=1 npx skills@1.5.0 add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines --agent github-copilot --copy
 ```
 
+Wat staat hier? `npx` downloadt een Node-programma en voert het uit; `skills@1.5.0` is dat programma, vastgezet op versie 1.5.0. `add` voegt een skill toe uit de repo-URL die erachter staat. `--skill` kiest welke skill, `--agent github-copilot` voor welke agent, en `--copy` zet echte bestanden neer in plaats van een verwijzing. `DISABLE_TELEMETRY=1` vooraan zet voor dit ene commando het meesturen van gebruiksgegevens uit.
+
+Windows PowerShell kent die laatste schrijfwijze niet. Typ daar eerst `$env:DISABLE_TELEMETRY=1` en daarna het commando zonder `DISABLE_TELEMETRY=1` ervoor.
+
 GitHub Copilot en de skill zijn al geselecteerd. Bevestig **project scope**, niet global.
 Bekijk daarna `git status`: welke bestanden zijn toegevoegd? Open de geïnstalleerde `SKILL.md`.
 De CLI 1.5.0 installeert voor GitHub Copilot in `.agents/skills/web-design-guidelines/`. De officiële VS Code-documentatie noemt voor de Copilot-harness `.github/skills/`; oudere Local-sessies lezen ook `.agents/skills/`. Verplaats daarom vóór de nieuwe chat de **hele map** `web-design-guidelines` via de VS Code Explorer naar `.github/skills/web-design-guidelines/` (maak `.github/skills` zo nodig aan). Bewaar eventuele referenties en scripts mee. Houd één exemplaar, zodat er geen dubbele skillnaam is.

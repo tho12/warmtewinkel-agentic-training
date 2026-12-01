@@ -100,6 +100,33 @@ Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
 | `claim.py`, `scoreboard/` | Scoreboard: claims over oefenbewijs als GitHub-issue, telling via een Action | |
 
+## Terminal: wat betekenen al die tekens?
+
+Een commando bestaat uit een programma, een opdracht en opties: in `git commit -m "Eerste notitie"` is `git` het programma, `commit` de opdracht en `-m "Eerste notitie"` een optie met een waarde. Een optie heeft één streepje (kort, `-m`) of twee (lang, `--message`). Uitgebreide uitleg: [Deel 0 van de git-opfrisser](exercises/ex00_start/GIT_OPFRISSER.md).
+
+| Teken of optie | Betekenis | Voorbeeld van vandaag |
+| --- | --- | --- |
+| `cd map` / `cd ..` | Ga een map in / één map terug (*change directory*) | `cd warmtewinkel-agentic-training` |
+| `.` | Deze map | `code .` opent deze map in VS Code |
+| `#` | Uitleg, wordt niet uitgevoerd | in de codeblokken hieronder |
+| `"..."` | Tekst met spaties als één geheel | `git commit -m "Eerste notitie"` |
+| `<...>` | Vul zelf in, zonder `< >` | `git restore <bestand>` |
+| `&&` | Daarna het volgende, als het eerste lukte (niet in de oude Windows PowerShell) | `git add -A && git commit -m "..."` |
+| `--version` | Toon de geïnstalleerde versie | `git --version` |
+| `-e`, `--id` (winget) | Precies deze naam; welk pakket | `winget install -e --id Git.Git` |
+| `--cask` (brew) | Een app met eigen venster | `brew install --cask visual-studio-code` |
+| `--clone` | Fork ook meteen naar je laptop halen | `gh repo fork … --clone` |
+| `uv run` | Voer een Python-script uit met de juiste Python en pakketten | `uv run check_setup.py` |
+| `--python 3.12` | Gebruik Python 3.12 | `uv run --python 3.12 check_setup.py` |
+| `-A` | *all*: alle wijzigingen | `git add -A` |
+| `-m` | *message*: de uitleg bij een commit | `git commit -m "..."` |
+| `-c` | *create*: maak een nieuwe branch | `git switch -c fix-omzet` |
+| `-u origin` | Onthoud dat deze branch naar jouw fork gaat | `git push -u origin fix-omzet` |
+| `-v` | *verbose*: toon meer, hier de adressen | `git remote -v` |
+| `--oneline -3` | Eén regel per commit, alleen de laatste drie | `git log --oneline -3` |
+| `--mode`, `--only`, `--evidence`, `--agent` | Opties van onze eigen scripts; ze kiezen een variant | `data_flow.py --mode aggregate` |
+| `-q` | *quiet*: minder uitvoer | `uv run pytest -q` |
+
 ## Git-spiekbriefje
 
 Nog niet veel met git gewerkt? We leggen het in de opening uit; vanaf blok 4 gebruik je het veel. Deze acht commando's zijn genoeg voor vandaag.
