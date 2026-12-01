@@ -3,8 +3,7 @@
     uv run check_setup.py            # zelf draaien
     uv run check_setup.py --agent    # laat je coding agent dit draaien (bewijs dat tool calls werken)
 
-Dit test niet alleen of dingen geïnstalleerd zijn, maar doet ook echte calls:
-één naar Groq en één naar je uitwijk (Gemini of OpenRouter), en een check op de database en GitHub CLI.
+Dit controleert lokale tools, database, simulatie en GitHub CLI. Geen model-API-account nodig.
 Met --agent wordt bij succes automatisch `setup-ok` geclaimd, zodat de trainer het ziet.
 """
 
@@ -35,32 +34,15 @@ def check_python() -> None:
     record(OK if v >= (3, 11) else FAIL, "Python", f"{v.major}.{v.minor}")
 
 
-def check_env() -> None:
-    from dotenv import load_dotenv
-    if (ROOT / ".env").exists():
-        load_dotenv(ROOT / ".env")
-    elif os.getenv("GROQ_API_KEY") or os.getenv("OPENROUTER_API_KEY"):
-        record(WARN, ".env", "niet gevonden; keys komen uit de omgeving (bijv. GitHub Actions)")
-    else:
-        record(FAIL, ".env", "kopieer .env.example naar .env en vul je keys in")
-        return
-    record(OK if os.getenv("GROQ_API_KEY") else FAIL, "GROQ_API_KEY", "" if os.getenv("GROQ_API_KEY") else "ontbreekt")
-    fallbacks = [k for k in ("GEMINI_API_KEY", "OPENROUTER_API_KEY") if os.getenv(k)]
-    record(OK if fallbacks else FAIL, "Uitwijk-key", ", ".join(fallbacks) or "zet GEMINI_API_KEY of OPENROUTER_API_KEY")
-
-
-def check_provider(provider: str) -> None:
-    os.environ["LLM_PROVIDER"] = provider
-    os.environ["LLM_OFFLINE"] = "0"
+def check_simulation() -> None:
     try:
-        import importlib
-        import llm
-        importlib.reload(llm)
-        reply = llm.chat([{"role": "user", "content": "Antwoord met precies het woord: werkt"}], temperature=0)
-        record(OK if reply.content else FAIL, f"API-call {provider}",
-               f"{reply.model}, {reply.usage.get('total_tokens', '?')} tokens, antwoord: {(reply.content or '').strip()[:30]!r}")
+        from llm import reset_fixture_counter, _replay
+        tag = "eval/01"
+        reset_fixture_counter(tag)
+        reply = _replay(tag)
+        record(OK if reply.tool_calls else FAIL, "Simulatie", "vaste antwoorden lokaal; geen live modeltest")
     except Exception as e:
-        record(FAIL, f"API-call {provider}", str(e)[:160])
+        record(FAIL, "Simulatie", str(e))
 
 
 def check_db() -> None:
@@ -109,13 +91,8 @@ def main() -> None:
     check_tool("gh", True, "installeer GitHub CLI: https://cli.github.com")
     check_gh_auth()
     check_node()
-    check_env()
+    check_simulation()
     check_db()
-    check_provider("groq")
-    for provider, key in (("gemini", "GEMINI_API_KEY"), ("openrouter", "OPENROUTER_API_KEY")):
-        if os.getenv(key):
-            check_provider(provider)
-
     failed = [r for r in results if r[0] == FAIL]
     print()
     if failed:

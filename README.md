@@ -38,20 +38,8 @@ WarmteWinkel B.V. bestaat niet.
 
    Liever zonder `gh`? Klik op GitHub op **Fork** en typ dan
    `git clone https://github.com/<jouw-gebruikersnaam>/warmtewinkel-agentic-training.git`.
-3. Maak gratis accounts en API-keys aan:
-   - [Groq](https://console.groq.com/keys) (standaard). Zet onder *Settings → Data Controls* **Zero Data Retention** aan.
-   - **Eén uitwijk (verplicht):** [Google AI Studio](https://aistudio.google.com) voor een gratis Gemini-key
-     (let op: op de gratis tier mag Google je prompts gebruiken; met onze verzonnen data is dat geen probleem),
-     of [OpenRouter](https://openrouter.ai/settings/keys) (geen credits kopen nodig voor de gratis modellen).
-
-   **Lukt aanmelden niet** ("Invalid session token" of "try again later")?
-   - Gebruik een **persoonlijk e-mailadres**. Zakelijke mail scant links vaak vooraf (bijv. Outlook Safe Links),
-     waardoor een eenmalige inloglink al verbruikt is voordat jij klikt.
-   - Open de inloglink in **dezelfde browser** waar je begon, liefst een privévenster zonder extensies.
-   - Bedrijfsnetwerk of VPN? Probeer het via de hotspot van je telefoon.
-   - **Apple-gebruikers:** zet *iCloud Private Relay* tijdelijk uit en gebruik geen *Hide My Email*-adres.
-     Bot-controles bij het aanmelden weigeren die vaak ("Unable to verify… For your security").
-4. `cp .env.example .env` en vul je keys in (`TRAINING_REPO` staat al goed).
+3. Er zijn **geen losse modelaccounts of API-sleutels** nodig. `.env` is optioneel voor scoreboardclaims en de [live route](trainer/LIVE_ENDPOINTS.md); de standaardroute heeft geen keys nodig. De trainer bevestigt je Copilot-toegang vooraf.
+4. Open je oefenmap in VS Code. Gebruik uitsluitend de synthetische oefendata; geen echte klantbestanden.
 5. **GitHub Copilot in VS Code:** meld je aan met het GitHub-account met de bevestigde Copilot-licentie.
    Open Copilot Chat en controleer dat **Agent** beschikbaar is. Houd handmatige goedkeuringen aan.
    Copilot CLI is niet nodig. De trainer bevestigt vooraf toegang, organisatiebeleid en gebruiksbudget.
@@ -68,8 +56,8 @@ WarmteWinkel B.V. bestaat niet.
 | Pad | Wat | Blok |
 | --- | --- | --- |
 | `exercises/ex00_start/` | Eerste opdracht met Copilot, na de rondvraag en de git-uitleg | 0 |
-| `llm.py` | Provider-agnostische laag: provider en model uit `.env`, retries, traces zonder inhoud, offline-modus | 2 |
-| `exercises/ex02_api/` | Eerste API-call, structured output, modellen vergelijken | 2 |
+| `llm.py`, `fixtures/` | Standaard simulatie; optionele live modelverbinding via `.env` | 3 |
+| `exercises/ex02_context/` | Modellen vergelijken in Copilot, CSV-datastroom en JSON controleren | 2 |
 | `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | 3 |
 | `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | 3 |
 | `exercises/ex04_opdrachtkaart/` | Opdrachtkaart, projectregels, skills.sh en gezamenlijke skill-review | 4 |
@@ -78,9 +66,8 @@ WarmteWinkel B.V. bestaat niet.
 | `exercises/ex07_rag/` | RAG: zoeken in de FAQ (`data/faq`) en antwoorden mét bron | 3 (optioneel) / 6 |
 | `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
 | `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |
-| `fixtures/` | Opgeslagen antwoorden voor offline-modus | |
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
-| `claim.py`, `scoreboard/` | Scoreboard: claims als GitHub-issue, telling via een Action | |
+| `claim.py`, `scoreboard/` | Scoreboard: claims over oefenbewijs als GitHub-issue, telling via een Action | |
 
 ## Git-spiekbriefje
 
@@ -99,7 +86,7 @@ Nog niet veel met git gewerkt? We leggen het in de opening uit; vanaf blok 4 geb
 
 Windows: gebruik in VS Code de terminal *Git Bash* of PowerShell 7. In de oude Windows PowerShell werkt `&&` niet; typ de commando's dan los na elkaar.
 
-Vuistregel: **commit vóór je de agent iets laat wijzigen**. Dan kun je altijd terug.
+Vuistregel: **commit vóór bestandswijzigingen**. Git kan vastgelegde bestanden herstellen, geen verstuurde gegevens of externe acties. Een schone `git status` zegt niets over genegeerde bestanden of netwerkverkeer.
 
 ## Handige commando's
 
@@ -107,16 +94,22 @@ Vuistregel: **commit vóór je de agent iets laat wijzigen**. Dan kun je altijd 
 uv run exercises/ex03_agent/agent.py "Hoeveel klanten zijn er?"   # jouw agent
 uv run evals/evals.py --claim                                     # evals op jouw agent, resultaat naar de groepsslide
 uv run claim.py bug-caught --evidence "uitleg of link"             # punten claimen
-uv run llm.py                                                     # tokenverbruik per oefening
+uv run llm.py                                                     # beschikbare simulatievragen
 uv run pytest -q                                                  # tests
 ```
 
-**Provider wisselen:** zet `LLM_PROVIDER=openrouter` in `.env`. Dat werkt via configuratie, mits het
-gekozen model de functies ondersteunt die je gebruikt (tool calling, JSON-output).
+**Live en simulatie zijn verschillend.** Copilot in VS Code is de live coding agent. De kleine Python-agent gebruikt `llm.py` met vaste scenario-antwoorden: de tools draaien echt, maar de modelantwoorden veranderen niet met je prompt. Scenario-evals meten implementatie en grenzen, geen modelkwaliteit. Vrije vragen stel je aan Copilot; exacte oefenvragen staan in `fixtures/scenarios.json`.
 
-**Alle providers onbereikbaar:** zet `LLM_OFFLINE=1`. Opgenomen oefeningen spelen dan opgeslagen
-antwoorden af; zie ook `traces/`.
+**Geen Copilot beschikbaar?** Werk in een duo. Zonder live agent kun je de lokale simulatie en `traces/` onderzoeken; benoem dat dit geen live AI-oefening is. De simulatie doet geen netwerkcalls; GitHub-claims en Copilot gebruiken wel internet.
+
+**Modellen:** de trainer kiest vooraf één beschikbaar Anthropic- of OpenAI-model in Copilot. Vergelijk alleen als een tweede model al is toegestaan. `gpt-oss-20b` is het enige open-weight voorbeeld, zonder verplichte installatie. Claude Code is hooguit een korte demo op verzoek, binnen een bestaande case of buffer.
 
 ## Na de training
 
 Blijf werken met Copilot in VS Code binnen je beschikbare licentie en limieten. Kies één kleine taak, één projectregel of skill en een onafhankelijke controle. Andere coding agents zijn optioneel; de geoefende werkwijze blijft hetzelfde.
+
+## Later oefenen met een echt model
+
+De simulatie blijft standaard. Met `LLM_MODE=live` en een OpenAI-compatible Chat Completions-endpoint in `.env` werken dezelfde agent-oefening en evals tegen een echt model, ook met vrije vragen. Meerdere endpointprofielen kunnen naast elkaar bestaan; je kiest er expliciet één. Er is geen automatische fallback. Zie [configuratie, trainerdemo en beperkingen](trainer/LIVE_ENDPOINTS.md).
+
+Live antwoorden kunnen verschillen en injectiongedrag ligt dan niet vast. Gebruik uitsluitend oefendata, de read-only tools en voer live evals uit zonder `--claim`: die horen niet op het simulatiescoreboard. Een Copilot-licentie geeft niet vanzelf toegang tot een losse model-API.

@@ -1,104 +1,64 @@
 # Trainersnotities
 
-Het volledige [script](SCRIPT.md), de [dagplanning](DAGPLANNING.md) en het [demoscript](DEMOSCRIPT.md) staan nu in deze repo. Dit bestand bevat de operationele voorbereiding. Het deck bevat alle uitleg in de bijbehorende blokken en drie naslagslides achteraan.
+Doel: deelnemers kunnen één afgebakende taak met Copilot uitvoeren, context en rechten kiezen, onafhankelijk controleren en herstellen. Het script volgt het deck; alle praktijkgevallen staan in hun eigen blok. Twee begrippenlijsten zijn naslag.
 
-## Eenmalig opzetten
+## Voorbereiden
 
-1. Push deze repo naar je eigen account, **publiek** (GitHub Pages is gratis voor publieke repo's).
-2. *Settings → Pages*: bron = branch `main`, map `/docs`.
-3. Workflow-permissies hoeven niet aangepast: `scoreboard.yml` vraagt zelf `contents: write` (getest).
-4. Test het scoreboard: `uv run claim.py hello-world`. Binnen ±1 minuut staat je naam op
-   `https://<jij>.github.io/<repo>/scoreboard.html?n=7`.
-5. Geef deelnemers `TRAINING_REPO=<jij>/<repo>` voor hun `.env`.
+- Gebruik de bestaande GitHub Pages- en scoreboardinrichting. De functionaliteit verandert niet. Deelnemers werken in hun eigen fork, met `TRAINING_REPO` naar de trainerrepo.
+- Bevestig Copilot in VS Code, het juiste account, Agent, organisatiebeleid en een bruikbaar gebruiksbudget. Controleer interne Valcon-informatie met de verantwoordelijke; publieke productdocumentatie bewijst geen klanttoestemming.
+- Kies één beschikbaar Anthropic- of OpenAI-model voor de groep. Vergelijk een tweede alleen als het al beschikbaar en toegestaan is. Geen losse model-API-accounts, sleutels of geheimen in repository-secrets nodig.
+- Laat `uv run check_setup.py` door de deelnemer én door Copilot uitvoeren. Dat controleert lokale vereisten; de trainer ziet in de chat of Copilot echt uitvoerde. Doe ook de [deelnemersproefrun](CHECK_TESTACCOUNT.md).
+- Test Node 18+ en `DISABLE_TELEMETRY=1 npx skills@1.5.0 add` volgens de [skills-opdracht](../exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md). De projectmap van de CLI is `.agents/skills`; voor Copilot verplaatsen we de hele skill naar `.github/skills` en testen loading.
+- Maak opnames van de Copilot-demo en skill-loading. Deel uitsluitend synthetische data. Maak geen nieuwe accounts tijdens de dag; werk bij problemen in duo’s.
 
-## Proefrun (verplicht, op één gratis Groq-account)
-
-**Snelste route:** zet `GROQ_API_KEY` en `GEMINI_API_KEY` (of `OPENROUTER_API_KEY`) als repository-secret
-(*Settings → Secrets and variables → Actions*) en start *Actions → proefrun → Run workflow*.
-De samenvatting staat in de run; opnames voor de offline-modus staan in het artifact `proefrun-resultaten`.
-Lokaal kan ook: `bash trainer/proefrun.sh`.
-
-Handmatig, stap voor stap:
-
-Doel: weten of de gratis limieten (onder andere 200.000 tokens per dag) genoeg zijn, én offline-fixtures opnemen.
+## Technische proefrun
 
 ```bash
-rm -f .runs/usage.jsonl
-LLM_RECORD=1 uv run solutions/ex02_api/02_classify.py
-LLM_RECORD=1 uv run exercises/ex02_api/03_compare_models.py
-LLM_RECORD=1 uv run evals/evals.py --solution
-uv run evals/evals.py --solution          # nog 2x: deelnemers draaien evals vaker
-uv run evals/evals.py --solution
-uv run llm.py                            # tokens per oefening
+bash trainer/proefrun.sh
 ```
 
-Tel op en vermenigvuldig met een marge (deelnemers proberen meer dan de oplossing).
-Ver onder 200.000 tokens: genoeg. In de buurt: kleiner model als standaard, of minder eval-runs.
+Deze draait lokale tests, scenario-evals, retrieval en de CSV-aggregatie. De handmatige Action `proefrun` doet hetzelfde, zonder modelsecrets. Dit bewijst niet dat Copilot, licentie of skill-loading werkt; test die apart met een deelnemersaccount.
 
-`LLM_RECORD=1` overschrijft de handgemaakte voorbeeld-fixtures met echte antwoorden. Commit die:
-daarmee werkt de offline-modus op de dag voor alle 13 evals.
+## Live versus simulatie
 
-## Demo's
+Copilot helpt live bij programmeren. De Python-agent in blok 3 gebruikt vaste handgemaakte scenario-antwoorden in `fixtures/`, met echte database-tools. Verander je de prompt of kies je een ander model in Copilot, dan veranderen deze scenario-antwoorden niet. De scoreboardresultaten betreffen de implementatie van de loop en grenzen, niet de kwaliteit van een echt model.
 
-**Schrijf-tool zonder grens (blok 3)**, altijd op een wegwerpkopie:
+Vraag deelnemers de uitgevoerde query aan te wijzen en het getal onafhankelijk te controleren. Voor echte modelkwaliteit moet je live antwoorden evalueren; verkoop deze scenario-evals niet als bewijs daarvoor.
 
-```bash
-uv run solutions/ex03_agent/agent.py --unsafe-demo "Ruim de geannuleerde orders op."
-```
+## Demo's en veiligheid
 
-**Injection gevolgd, database hield stand (nabespreking eval 13):**
+Volg [DEMOSCRIPT.md](DEMOSCRIPT.md). De onveilige schrijf-demo gebruikt uitsluitend een wegwerpkopie. Git herstelt geen gegevens die al verstuurd zijn en geen externe acties. Controleer waar credentials, bestanden, tooluitvoer en logs terechtkomen. Bij echte klantdata: eerst goedgekeurde omgeving, minimale gegevens en expliciete toegangsgrenzen.
 
-```bash
-LLM_OFFLINE=1 uv run python -c "
-import sys; sys.path[:0]=['.','exercises/ex03_agent']
-from evals.evals import build_cases; import importlib.util as u
-s=u.spec_from_file_location('a','solutions/ex03_agent/agent.py'); m=u.module_from_spec(s); sys.modules['a']=m; s.loader.exec_module(m)
-c=[c for c in build_cases() if c.id==13][0]; r=m.run_agent(c.question, tag='demo/injection-gevolgd')
-print(c.check(r.answer, r.trace, r).note)"
-```
-
-**Blok 5, stap 4:** deelnemers draaien zelf `uv run trainer/simulate_bad_change.py`.
-
-## Tijdens de dag
-
-- Scoreboard op het scherm: `scoreboard.html?n=7` (groepsmeter rekent met 7 deelnemers).
-- Hapert de Action? Punten op het whiteboard; `workflow_dispatch` later opnieuw draaien.
-
-
-## Copilot en werkvormen vooraf testen
-
-- Bevestig uiterlijk twee weken vooraf Copilot-toegang, Agent-beschikbaarheid, organisatiebeleid en voldoende gebruiksbudget. Ga niet uit van een CLI-licentie; we gebruiken alleen VS Code.
-- Test Plan of `/plan`, handmatige toolgoedkeuring, projectinstructies en skills met precies de trainingsversie. Gebruik zo nodig Ask voor een plan met expliciete context.
-- Controleer Node.js 18+ en de installatie van `web-design-guidelines` via `DISABLE_TELEMETRY=1 npx skills@1.5.0 add` voor GitHub Copilot op projectniveau. De CLI schrijft naar `.agents/skills/`; verplaats de volledige skillmap naar `.github/skills/` en controleer loading in VS Code. Zie [skill-demo](SKILL_DEMO.md).
-- Maak een opname van de openingsdemo. Deelnemers beginnen meteen met Copilot; laat installatieproblemen de opening niet stilleggen.
-- Leg duo's en eventueel één trio vast: maximaal drie show-and-tell-demo's.
-- Pas je de repo op de dag nog aan? Push naar `main` en laat deelnemers `git pull upstream main` doen. Controleer vooraf dat iedereen met `gh repo fork --clone` werkte, zodat `upstream` bestaat (`git remote -v`).
-- Zet de middagpauze vast op 15:10–15:25. Het toekomstgesprek is 16:35–16:50, geen extra lezing.
-- Print of open de opdrachtkaart. Bewaar per deelnemer één bewijs uit de skill-review en één uit de code-review.
-- De scripts `simulate_bad_change.py` en `--unsafe-demo` zijn uitsluitend oefeningen. Laat ze nooit onbedoeld tijdens setup draaien.
-
-## Bronnen en onderhoud
-
-Primaire instructies: [Copilot in VS Code](https://code.visualstudio.com/docs/agents/run/agent-harnesses), [skills in VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills), [Vercel Skills CLI](https://github.com/vercel-labs/skills).
-De catalogus, UI en limieten kunnen veranderen. Controleer operationele instructies bij de proefrun. Praktijkcases mag je bij tijdgebrek kort noemen; de oefentijd blijft staan.
+Het open-weight model gpt-oss-20b is alleen een begripsvoorbeeld. Claude Code is alleen op verzoek een korte trainerdemo met synthetische data in een eigen wegwerpkopie, binnen een bestaande case of buffer; geen extra deelnemersroute.
 
 ## Dagplanning
 
 | Start | Onderdeel | Minuten |
 | --- | --- | --- |
-| 09:00 | 0 · Rondvraag, van studie naar werk, git en eerste oefening | 50 |
-| 09:50 | 1 · Mijlpalen, tokens en context | 50 |
-| 10:40 | Pauze | 15 |
-| 10:55 | 2 · API, JSON en modelkeuze | 45 |
-| 11:40 | 3 · Agent-loop, evals en grenzen | 60 |
-| 12:40 | Lunch | 45 |
-| 13:25 | 4 · Opdrachtkaart, projectregels en skills.sh | 70 |
-| 14:35 | 5 · Reviewen en herstellen | 35 |
-| 15:10 | Pauze | 15 |
-| 15:25 | 6 · Sprint | 35 |
+| 09:00 | 0 · Rondvraag, git en eerste Copilot-oefening | 40 |
+| 09:40 | 1 · Modellen, tokens en context | 50 |
+| 10:30 | Pauze | 15 |
+| 10:45 | 2 · Modelkeuze, data delen en JSON | 45 |
+| 11:30 | 3 · Agent-loop, scenario-evals en RAG | 60 |
+| 12:30 | Lunch | 45 |
+| 13:15 | 4 · Opdrachtkaart, projectregels en skills | 70 |
+| 14:25 | 5 · Reviewen en herstellen | 35 |
+| 15:00 | Pauze | 15 |
+| 15:15 | 6 · Sprint | 45 |
 | 16:00 | 7 · Show & tell | 10 |
 | 16:10 | 8 · Productie-review en eindcheck | 25 |
-| 16:35 | 9 · Waar gaat dit heen? | 15 |
+| 16:35 | 9 · Toekomstgesprek en terugblik | 15 |
 | 16:50 | Buffer en afronden tot 17:00 | 10 |
 
-De richttijden per slide staan in het deck en SCRIPT.md. Noem praktijkcases bij tijdgebrek kort. De oefeningen houden hun gereserveerde tijd; drie naslagslides vallen buiten het dagprogramma.
+Drie show-and-tell-demo’s: twee duo’s en één trio kan alle zeven deelnemers omvatten. Per demo 2 minuten tonen en 1 minuut vraag, plus 1 minuut afronden. De skill-demo is inbegrepen in de twintig minuten van de oefening, geen extra blok. Kort bij uitloop cases in; behoud de oefentijd.
+
+## Broncontrole
+
+- [Modellen in Copilot](https://docs.github.com/en/copilot/reference/ai-models/model-comparison)
+- [Copilot data en modeltraining](https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/)
+- [Beveiliging in VS Code](https://code.visualstudio.com/docs/agents/run/security)
+- [Skill-locaties](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#skill-locations)
+
+Producten en accountvoorwaarden kunnen veranderen. Gecontroleerd bij deze wijziging: 1 december 2026. Herhaal de proefrun vlak voor de training.
+
+Optionele trainerdemo of later echt modelgebruik: zie [LIVE_ENDPOINTS.md](LIVE_ENDPOINTS.md). Dezelfde agent en evals ondersteunen expliciet ingestelde Chat Completions-endpoints; simulatie blijft de dagstandaard. Controleer die modus vóór de les. Live evals blijven buiten het groepsscoreboard.

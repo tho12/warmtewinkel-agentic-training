@@ -3,10 +3,9 @@
 Draai:   uv run exercises/ex07_rag/rag.py "Mag ik zelf mijn radiatoren ontluchten?"
 Zoeken:  uv run exercises/ex07_rag/retrieval.py      (retrieval-evals, zonder LLM)
 
-WAAROM DIT MODEL?
-  Het KLEINE model (gpt-oss-20b via Groq). Het antwoord staat al in de gevonden stukken; het model
-  hoeft alleen samen te vatten en te citeren. Dat is goedkoop werk. Kies groter als het moet
-  combineren over veel stukken of als je evals te vaak 'verzonnen' antwoorden vinden.
+WERKWIJZE
+  Zoeken en prompt bouwen gebeurt lokaal. Het script doet geen model-call.
+  Laat Copilot op basis van de gevonden synthetische stukken antwoorden en controleer de bron.
 
 BASIS
   1. Vul build_prompt() in: geef het model de gevonden stukken mét hun id, en de regels:
@@ -35,7 +34,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from llm import chat  # noqa: E402
 from retrieval import BM25, Chunk, load_chunks  # noqa: E402
 
 
@@ -60,11 +58,13 @@ def answer(question: str, k: int = 3) -> str:
     index = BM25(load_chunks())
     found = [c for c, _ in index.search(question, k)]
     print("Gevonden:", ", ".join(c.id for c in found) or "niets")
-    reply = chat(build_prompt(question, found), size="small", tag="rag")
-    cited, invented = cited_sources(reply.content, found)
-    print("\n" + reply.content)
-    print(f"\nBronnen genoemd: {cited or 'geen'}" + (f" · NIET gevonden maar wel genoemd: {invented}" if invented else ""))
-    return reply.content
+    messages = build_prompt(question, found)
+    text = "\n\n".join(m["content"] for m in messages)
+    print("\nLOKALE PROMPT — nog geen modelantwoord. Geef deze synthetische context aan Copilot:\n")
+    print(text)
+    print("\nControleer daarna met cited_sources() en door de gevonden bron zelf te lezen.")
+    return text
+
 
 
 if __name__ == "__main__":

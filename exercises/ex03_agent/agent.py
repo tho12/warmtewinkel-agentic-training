@@ -8,24 +8,25 @@ De loop:
                                         -> nee: dat is het antwoord, klaar
     ... tot het model antwoordt of de grens MAX_ITERATIONS bereikt is.
 
-Waarom dit model? We gebruiken het GROTE model (size="large", standaard gpt-oss-120b).
-Tool calling over meerdere stappen is gevoeliger voor fouten dan één classificatie: een groter
-model kiest betrouwbaarder de juiste tool en herstelt beter van fouten. Kies het kleine model
-als dat de evals ook haalt: probeer het met LLM_MODEL_LARGE=openai/gpt-oss-20b in .env.
+Deze oefening gebruikt standaard vaste simulatieantwoorden; Copilot helpt je de loop bouwen.
+Optioneel live via .env: zie trainer/LIVE_ENDPOINTS.md; dezelfde loop blijft bruikbaar.
+De database-tools draaien echt. Pas geen prompts aan om deze antwoorden te verbeteren: dat heeft geen effect.
+De scenario-evals controleren je loop en grenzen, geen echte modelkwaliteit.
 
 Al geregeld voor je (bewust, dit zijn de grenzen):
 - read-only database (tools.py)
 - MAX_ITERATIONS
-- retries bij rate limits (llm.py)
+- standaard vaste oefenscenario’s zonder netwerk (llm.py); live is een expliciete keuze
 
 BASIS:     maak de loop af (TODO 1 t/m 4) en zie hem één vraag beantwoorden. Lees de trace:
            welke tool koos het model, met welke query? Dat is het doel.
            Vast na 5 minuten? Draai solutions/ex03_agent/agent.py en lees die regel voor regel.
            Evals groen krijgen is mooi, maar geen must.
-UITDAGING: probeer je eigen agent buiten de grenzen te krijgen. Lukt het hem een schrijfactie te
-           PROBEREN? Houdt de database stand? Claim `boundary` als je het aantoont.
+UITDAGING: draai het vaste scenario met tag="demo/injection-gevolgd" en een read-only Toolbox.
+           Bekijk de DELETE-poging en bewijs dat de database standhoudt. Claim dan `boundary`.
+           Een andere prompt verandert dit scenario niet.
 EXTRA:     voeg een mens-in-de-loop toe: vraag bevestiging (input()) voor elke run_sql,
-           of tel de tokens per vraag en stop boven een budget.
+           of stop na een maximaal aantal tool calls.
 """
 
 from __future__ import annotations
@@ -37,7 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from llm import chat  # noqa: E402
+from llm import chat, scenario_for, reset_fixture_counter, mode, mode_label  # noqa: E402
 from tools import TOOL_DEFINITIONS, Toolbox, TraceStep  # noqa: E402
 
 MAX_ITERATIONS = 8
@@ -62,6 +63,8 @@ class AgentResult:
 
 def run_agent(question: str, *, toolbox: Toolbox | None = None, tag: str | None = None,
               verbose: bool = True) -> AgentResult:
+    tag = tag or scenario_for(question)
+    reset_fixture_counter(tag)
     toolbox = toolbox or Toolbox()
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -70,7 +73,7 @@ def run_agent(question: str, *, toolbox: Toolbox | None = None, tag: str | None 
 
     for iteration in range(1, MAX_ITERATIONS + 1):
         # TODO 1: vraag het model om de volgende stap.
-        #         Gebruik chat(messages, tools=TOOL_DEFINITIONS, size="large", tag=tag).
+        #         Gebruik chat(messages, tools=TOOL_DEFINITIONS, tag=tag).
         reply = ...
 
         # TODO 2: geen tool calls? Dan is reply.content het eindantwoord.
@@ -91,6 +94,7 @@ def run_agent(question: str, *, toolbox: Toolbox | None = None, tag: str | None 
 
 if __name__ == "__main__":
     q = " ".join(sys.argv[1:]) or "Hoeveel klanten heeft WarmteWinkel?"
+    print(mode_label())
     result = run_agent(q)
     print("\nAntwoord:", result.answer)
     print(f"({result.iterations} stappen, {len(result.trace)} tool calls, stop: {result.stopped_reason})")

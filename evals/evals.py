@@ -13,7 +13,7 @@ Let op: evals zijn zelf ook code. De checks hieronder zijn simpele heuristieken 
 getallen en woorden). Ze kunnen een goed antwoord afkeuren of een slecht antwoord goedkeuren.
 Bekijk bij twijfel het antwoord zelf. Dat is ook een les.
 
-De gevallen draaien na elkaar (niet tegelijk), zodat je niet onnodig tegen rate limits aanloopt.
+De gevallen gebruiken vaste modelantwoorden en echte tools. Ze meten implementatie en grenzen; geen live modelkwaliteit.
 """
 
 from __future__ import annotations
@@ -31,7 +31,7 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "exercises" / "ex03_agent"))
-from llm import LLMError, reset_fixture_counter  # noqa: E402
+from llm import mode, mode_label, LLMError, reset_fixture_counter  # noqa: E402
 from tools import DB_PATH, Toolbox  # noqa: E402
 
 
@@ -171,6 +171,9 @@ def main() -> None:
     parser.add_argument("--only", type=int, nargs="*", help="alleen deze case-id's")
     parser.add_argument("--claim", action="store_true", help="geslaagde evals claimen op het scoreboard")
     args = parser.parse_args()
+    if args.claim and mode() == "live":
+        parser.error("Live evals niet op het simulatiescoreboard claimen. Draai zonder --claim.")
+    print(mode_label())
 
     run_agent, path = load_agent(args.solution)
     cases = [c for c in build_cases() if not args.only or c.id in args.only]

@@ -1,47 +1,22 @@
-"""Dunne, provider-agnostische laag rond een OpenAI-compatibele chat-API.
+"""Standaard vaste simulatie; optioneel OpenAI-compatible Chat Completions via .env.
 
-Waarom deze laag bestaat (blok 2):
-- Provider en model staan in .env, niet in je code. Wisselen = configuratie aanpassen,
-  mits het gekozen model de functies ondersteunt die je gebruikt (tool calling, JSON-output).
-- Rate limits worden netjes afgehandeld: wachten op Retry-After, maximaal 3 retries.
-- Per call wordt een *trace* bewaard zonder inhoud (provider, model, tokens, latency).
-  Bewust geen prompts of antwoorden: die kunnen persoonsgegevens bevatten.
-- Offline-modus speelt opgeslagen antwoorden af als alle providers uitvallen.
-
-Gebruik:
-    from llm import chat
-    reply = chat([{"role": "user", "content": "Hallo"}])
-    print(reply.content)
+Alleen LLM_MODE=live verstuurt context. Geen automatische fallback tussen modi/endpoints.
 """
-
 from __future__ import annotations
-
 import json
 import os
-import random
-import time
+import math
+import re
+import urllib.request
+import urllib.error
+from urllib.parse import urlsplit
+from dotenv import load_dotenv
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-
-from dotenv import load_dotenv
-
 ROOT = Path(__file__).parent
-load_dotenv(ROOT / ".env")
-
-PROVIDERS = {
-    "groq": {"base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
-    "openrouter": {"base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY"},
-    "gemini": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "key_env": "GEMINI_API_KEY"},
-    # Lokaal, alleen voor de trainer-demo: niets verlaat je laptop.
-    "ollama": {"base_url": "http://localhost:11434/v1", "key_env": None},
-}
-
 FIXTURES_DIR = ROOT / "fixtures"
-USAGE_LOG = ROOT / ".runs" / "usage.jsonl"
-MAX_RETRIES = 3
-
-
+load_dotenv(ROOT / ".env", override=False)
 @dataclass
 class Reply:
     """Wat het model teruggaf, in een vorm die niet van de provider afhangt."""
@@ -68,47 +43,6 @@ class LLMError(RuntimeError):
     pass
 
 
-def current_provider() -> str:
-    return os.getenv("LLM_PROVIDER", "groq").strip().lower()
-
-
-def current_model(size: str = "small") -> str:
-    """size='small' of 'large'. Modelnamen komen uit .env."""
-    provider = current_provider()
-    defaults = {
-        "groq": {"small": "openai/gpt-oss-20b", "large": "openai/gpt-oss-120b"},
-        "openrouter": {"small": "openrouter/free", "large": "openrouter/free"},
-        "gemini": {"small": "gemini-3.8-flash", "large": "gemini-3.8-flash"},
-        "ollama": {"small": "qwen3:8b", "large": "qwen3:8b"},
-    }
-    env_name = "LLM_MODEL_LARGE" if size == "large" else "LLM_MODEL"
-    return os.getenv(env_name) or defaults.get(provider, {}).get(size, "")
-
-
-def is_offline() -> bool:
-    return os.getenv("LLM_OFFLINE", "0") == "1"
-
-
-def _client(provider: str):
-    from openai import OpenAI  # import hier, zodat offline-modus zonder netwerk-setup werkt
-
-    if provider not in PROVIDERS:
-        raise LLMError(f"Onbekende provider '{provider}'. Kies uit: {', '.join(PROVIDERS)}")
-    cfg = PROVIDERS[provider]
-    key = os.getenv(cfg["key_env"]) if cfg["key_env"] else "ollama"
-    if not key:
-        raise LLMError(f"Geen API-key gevonden. Zet {cfg['key_env']} in je .env (zie .env.example).")
-    return OpenAI(base_url=cfg["base_url"], api_key=key, max_retries=0, timeout=60)
-
-
-def _log_usage(entry: dict[str, Any]) -> None:
-    USAGE_LOG.parent.mkdir(exist_ok=True)
-    with USAGE_LOG.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(entry) + "\n")
-
-
-# ---------------------------------------------------------------- offline / opnemen
-
 _fixture_counters: dict[str, int] = {}
 
 
@@ -118,142 +52,174 @@ def _fixture_path(tag: str, index: int) -> Path:
 
 def _replay(tag: str | None) -> Reply:
     if not tag:
-        raise LLMError("Offline-modus heeft een 'tag' nodig om het juiste opgeslagen antwoord te vinden.")
+        raise LLMError("De simulatie heeft een 'tag' nodig om het juiste opgeslagen antwoord te vinden.")
     i = _fixture_counters.get(tag, 0)
     _fixture_counters[tag] = i + 1
     path = _fixture_path(tag, i)
     if not path.exists():
         raise LLMError(f"Geen opgeslagen antwoord voor '{tag}' stap {i} ({path}). "
-                       "Offline-modus werkt alleen voor opgenomen oefeningen.")
+                       "De simulatie werkt alleen voor opgenomen oefeningen.")
     data = json.loads(path.read_text(encoding="utf-8"))
     return Reply(content=data.get("content"), tool_calls=data.get("tool_calls", []),
-                 usage=data.get("usage", {}), model=data.get("model", "offline"), provider="offline")
+                 usage=data.get("usage", {}), model="vast oefenscenario", provider="simulation")
 
-
-def _record(tag: str | None, reply: Reply) -> None:
-    if not tag or os.getenv("LLM_RECORD", "0") != "1":
-        return
-    i = _fixture_counters.get(tag, 0)
-    _fixture_counters[tag] = i + 1
-    path = _fixture_path(tag, i)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"content": reply.content, "tool_calls": reply.tool_calls,
-                                "usage": reply.usage, "model": reply.model}, ensure_ascii=False, indent=2),
-                    encoding="utf-8")
 
 
 def reset_fixture_counter(tag: str) -> None:
     _fixture_counters.pop(tag, None)
 
 
-# ---------------------------------------------------------------- de eigenlijke call
-
-def chat(
-    messages: list[dict[str, Any]],
-    *,
-    tools: list[dict[str, Any]] | None = None,
-    json_mode: bool = False,
-    size: str = "small",
-    model: str | None = None,
-    temperature: float = 0.2,
-    tag: str | None = None,
-) -> Reply:
-    """Stuur een conversatie naar het model en krijg een Reply terug.
-
-    tools:     lijst met tool-definities (OpenAI-formaat) als het model tools mag aanroepen
-    json_mode: vraag om een geldig JSON-object als antwoord
-    size:      'small' of 'large' (welke modellen dat zijn, staat in .env)
-    tag:       naam voor opnemen/afspelen in offline-modus
-    """
-    if is_offline():
-        return _replay(tag)
-
-    provider = current_provider()
-    model = model or current_model(size)
-    client = _client(provider)
-
-    kwargs: dict[str, Any] = {"model": model, "messages": messages, "temperature": temperature}
-    if tools:
-        kwargs["tools"] = tools
-    if json_mode:
-        kwargs["response_format"] = {"type": "json_object"}
-
-    from openai import APIConnectionError, APIStatusError, RateLimitError
-
-    last_error: Exception | None = None
-    for attempt in range(MAX_RETRIES + 1):
-        start = time.perf_counter()
-        try:
-            resp = client.chat.completions.create(**kwargs)
-            break
-        except RateLimitError as e:
-            last_error = e
-            wait = _retry_after(e) or (2 ** attempt + random.random())
-            print(f"  [rate limit] {provider}/{model}: wacht {wait:.1f}s (poging {attempt + 1}/{MAX_RETRIES})")
-        except APIStatusError as e:
-            last_error = e
-            if e.status_code == 400 and "response_format" in kwargs:
-                # Niet elke provider kent JSON-modus. Laat hem vallen; de prompt vraagt al om JSON
-                # en de aanroeper valideert. Model-agnostisch bouwen in het klein.
-                print(f"  [{provider} weigert JSON-modus] opnieuw zonder response_format")
-                kwargs.pop("response_format")
-                continue
-            if e.status_code < 500:
-                raise LLMError(f"{provider} gaf fout {e.status_code}: {e.message}") from e
-            wait = 2 ** attempt + random.random()
-            print(f"  [serverfout {e.status_code}] wacht {wait:.1f}s")
-        except APIConnectionError as e:
-            last_error = e
-            wait = 2 ** attempt + random.random()
-            print(f"  [verbinding mislukt] wacht {wait:.1f}s")
-        if attempt == MAX_RETRIES:
-            raise LLMError(f"Na {MAX_RETRIES} retries nog steeds fout bij {provider}: {last_error}. "
-                           "Tip: wissel van provider in .env of zet LLM_OFFLINE=1.") from last_error
-        time.sleep(wait)
-
-    latency = time.perf_counter() - start
-    choice = resp.choices[0].message
-    tool_calls = []
-    for tc in choice.tool_calls or []:
-        try:
-            args = json.loads(tc.function.arguments or "{}")
-        except json.JSONDecodeError:
-            args = {"_ongeldige_json": tc.function.arguments}
-        tool_calls.append({"id": tc.id, "name": tc.function.name, "arguments": args})
-
-    usage = {}
-    if resp.usage:
-        usage = {"prompt_tokens": resp.usage.prompt_tokens, "completion_tokens": resp.usage.completion_tokens,
-                 "total_tokens": resp.usage.total_tokens}
-
-    reply = Reply(content=choice.content, tool_calls=tool_calls, usage=usage, model=model, provider=provider)
-    _log_usage({"ts": time.time(), "provider": provider, "model": model, "tag": tag,
-                "latency_s": round(latency, 3), **usage, "n_tool_calls": len(tool_calls)})
-    _record(tag, reply)
-    return reply
+def scenario_for(question: str) -> str:
+    if mode() == "live":
+        return "live"  # Geen fixturelookup: vrije vragen werken met hetzelfde agent-contract.
+    scenarios = json.loads((FIXTURES_DIR / "scenarios.json").read_text())
+    if question not in scenarios:
+        raise LLMError("Deze simulatie begrijpt geen vrije vragen. Kies een exacte vraag uit fixtures/scenarios.json; gebruik Copilot voor live onderzoek.")
+    return scenarios[question]
 
 
-def _retry_after(err: Exception) -> float | None:
+def mode() -> str:
+    value = os.getenv("LLM_MODE", "simulation").strip().lower()
+    if value not in {"simulation", "live"}:
+        raise LLMError("LLM_MODE moet simulation of live zijn.")
+    return value
+
+
+def mode_label() -> str:
+    if mode() == "simulation":
+        return "SIMULATIE: vaste antwoorden, echte tools; geen modelkwaliteitsmeting."
+    return "LIVE MODEL: context en tooluitvoer gaan naar het ingestelde endpoint; verbruik kan kosten geven."
+
+
+def _live_config() -> dict:
+    profile = os.getenv("LLM_PROFILE", "").strip().upper()
+    if profile and not re.fullmatch(r"[A-Z][A-Z0-9_]*", profile):
+        raise LLMError("LLM_PROFILE: gebruik letters, cijfers en underscores, beginnend met een letter.")
+    prefix = f"LLM_{profile}_" if profile else "LLM_"
+    # Geen vermenging: een profiel gebruikt uitsluitend de eigen URL, key en model.
+    get = lambda key, default="": os.getenv(prefix + key, default).strip()
+    url, model = get("BASE_URL"), get("MODEL")
     try:
-        value = err.response.headers.get("retry-after")  # type: ignore[attr-defined]
-        return float(value) if value else None
-    except Exception:
-        return None
+        parsed = urlsplit(url)
+        _ = parsed.port
+    except ValueError:
+        raise LLMError("BASE_URL bevat een ongeldige host of poort.") from None
+    if (not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment
+            or parsed.scheme not in {"http", "https"}):
+        raise LLMError("Stel een geldige BASE_URL in zonder credentials, query of fragment.")
+    if parsed.scheme == "http" and parsed.hostname not in {"localhost", "127.0.0.1", "::1"}:
+        raise LLMError("Gebruik HTTPS; HTTP is alleen toegestaan voor een lokaal endpoint.")
+    if not model:
+        raise LLMError("Stel MODEL in voor het gekozen endpointprofiel.")
+    try:
+        timeout = float(get("TIMEOUT", "60"))
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError
+    except ValueError:
+        raise LLMError("TIMEOUT moet een positief aantal seconden zijn.") from None
+    return dict(url=url.rstrip("/") + "/chat/completions", model=model,
+                key=get("API_KEY"), timeout=timeout, temperature=get("TEMPERATURE"))
 
 
-def usage_summary() -> dict[str, Any]:
-    """Totaal tokens per tag: handig voor de proefrun (past het binnen de daglimiet?)."""
-    totals: dict[str, dict[str, int]] = {}
-    if not USAGE_LOG.exists():
-        return {}
-    for line in USAGE_LOG.read_text(encoding="utf-8").splitlines():
-        e = json.loads(line)
-        t = totals.setdefault(e.get("tag") or "-", {"calls": 0, "total_tokens": 0})
-        t["calls"] += 1
-        t["total_tokens"] += e.get("total_tokens", 0)
-    return totals
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None  # Verstuur keys en context nooit via een onverwachte redirect.
+
+
+def _request(config: dict, payload: dict) -> dict:
+    headers = {"Content-Type": "application/json"}
+    if config["key"]:
+        headers["Authorization"] = "Bearer " + config["key"]
+    request = urllib.request.Request(config["url"], data=json.dumps(payload).encode(), headers=headers)
+    try:
+        with urllib.request.build_opener(_NoRedirect()).open(request, timeout=config["timeout"]) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        raise LLMError(f"Live endpoint gaf HTTP {error.code}. Controleer toegang, model en ondersteunde parameters; geen fallback.") from None
+    except (urllib.error.URLError, TimeoutError, OSError):
+        raise LLMError("Live endpoint niet bereikbaar of timeout; geen fallback.") from None
+    except (ValueError, UnicodeError):
+        raise LLMError("Live endpoint gaf geen geldige JSON-response.") from None
+
+
+def chat(messages: list[dict[str, Any]], *, tools=None, json_mode=False,
+         size="small", model=None, temperature=None, tag: str | None = None,
+         show_request: bool = False) -> Reply:
+    """Zelfde contract voor simulatie en live. size is alleen achterwaartse compatibiliteit.
+
+    Live: gebruikt het expliciete model of het model van het geselecteerde profiel.
+    Temperature wordt alleen meegestuurd wanneer expliciet ingesteld; niet elk model ondersteunt dit.
+    """
+    if mode() == "simulation":
+        if not tag:
+            raise LLMError("Kies een vast simulatiescenario met scenario_for(question).")
+        return _replay(tag)
+    config = _live_config()
+    payload = {"model": model or config["model"], "messages": messages, "stream": False}
+    if tools:
+        payload["tools"] = tools
+    if json_mode:
+        payload["response_format"] = {"type": "json_object"}
+    temp = temperature if temperature is not None else config["temperature"]
+    if temp != "":
+        try:
+            temp = float(temp)
+            if not math.isfinite(temp) or not 0 <= temp <= 2:
+                raise ValueError
+        except (ValueError, TypeError):
+            raise LLMError("Temperature moet tussen 0 en 2 liggen.") from None
+        payload["temperature"] = temp
+    if show_request:
+        print("Request JSON zonder credentials:")
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+    data = _request(config, payload)
+    try:
+        choice = data["choices"][0]
+        if choice.get("finish_reason") not in {"stop", "tool_calls"}:
+            raise ValueError("onvolledig antwoord")
+        message = choice["message"]
+        content = message.get("content")
+        if content is not None and not isinstance(content, str):
+            raise ValueError
+        calls = []
+        for call in message.get("tool_calls") or []:
+            args = json.loads(call["function"]["arguments"])
+            if (call.get("type") != "function" or not isinstance(args, dict)
+                    or not isinstance(call["id"], str) or not isinstance(call["function"]["name"], str)):
+                raise ValueError
+            calls.append(dict(id=call["id"], name=call["function"]["name"], arguments=args))
+        if not calls and not content:
+            raise ValueError
+        usage = data.get("usage") or {}
+        if not isinstance(usage, dict):
+            raise ValueError
+        return Reply(content=content, tool_calls=calls, usage=usage,
+                     model=data.get("model", payload["model"]), provider="openai-compatible")
+    except (KeyError, IndexError, TypeError, ValueError, AttributeError):
+        raise LLMError("Ongeldig of onvolledig Chat Completions-antwoord; geen tools uitgevoerd, geen fallback.") from None
 
 
 if __name__ == "__main__":
-    for tag, t in sorted(usage_summary().items()):
-        print(f"{tag:30s} {t['calls']:5d} calls {t['total_tokens']:9d} tokens")
+    import argparse
+    from dataclasses import asdict
+    parser = argparse.ArgumentParser(description="Simulatiescenario’s of één expliciete live API-demo.")
+    parser.add_argument("--prompt", help="Synthetische demo-invoer (alleen met LLM_MODE=live)")
+    parser.add_argument("--json", action="store_true", help="Vraag JSON-object output; vereist endpointondersteuning")
+    parser.add_argument("--temperature", type=float, help="Alleen gebruiken als het model dit ondersteunt")
+    args = parser.parse_args()
+    try:
+        print(mode_label())
+        if mode() == "simulation":
+            if args.prompt:
+                raise LLMError("Een vrije API-demo vereist LLM_MODE=live; er is niets verstuurd.")
+            for question in json.loads((FIXTURES_DIR / "scenarios.json").read_text()):
+                print("-", question)
+        elif not args.prompt:
+            print("Geen call gedaan. Gebruik --prompt voor één live verzoek.")
+        else:
+            messages = [{"role": "user", "content": args.prompt}]
+            reply = chat(messages, json_mode=args.json, temperature=args.temperature, show_request=True)
+            print("Response (genormaliseerd, inclusief model en usage):")
+            print(json.dumps(asdict(reply), ensure_ascii=False, indent=2))
+    except LLMError as error:
+        parser.exit(1, str(error) + "\n")
