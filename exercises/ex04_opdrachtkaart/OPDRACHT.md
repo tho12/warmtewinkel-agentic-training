@@ -18,11 +18,13 @@ Neem tien minuten. Copilot kent drie plekken voor vaste regels:
 
 | Bestand | Voor wie | Wanneer gebruikt |
 |---|---|---|
-| `AGENTS.md` in de hoofdmap | Copilot, Codex, Claude Code en andere agents | Bij elke chat- en agentvraag |
+| `AGENTS.md` in de hoofdmap | Copilot, Codex, Claude Code en andere agents | Afhankelijk van agent, versie en instellingen; controleer loading |
 | `.github/copilot-instructions.md` | Alleen Copilot | Altijd in deze repo (chat en agent, niet autocomplete) |
 | `.github/instructions/*.instructions.md` met `applyTo` | Alleen Copilot | Alleen als er een bestand van dat type in de context zit |
 
 Voorbeelden: `AGENTS.example.md`, `copilot-instructions.example.md` en `sql.instructions.example.md`.
+
+Kies voor deze eerste vergelijking bij voorkeur de brede `.github/copilot-instructions.md`-regel. Kies je `applyTo`, voeg dan in beide chats hetzelfde passende `.sql`- of `.py`-bestand expliciet als context toe. Alleen een query vragen is niet genoeg.
 
 1. Nieuwe chat in Agent: `Schrijf een SQL-query voor de omzet per maand.` Bewaar het resultaat.
 2. Zet één regel in een van de drie bestanden, bijvoorbeeld: *Noem bij elke SQL-query de gebruikte tabellen.*

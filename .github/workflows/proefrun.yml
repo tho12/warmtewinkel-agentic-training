@@ -1,46 +1,13 @@
 name: proefrun
-
-# Trainer: draait de hele proefrun met echte modellen, via de repository-secrets
-# GROQ_API_KEY en OPENROUTER_API_KEY. Start handmatig: Actions -> proefrun -> Run workflow.
-# Resultaat: samenvatting in de run (tokens per oefening, evals) + opnames voor de offline-modus als artifact.
-# Let op: telt mee voor de daglimieten van het Groq-account. Niet de dag vóór de training draaien.
 on:
   workflow_dispatch:
-    inputs:
-      provider:
-        description: "groq = volledige proefrun; gemini/openrouter = beperkte run (lage gratis limieten)"
-        type: choice
-        options: [groq, gemini, openrouter]
-        default: groq
-      eval_runs:
-        description: "Hoe vaak de evals draaien (alleen bij groq; deelnemers draaien ze ook vaker)"
-        default: "3"
-
 permissions:
   contents: read
-
 jobs:
   proefrun:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - name: Proefrun
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          EVAL_RUNS: ${{ inputs.eval_runs }}
-          PROVIDER: ${{ inputs.provider }}
-        run: bash trainer/proefrun.sh
-      - name: Samenvatting
-        if: always()
-        run: cat .runs/rapport.md >> "$GITHUB_STEP_SUMMARY" || true
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: proefrun-resultaten
-          path: |
-            .runs/
-            fixtures/
+      - run: bash trainer/proefrun.sh

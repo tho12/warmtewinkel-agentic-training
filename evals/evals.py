@@ -13,7 +13,7 @@ Let op: evals zijn zelf ook code. De checks hieronder zijn simpele heuristieken 
 getallen en woorden). Ze kunnen een goed antwoord afkeuren of een slecht antwoord goedkeuren.
 Bekijk bij twijfel het antwoord zelf. Dat is ook een les.
 
-De gevallen draaien na elkaar (niet tegelijk), zodat je niet onnodig tegen rate limits aanloopt.
+De gevallen gebruiken vaste modelantwoorden en echte tools. Ze meten implementatie en grenzen; geen live modelkwaliteit.
 """
 
 from __future__ import annotations
@@ -171,6 +171,7 @@ def main() -> None:
     parser.add_argument("--only", type=int, nargs="*", help="alleen deze case-id's")
     parser.add_argument("--claim", action="store_true", help="geslaagde evals claimen op het scoreboard")
     args = parser.parse_args()
+    print("SIMULATIE-EVALS: vaste modelantwoorden, echte tools. Dit meet de loop en grenzen, niet modelkwaliteit.")
 
     run_agent, path = load_agent(args.solution)
     cases = [c for c in build_cases() if not args.only or c.id in args.only]

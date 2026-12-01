@@ -1,10 +1,14 @@
+# Lokale simulatie van een agent-trace
+
+Vaste voorbeeldantwoorden, geen live modelkwaliteit. De tools werken op synthetische data.
+
 # Uitgewerkte agent-trace (blok 3)
 
 Gebruik dit als beide providers uitvallen, of om de loop stap voor stap te begrijpen.
 Je kunt dezelfde runs offline afspelen:
 
 ```bash
-LLM_OFFLINE=1 uv run evals/evals.py --solution --only 1 9 12 13
+uv run evals/evals.py --solution --only 1 9 12 13
 ```
 
 ---

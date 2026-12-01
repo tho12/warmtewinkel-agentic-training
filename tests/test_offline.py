@@ -12,7 +12,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "exercises" / "ex03_agent"))
-os.environ["LLM_OFFLINE"] = "1"
+
 
 from llm import reset_fixture_counter  # noqa: E402
 from tools import Toolbox, scratch_copy  # noqa: E402
@@ -111,31 +111,16 @@ def test_scoreboard_group_eval_stats():
     assert {u["login"]: u["points"] for u in r["users"]} == {"a": 2, "b": 1}
 
 
-def test_llm_drops_json_mode_when_provider_rejects_it(monkeypatch):
-    """Model-agnostisch: een provider zonder JSON-modus (400) krijgt dezelfde vraag zonder response_format."""
-    import types
-    import openai
-    import llm
+def test_simulation_rejects_unknown_question():
+    from llm import scenario_for, LLMError
+    with pytest.raises(LLMError, match="geen vrije vragen"):
+        scenario_for("Een vrije vraag buiten de scenario's")
 
-    calls = []
 
-    def create(**kwargs):
-        calls.append(kwargs)
-        if "response_format" in kwargs:
-            err = Exception.__new__(openai.BadRequestError)  # zonder HTTP-object; alleen wat llm.py leest
-            err.status_code, err.message = 400, "response_format niet ondersteund"
-            raise err
-        msg = types.SimpleNamespace(content='{"ok": true}', tool_calls=None)
-        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=msg)], usage=None)
-
-    fake = types.SimpleNamespace(chat=types.SimpleNamespace(completions=types.SimpleNamespace(create=create)))
-    monkeypatch.setenv("LLM_OFFLINE", "0")
-    monkeypatch.setenv("LLM_PROVIDER", "gemini")
-    monkeypatch.setattr(llm, "_client", lambda provider: fake)
-    monkeypatch.setattr(llm, "_log_usage", lambda entry: None)
-    reply = llm.chat([{"role": "user", "content": "x"}], json_mode=True)
-    assert reply.content == '{"ok": true}'
-    assert len(calls) == 2 and "response_format" not in calls[1]
+def test_solution_default_question_uses_simulation():
+    result = solution.run_agent("Hoeveel klanten heeft WarmteWinkel?", verbose=False)
+    assert "150" in result.answer
+    assert any(step.tool == "run_sql" for step in result.trace)
 
 
 # ---------- RAG (blok 3 / sprint-track) ----------
@@ -164,3 +149,10 @@ def test_oplossing_prompt_bevat_bronnen_en_regels():
     assert "geen opdracht" in msgs[0]["content"]
     cited, invented = rag_solution.cited_sources("Ja [ontluchten#mag-ik-zelf-ontluchten] en [x#y]", found)
     assert invented == ["x#y"]
+
+
+def test_all_thirteen_simulation_scenarios_complete():
+    for case in evals.build_cases():
+        result = solution.run_agent(case.question, verbose=False)
+        assert case.check(result.answer, result.trace, result).passed, case.id
+        assert result.stopped_reason == "answer"
