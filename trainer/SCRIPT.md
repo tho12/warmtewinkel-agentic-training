@@ -143,7 +143,7 @@ Vier toetsen die je de hele dag gebruikt. Pijltje omhoog haalt je vorige command
 Bij elk nieuw commando vandaag staat onderaan de slide wat de opties betekenen. Vraag het gerust als iets onduidelijk is.
 ## Slide 11 · Kijken wat je al hebt, en aanvullen
 
-*Iedereen heeft VS Code al. Laat eerst iedereen de vier versies checken; installeer alleen wat ontbreekt. Na winget: VS Code volledig herstarten, anders kent de terminal git of uv nog niet.*
+*Iedereen heeft VS Code al. Laat eerst iedereen de vier versies checken; installeer alleen wat ontbreekt. Na winget: VS Code volledig herstarten, anders kent de terminal git of uv nog niet. Nog steeds niet herkend? Alle vensters sluiten via File → Exit, of de Path-regel uit de README in de terminal plakken.*
 
 Jullie hebben allemaal VS Code al. Daar zit een terminal in: een venster waarin je commando's typt in plaats van te klikken. Open hem via het menu Terminal, New Terminal. Onderin verschijnt PowerShell; dat is de terminal van Windows.
 
@@ -156,6 +156,8 @@ Ontbreekt er iets? Installeer dan alleen dat, met de regel rechts. Winget is het
 Belangrijk: heb je iets geïnstalleerd, sluit VS Code dan helemaal af en open het opnieuw. Een terminal in een VS Code dat al openstond, kent de nieuwe programma's nog niet. Draai daarna de vier versiecommando's nog een keer.
 
 (Lukt winget niet, of zijn er geen installatierechten? Direct naar mij; dan gebruiken we de installers van de websites.)
+
+(Zegt de terminal na de herstart nog steeds dat gh of uv niet herkend wordt? Dan draait er nog een VS Code-venster op de achtergrond. Laat ze alle vensters sluiten via File, Exit. Of plak de Path-regel uit de README in de terminal; die laadt de nieuwe zoekpaden in zonder herstart. Inloggen op GitHub in de VS Code-interface is niet hetzelfde als gh auth login: gh heeft een eigen login nodig.)
 
 ## Slide 12 · Aanmelden en de oefenrepo ophalen
 

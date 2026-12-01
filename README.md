@@ -36,7 +36,15 @@ winget install -e --id GitHub.cli
 winget install -e --id OpenJS.NodeJS.LTS
 ```
 
-**Sluit daarna VS Code helemaal af en open het opnieuw.** Pas dan kent de terminal de nieuwe programma's. Draai de vier versiecommando's nog een keer. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
+**Sluit daarna VS Code helemaal af en open het opnieuw.** Pas dan kent de terminal de nieuwe programma's. Draai de vier versiecommando's nog een keer.
+
+Nog steeds *niet herkend*? Sluit echt álle VS Code-vensters (*File → Exit*). Of laad in de open terminal de nieuwe zoekpaden in:
+
+```powershell
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+```
+
+Dit werkt alleen voor deze terminal; na een herstart van VS Code is het vanzelf goed. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
 
 Geen installatierechten of werkt `winget` niet? De trainer helpt, eventueel met de installers van [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), [GitHub CLI](https://cli.github.com) en [Node.js](https://nodejs.org).
 
