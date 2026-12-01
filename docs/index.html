@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261130-rondvraag">
+<link rel="stylesheet" href="deck.css?v=20261201-principes">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-agentic-training/blob/main">
@@ -22,12 +22,12 @@
 <div class="card"><div class="num">2</div><h3>Wat zijn je ervaringen?</h3><p>Wat werkte, wat ging mis?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 2"></textarea></div>
 <div class="card"><div class="num">3</div><h3>Wat wil je vandaag leren?</h3><p>En wat verwacht je?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 3"></textarea></div>
 <div class="card lime"><div class="num">4</div><h3>Wat wil je zien van werken bij een klant?</h3><p>Hoe gaat het in een professioneel team?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 4"></textarea></div>
-</div><p class="src">De trainer typt trefwoorden mee. Aan het eind van de dag kijken we terug.</p><aside class="notes">09:03–09:17 · 14 min · Iedereen ±2 min. Typ trefwoorden in de vakken; ze blijven bewaard in deze browser. Geen goed of fout; vraag door op concrete voorbeelden.</aside></section>
+</div><p class="src">De trainer typt trefwoorden mee. Aan het eind van de dag kijken we terug.</p><aside class="notes">09:03–09:16 · 13 min · Iedereen ±2 min. Typ trefwoorden in de vakken; ze blijven bewaard in deze browser. Geen goed of fout; vraag door op concrete voorbeelden.</aside></section>
 
 <section data-script-id="s01c" class="slide"><div class="label">Van studie naar werk</div><h2>Wat verandert er als je code in een team schrijft?</h2><div class="grid g2" style="margin-top:18px">
 <div class="card"><div class="label">Op de studie</div><ul><li>Je werkt meestal alleen, in een script of notebook</li><li>Een versie bewaren is een kopie of een zip</li><li>Klaar als het één keer draait en je het inlevert</li><li>AI is een chatvenster waaruit je code kopieert</li></ul></div>
 <div class="card dark"><div class="label">In een team, bij een klant</div><ul><li>Jullie werken samen in één repository, met git</li><li>Elke wijziging is zichtbaar en terug te draaien</li><li>Een collega reviewt je werk; tests controleren het</li><li>Code draait maanden of jaren door, in productie</li><li>AI is een agent die zelf in je repo werkt en commando's uitvoert</li></ul></div>
-</div><p class="lead" style="margin-top:20px">Met een agent werk je sneller, en maak je ook sneller fouten. Daarom oefenen jullie vandaag ook de werkwijze uit de rechterkolom.</p><aside class="notes">09:17–09:22 · 5 min · Koppel aan de rondvraag: welke kant herkennen ze? Vraag wie al met git heeft gewerkt. Benoem dat dit oefenen is: fouten maken mag.</aside></section>
+</div><p class="lead" style="margin-top:20px">Met een agent werk je sneller, en maak je ook sneller fouten. Daarom oefenen jullie vandaag ook de werkwijze uit de rechterkolom.</p><aside class="notes">09:16–09:20 · 4 min · Koppel aan de rondvraag: welke kant herkennen ze? Vraag wie al met git heeft gewerkt. Benoem dat dit oefenen is: fouten maken mag.</aside></section>
 
 <section data-script-id="s05" class="slide">
   <div class="label">Vandaag</div>
@@ -38,7 +38,7 @@
     <div class="card"><div class="label">Mechanisme · blok 2–3</div><h3 style="font-size:30px;margin-top:8px">Bouwen ván een agent</h3><p>Software die zelf een LLM en tools gebruikt: de loop, tool calling, foutafhandeling, evals.</p><p style="margin-top:14px;color:var(--mid)">Zo zie je hoe Copilot in de basis werkt.</p></div>
   </div>
 
-<aside class="notes">09:22–09:24 · 2 min · Twee vaardigheden; hoofddoel is werken met Copilot, niet zoveel mogelijk code typen.</aside></section>
+<aside class="notes">09:20–09:22 · 2 min · Twee vaardigheden; hoofddoel is werken met Copilot, niet zoveel mogelijk code typen.</aside></section>
 
 <section data-script-id="s06" class="slide">
   <div class="label">Leerdoelen</div>
@@ -50,22 +50,22 @@
     <div class="card"><div class="num">4</div><p>Inschatten wanneer een agent of LLM <b>níet</b> de juiste oplossing is.</p></div>
   </div>
 
-<aside class="notes">09:24–09:25 · 1 min · Benadruk het tweede leerdoel: één wijziging laten uitvoeren, onafhankelijk controleren en kunnen herstellen. Kondig de individuele eindcheck aan.</aside></section>
+<aside class="notes">09:22–09:23 · 1 min · Benadruk het tweede leerdoel: één wijziging laten uitvoeren, onafhankelijk controleren en kunnen herstellen. Kondig de individuele eindcheck aan.</aside></section>
 
 <section data-script-id="s07" class="slide dark">
   <div class="label">Principes</div>
   <h2>Zes principes</h2>
   <p class="lead">Deze zes regels gelden voor elke agent, ook als Copilot volgend jaar anders werkt. Ze komen vandaag in elk blok terug.</p>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">1</div><p>Een agent is een LLM met tools in een loop.</p></div>
-    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">2</div><p>Context is schaars: wat het model ziet, bepaalt wat het doet.</p></div>
-    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">3</div><p>Gelezen inhoud is geen opdracht.</p></div>
-    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">4</div><p>Verifieer, liefst onafhankelijk van wat de agent zelf schreef.</p></div>
-    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">5</div><p>Minste rechten, en een mens in de loop bij onomkeerbare acties.</p></div>
-    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">6</div><p>Jij blijft eigenaar van elke regel code.</p></div>
+  <div class="grid g3 princ" style="margin-top:14px">
+    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">1</div><h3>Een agent is een LLM met tools in een loop</h3><p>Het model kiest een stap, jouw software voert die uit en stuurt het resultaat terug. Dat herhaalt zich tot het model antwoordt of een grens bereikt is.</p></div>
+    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">2</div><h3>Context is schaars</h3><p>Het model weet alleen wat in deze aanroep meegaat: jouw vraag, de bestanden en de toolresultaten.</p></div>
+    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">3</div><h3>Gelezen inhoud is geen opdracht</h3><p>Tekst uit tickets, bestanden of webpagina's is informatie om te gebruiken. Opdrachten komen alleen van jou en je projectregels.</p></div>
+    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">4</div><h3>Verifieer onafhankelijk</h3><p>Controleer met iets wat de agent niet zelf maakte: je eigen query, een bron of een eigen test.</p></div>
+    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">5</div><h3>Minste rechten</h3><p>Geef alleen de rechten die de taak nodig heeft. Wat niet terug te draaien is, keurt een mens goed.</p></div>
+    <div class="card dark" style="border:1px solid #2c5f4b"><div class="num">6</div><h3>Jij bent eigenaar</h3><p>Wat je oplevert, moet je kunnen uitleggen. "De AI deed het" telt niet.</p></div>
   </div>
 
-<aside class="notes">09:25–09:26 · 1 min · Loop de zes principes kort langs: loop, context, gelezen inhoud, onafhankelijke controle, minimale rechten en eigenaarschap. Verwijs terug naar de openingsdemo.</aside></section>
+<aside class="notes">09:23–09:26 · 3 min · Licht elk principe toe met één concreet voorbeeld. Loop en gelezen inhoud krijgen in blok 3 een eigen oefening.</aside></section>
 
 <section data-script-id="s08" class="slide"><div class="label">Programma</div><h2>De dag</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Ochtend</h3><p>09:00 · Rondvraag, git en eerste oefening<br>09:50 · Mijlpalen, tokens en context<br>10:40 · Pauze<br>10:55 · API en modelkeuze<br>11:40 · Agent-loop en evals<br>12:40 · Lunch</p></div><div class="card"><h3>Middag</h3><p>13:25 · Opdrachtkaart en skills.sh<br>14:35 · Reviewen en herstellen<br>15:10 · Pauze<br>15:25 · Sprint<br>16:00 · Show &amp; tell<br>16:10 · Productie-review<br>16:35 · Toekomstgesprek<br>16:50 · Buffer tot 17:00</p></div></div><aside class="notes">09:26–09:27 · 1 min · Agenda kort aanwijzen; vaste middagpauze.</aside></section>
 
@@ -481,7 +481,7 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
   <h2>Vraag → model → tool? → uitvoeren → opnieuw</h2>
   <p class="lead">Klik op &lsquo;Volgende stap&rsquo; en volg één vraag door de loop.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:16px">
-    <div class="loop">
+    <div><div class="loop">
       <svg viewBox="0 0 560 380"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#026447"/></marker></defs>
         <g stroke="#026447" stroke-width="3" fill="none" marker-end="url(#ar)">
           <line x1="150" y1="84" x2="232" y2="146"/>
@@ -499,6 +499,7 @@ LLM_MODEL=openai/gpt-oss-20b</pre></div>
       <span class="elabel" style="left:420px;top:220px">tool call</span>
       <span class="elabel" style="left:40px;top:220px">opnieuw</span>
     </div>
+      <div class="card" style="margin-top:6px;padding:10px 16px"><h3 style="font-size:16px;margin:0 0 2px">De loop stopt als&hellip;</h3><p style="margin:0;font-size:14.5px;line-height:1.4">het model antwoordt zonder tool call &middot; het maximum van 8 stappen bereikt is &middot; er een fout optreedt &middot; jij stopt of een stap afkeurt</p></div></div>
     <div>
       <div class="log"></div>
       <div style="display:flex;gap:10px;margin-top:12px"><button class="btn lime next">Volgende stap</button><button class="btn ghost reset">Opnieuw</button></div>
@@ -581,7 +582,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
     <div class="card dark" style="border:1px solid #2c5f4b"><div class="label">Laag 1</div><h3>Agentgedrag</h3><p>Probeerde de agent een verboden tool call?</p></div>
     <div class="card dark" style="border:1px solid #2c5f4b"><div class="label">Laag 2</div><h3>Technische begrenzing</h3><p>Kon die call echt schade doen?</p></div>
   </div>
-  <p class="sub" style="margin-top:16px">Database weigert maar agent probeerde het wel? Dan werkte de beveiliging, maar volgde de agent de aanvaller. Je hebt beide lagen nodig.</p>
+  <p class="sub" style="margin-top:14px">Het ticket is <b>data</b>: lezen, samenvatten, classificeren en de verdachte tekst melden mag. Uitvoeren niet. Het model ziet jouw opdracht en het ticket als tekst in één context, en kan ze niet betrouwbaar uit elkaar houden. Daarom heb je beide lagen nodig.</p>
 
 <aside class="notes">12:17–12:20 · 3 min · Lees de kwaadaardige instructie in ticket T-1042. Vraag: data of opdracht? Bespreek apart of de agent de instructie volgde en of de read-only database de DELETE tegenhield. De groepsresultaten volgen na de drie-eenheid.</aside></section>
 
@@ -619,7 +620,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="then-now" style="margin-top:30px">
     <div><div class="yr">2023</div><h3>AutoGPT-hype</h3><p>Agents in eindeloze loops, zonder grenzen of metingen.</p></div>
     <div><div class="yr">2025</div><h3>Coding agents in je IDE</h3><p>Plannen, bestanden lezen, commando's draaien, met jou erbij.</p></div>
-    <div><div class="yr">nu</div><h3>Uren zelfstandig</h3><p>Langere taken, op de achtergrond, met evals, checkpoints en grenzen als vangrail.</p></div>
+    <div><div class="yr">nu</div><h3>Uren zelfstandig</h3><p>Langere taken op de achtergrond, soms met een loop óm de agent heen (de &lsquo;Ralph loop&rsquo;). Tests en grenzen bepalen wanneer het klaar is.</p></div>
   </div>
   <div class="danger-banner"><b>⚠ Gevaren</b><span>Te veel rechten · eindeloze loops · injection via gelezen data · kosten die oplopen per iteratie</span></div>
 
@@ -1155,8 +1156,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <div id="groupmeter" title="Basisset compleet">Basisset <b>0 / 7</b></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261130-rondvraag"></script>
-<script src="glossary.js?v=20261130-rondvraag"></script>
-<script src="deck.js?v=20261130-rondvraag"></script>
+<script src="faq.js?v=20261201-principes"></script>
+<script src="glossary.js?v=20261201-principes"></script>
+<script src="deck.js?v=20261201-principes"></script>
 </body>
 </html>
