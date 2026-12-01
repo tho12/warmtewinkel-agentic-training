@@ -10,46 +10,57 @@ WarmteWinkel B.V. bestaat niet.
 - **Demoscript:** [trainer/DEMOSCRIPT.md](trainer/DEMOSCRIPT.md), alle live demo's met vangnet
 - **Proefrun met een deelnemersaccount:** [trainer/CHECK_TESTACCOUNT.md](trainer/CHECK_TESTACCOUNT.md)
 - **Standaard:** GitHub Copilot in **Visual Studio Code (VS Code)**; niet de aparte Visual Studio IDE
-- **Scoreboard:** `docs/scoreboard.html`
+- **Scoreboard:** `docs/scoreboard.html` — pas na de lunch, vrijwillig; de ochtend telt niet mee
 
-## Vooraf (±45–60 min, uiterlijk een week voor de training)
+## Setup doen we samen op de dag — 09:20–10:05
 
-1. Installeer: [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com),
-   [uv](https://docs.astral.sh/uv/) (regelt Python voor je) en de [GitHub CLI](https://cli.github.com) (`gh`).
-2. Haal de repo, inclusief de oefendata in `data/`, naar je laptop. Open een terminal en typ:
+**Geen voorbereidend huiswerk.** Neem je laptop en lader mee en zorg dat je kunt inloggen op je werk- en GitHub-account, inclusief MFA. Je hoeft vooraf niets te installeren, te clonen of te testen. De trainer regelt met de organisatie de Copilot-toegang, installatiebevoegdheden en een werkende uitwijk; dat is geen deelnemersopdracht.
 
-   ```bash
-   gh auth login                                              # eenmalig: log in met je GitHub-account
-   gh repo fork tho12/warmtewinkel-agentic-training --clone   # eigen kopie op GitHub + naar je laptop
-   cd warmtewinkel-agentic-training
-   git remote -v                                              # origin = jouw fork, upstream = trainer
-   ```
+### 1. Installeren — eerste 15 minuten
 
-   Nog nooit gecommit op deze laptop? Vertel git eenmalig wie je bent:
+Open samen de installatiepagina’s voor [VS Code](https://code.visualstudio.com), [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/), [GitHub CLI](https://cli.github.com) en [Node.js](https://nodejs.org). Gebruik goedgekeurde installers; de trainer helpt bij besturingssysteem en rechten. Node moet minimaal versie 18 zijn voor onze vastgezette skills-CLI. Python wordt via uv geregeld.
 
-   ```bash
-   git config --global user.name "Voornaam Achternaam"
-   git config --global user.email "jij@voorbeeld.nl"
-   ```
+Open na installatie een nieuwe terminal in VS Code en controleer:
 
-   Open daarna de map in VS Code (*File → Open Folder*). Wat er gebeurde: `fork` maakt een eigen kopie
-   van de repo op jouw GitHub-account, `--clone` haalt die kopie naar je laptop.
-   Heeft de trainer later iets bijgewerkt? Haal het op met `git pull upstream main`.
+```bash
+git --version
+uv --version
+gh --version
+node --version
+npx --version
+```
 
-   Liever zonder `gh`? Klik op GitHub op **Fork** en typ dan
-   `git clone https://github.com/<jouw-gebruikersnaam>/warmtewinkel-agentic-training.git`.
-3. Er zijn **geen losse modelaccounts of API-sleutels** nodig. `.env` is optioneel voor scoreboardclaims en de [live route](trainer/LIVE_ENDPOINTS.md); de standaardroute heeft geen keys nodig. De trainer bevestigt je Copilot-toegang vooraf.
-4. Open je oefenmap in VS Code. Gebruik uitsluitend de synthetische oefendata; geen echte klantbestanden.
-5. **GitHub Copilot in VS Code:** meld je aan met het GitHub-account met de bevestigde Copilot-licentie.
-   Open Copilot Chat en controleer dat **Agent** beschikbaar is. Houd handmatige goedkeuringen aan.
-   Copilot CLI is niet nodig. De trainer bevestigt vooraf toegang, organisatiebeleid en gebruiksbudget.
-   Installeer ook **Node.js 18+** voor de gezamenlijke skills.sh-oefening. We gebruiken CLI-versie `skills@1.5.0`, die Node 18 ondersteunt. Test `node --version` en `DISABLE_TELEMETRY=1 npx skills@1.5.0 --help`.
-   De trainer test de installatie van één skill voor Copilot; deelnemers installeren die tijdens blok 4.
-6. Draai `uv run check_setup.py`. Alles groen?
-7. Vraag Copilot in VS Code: *"Draai `uv run check_setup.py --agent` en vertel me de uitkomst."*
-   Hij moet het commando zelf uitvoeren. Daarmee claimt hij `setup-ok`, en weet de trainer dat je klaar bent.
-8. Open je fork één keer in een **Codespace** (knop *Code → Codespaces*) en draai daar `uv run check_setup.py`.
-   Dat is je uitwijk als je laptop op de dag niet meewerkt.
+### 2. Aanmelden en de oefenmap openen — volgende 15 minuten
+
+```bash
+gh auth login
+gh repo fork tho12/warmtewinkel-agentic-training --clone
+cd warmtewinkel-agentic-training
+git remote -v
+```
+
+`origin` is jouw fork, `upstream` de trainerrepo. Heb je al een fork? Clone die met `gh repo clone <jouw-gebruikersnaam>/warmtewinkel-agentic-training`; laat de trainer helpen als `upstream` ontbreekt. Werk je in een duo, dan gebruiken jullie één oefenmap; deel geen wachtwoorden.
+
+Stel voor deze oefenrepo je git-naam en e-mail in:
+
+```bash
+git config user.name "Voornaam Achternaam"
+git config user.email "jij@voorbeeld.nl"
+```
+
+Open de map in VS Code via **File → Open Folder**. Meld je bij GitHub Copilot aan met het account waarvoor de organisatie toegang heeft geregeld. Open Copilot Chat, controleer **Agent** en houd handmatige goedkeuringen aan. VS Code is onze app; Copilot CLI en de aparte Visual Studio IDE zijn niet nodig.
+
+### 3. Samen controleren — laatste 15 minuten
+
+```bash
+uv run --python 3.12 check_setup.py
+```
+
+Vraag daarna aan Copilot: *“Draai `uv run check_setup.py --agent` en vertel me de uitkomst.”* Bekijk samen of het commando echt is uitgevoerd. Laat de uitvoer aan de trainer zien. **Dit maakt geen claim of score aan.** De checker controleert lokale vereisten, niet zelfstandig je Copilot-licentie of toolgebruik.
+
+Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor een afwijkende scoreboardrepo of de latere [live route](trainer/LIVE_ENDPOINTS.md). Vandaag gebruiken we standaard simulatie en uitsluitend synthetische oefendata.
+
+**Na 30 minuten nog geblokkeerd?** Ga met hulp van de trainer op een werkende laptop in een duo verder. Wissel bediener en reviewer. De trainer kan een vooraf geteste, goedgekeurde reserveomgeving aanbieden; een Codespace is geen verplichte tweede setup. Ben je eerder klaar, verken dan de mappen en noteer een vraag. Begin nog niet met oefeningen vooruit.
 
 ## Structuur
 
@@ -88,15 +99,27 @@ Windows: gebruik in VS Code de terminal *Git Bash* of PowerShell 7. In de oude W
 
 Vuistregel: **commit vóór bestandswijzigingen**. Git kan vastgelegde bestanden herstellen, geen verstuurde gegevens of externe acties. Een schone `git status` zegt niets over genegeerde bestanden of netwerkverkeer.
 
-## Handige commando's
+## Ochtend: lokale feedback, geen punten
 
 ```bash
-uv run exercises/ex03_agent/agent.py "Hoeveel klanten zijn er?"   # jouw agent
-uv run evals/evals.py --claim                                     # evals op jouw agent, resultaat naar de groepsslide
-uv run claim.py bug-caught --evidence "uitleg of link"             # punten claimen
-uv run llm.py                                                     # beschikbare simulatievragen
-uv run pytest -q                                                  # tests
+uv run exercises/ex03_agent/agent.py "Hoeveel klanten heeft WarmteWinkel?"
+uv run evals/evals.py --only 1 13       # eigen trace onderzoeken, geen claim
+uv run llm.py                          # beschikbare simulatievragen
+uv run pytest -q                       # tests
 ```
+
+## Middag: vrijwillige competitie vanaf 13:15
+
+Alleen nieuw bewijs uit middagopdrachten telt. Geen punten voor setup, ochtendwerk of snelheid. Dezelfde begeleiding voor wie niet meedoet. Bekijk bewijs met een buur voordat je claimt; vermeld samenwerking in de toelichting.
+
+```bash
+uv run claim.py hello-world                              # verbinding testen, nul punten
+uv run claim.py bug-caught --evidence "uitleg of link"
+uv run claim.py independent-test --evidence "bron en controle"
+uv run claim.py prod-review --evidence "drie ontbrekende productiestappen"
+```
+
+Claims worden GitHub-issues met je gebruikersnaam en toelichting, zichtbaar op het scoreboard. Andere middagclaims staan in `scoreboard/achievements.yaml`. Oude ochtendclaims zijn uitgeschakeld; ook bestaande issues daarvoor tellen niet mee.
 
 **Live en simulatie zijn verschillend.** Copilot in VS Code is de live coding agent. De kleine Python-agent gebruikt `llm.py` met vaste scenario-antwoorden: de tools draaien echt, maar de modelantwoorden veranderen niet met je prompt. Scenario-evals meten implementatie en grenzen, geen modelkwaliteit. Vrije vragen stel je aan Copilot; exacte oefenvragen staan in `fixtures/scenarios.json`.
 

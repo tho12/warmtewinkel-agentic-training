@@ -2,9 +2,11 @@
 
 Gebruik uitsluitend de synthetische data en dezelfde Copilot in VS Code als deelnemers. Demo's zijn inbegrepen in de slidetijd. Toon eerst de verwachting, dan de uitvoering en de controle. Een opname of simulatie benoem je als zodanig.
 
-## Opening — welke stappen neemt Copilot over?
+## Na de gezamenlijke setup — welke stappen neemt Copilot over?
 
 Nieuwe Copilot-chat in de oefenrepo, Agent, handmatige goedkeuring. Vraag hoeveel klanten er zijn, met read-only toegang en de query plus uitvoer. Laat eerst voorspellen welke context nodig is. Controleer de voorgestelde terminalopdracht vóór goedkeuring. Laat na afloop `git status` zien: dit ziet bestandswijzigingen, niet het versturen van gegevens. Vangnet: opname of duo.
+
+De ochtend gebruikt geen scoreboard of claims. check_setup.py --agent toont alleen lokale gereedheid.
 
 ## Modellen binnen één app
 

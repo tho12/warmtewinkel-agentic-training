@@ -1,10 +1,10 @@
-"""Controleer je setup vóór de training.
+"""Controleer je setup tijdens het gezamenlijke installatieblok.
 
     uv run check_setup.py            # zelf draaien
     uv run check_setup.py --agent    # laat je coding agent dit draaien (bewijs dat tool calls werken)
 
 Dit controleert lokale tools, database, simulatie en GitHub CLI. Geen model-API-account nodig.
-Met --agent wordt bij succes automatisch `setup-ok` geclaimd, zodat de trainer het ziet.
+Met --agent wordt alleen lokaal .setup_ok geschreven. Toon de uitvoer aan de trainer; geen claim.
 """
 
 from __future__ import annotations
@@ -84,6 +84,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent", action="store_true", help="gedraaid door je coding agent")
     args = parser.parse_args()
+    results.clear()
 
     print("WarmteWinkel setup-check\n")
     check_python()
@@ -96,13 +97,11 @@ def main() -> None:
     failed = [r for r in results if r[0] == FAIL]
     print()
     if failed:
-        print(f"{len(failed)} probleem/problemen. Los ze op en draai opnieuw. Lukt het niet? Mail de trainer.")
+        print(f"{len(failed)} probleem/problemen. Los ze op en draai opnieuw. Lukt het niet? Vraag de trainer; werk na 30 minuten samen op een werkende laptop.")
         sys.exit(1)
     print("Alles groen.")
     if args.agent:
         (ROOT / ".setup_ok").write_text("ok\n", encoding="utf-8")
-        subprocess.run([sys.executable, str(ROOT / "claim.py"), "setup-ok",
-                        "--evidence", "check_setup.py --agent geslaagd"], check=False)
         print("Setup-check geslaagd. Controleer in Copilot Chat dat de agent dit commando daadwerkelijk uitvoerde; --agent alleen bewijst dat niet.")
     else:
         print("Laat nu Copilot in VS Code dit script draaien: vraag hem 'Draai `uv run check_setup.py --agent` "

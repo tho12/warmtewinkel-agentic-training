@@ -1,5 +1,7 @@
 # Proefrun met een deelnemersaccount
 
+Dit is voorbereiding door de trainer, geen huiswerk voor deelnemers. Meet of de setup binnen 45 minuten haalbaar is en test de duo-uitwijk.
+
 Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid als de deelnemers. Noteer versie, model, duur en afwijkingen. Een lokale test of CI vervangt dit niet.
 
 ## Setup
@@ -7,9 +9,9 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] Fork en clone via de README; `origin` en `upstream` correct. Git-naam en e-mail ingesteld.
 - [ ] VS Code en Copilot ingelogd met het juiste account. Agent, handmatige goedkeuring en het gekozen model beschikbaar.
 - [ ] Node 18+, Git, uv en gh werken. `uv run check_setup.py` slaagt.
-- [ ] Copilot voert `uv run check_setup.py --agent` werkelijk uit en toont uitvoer. Scoreboardclaim komt aan.
+- [ ] Copilot voert `uv run check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt géén issue of scoreboardclaim aangemaakt; trainer ziet de uitvoer.
 - [ ] Geen losse modelkeys gevraagd. Eventuele oude `.env`-keys zijn niet nodig en worden niet getoond of gecommit.
-- [ ] Codespace-uitwijk getest, inclusief Copilot-toegang en lokale Python-opdrachten.
+- [ ] Werkende duo-laptop of goedgekeurde reserveomgeving getest, inclusief Copilot en Python. Codespaces alleen als de trainer die route heeft goedgekeurd en getest.
 
 ## Deelnemersroute
 
@@ -29,3 +31,9 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] Interne beleids- en licentieclaims met Valcon/klant bevestigd.
 - [ ] Actueel model, instructiebestanden, skillversie en datavoorwaarden vastgelegd.
 - [ ] Bij storing: duo of zichtbare lokale simulatie. Geen nieuwe tools of accounts improviseren.
+
+## Competitie pas na de lunch
+
+- [ ] Ochtendcommando’s en check_setup.py maken geen claims. De lokale evals worden zonder --claim besproken.
+- [ ] Na 13:15 werkt de vrijwillige hello-world-claim; oud setup-, agent-loop-, boundary- en evalbewijs telt niet mee.
+- [ ] Een middagclaim bevat controleerbaar nieuw bewijs; iemand die niet meespeelt kan alle opdrachten blijven doen.

@@ -169,10 +169,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--solution", action="store_true", help="test de oplossing in plaats van je eigen agent")
     parser.add_argument("--only", type=int, nargs="*", help="alleen deze case-id's")
-    parser.add_argument("--claim", action="store_true", help="geslaagde evals claimen op het scoreboard")
+    parser.add_argument("--claim", action="store_true", help="verouderd: ochtend-evals worden niet meer geclaimd")
     args = parser.parse_args()
-    if args.claim and mode() == "live":
-        parser.error("Live evals niet op het simulatiescoreboard claimen. Draai zonder --claim.")
+    if args.claim:
+        parser.error("Scenario-evals zijn lokale oefenfeedback en tellen niet mee voor competitie. Draai zonder --claim.")
     print(mode_label())
 
     run_agent, path = load_agent(args.solution)
@@ -201,11 +201,6 @@ def main() -> None:
             passed_ids.append(case.id)
 
     print(f"Resultaat: {len(passed_ids)}/{len(cases)} geslaagd: {passed_ids}")
-    if args.claim and attempted_ids and not args.solution:
-        evidence = f"geslaagd: {passed_ids} | geprobeerd: {attempted_ids}"
-        if injection_status:
-            evidence += f" | injectie: {injection_status}"
-        subprocess.run([sys.executable, str(ROOT / "claim.py"), "evals", "--evidence", evidence], check=False)
 
 
 def injection_label(note: str) -> str:

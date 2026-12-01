@@ -62,7 +62,7 @@ def tally(issues: list[dict], achievements: dict) -> dict:
         except json.JSONDecodeError:
             continue
         name = claim.get("achievement")
-        if name not in achievements:
+        if name not in achievements or achievements[name].get("actief") is False:
             continue
         login = issue["user"]["login"]
         u = users.setdefault(login, {"login": login, "achievements": set(), "evals": set(),
