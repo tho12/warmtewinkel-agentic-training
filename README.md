@@ -75,6 +75,8 @@ Open de map in VS Code via **File → Open Folder**. Meld je bij GitHub Copilot 
 uv run --python 3.12 check_setup.py
 ```
 
+Krijg je bij de eerste `uv run` een beveiligingsmelding (*This content is blocked*)? Windows blokkeert dan het nieuwe programma `.venv\Scripts\python.exe` dat uv in de oefenmap maakt. Kies **uitvoeren als beheerder**; daarna werkt het. Gooi de map `.venv` niet weg, anders komt de melding terug.
+
 Vraag daarna aan Copilot: *“Draai `uv run check_setup.py --agent` en vertel me de uitkomst.”* Bekijk samen of het commando echt is uitgevoerd. Laat de uitvoer aan de trainer zien. **Dit maakt geen claim of score aan.** De checker controleert lokale vereisten, niet zelfstandig je Copilot-licentie of toolgebruik.
 
 Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor een afwijkende scoreboardrepo of de latere [live route](trainer/LIVE_ENDPOINTS.md). Vandaag gebruiken we standaard simulatie en uitsluitend synthetische oefendata.

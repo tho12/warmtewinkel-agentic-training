@@ -9,6 +9,8 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] Fork en clone via de README; `origin` en `upstream` correct. Git-naam en e-mail ingesteld.
 - [ ] VS Code en Copilot ingelogd met het juiste account. Agent, handmatige goedkeuring en het gekozen model beschikbaar.
 - [ ] Node 18+, Git, uv en gh werken. `uv run check_setup.py` slaagt.
+- [ ] Na `winget`: VS Code volledig afgesloten (*File → Exit*) en opnieuw geopend; anders zijn `gh` en `uv` niet herkend. (Proefrun 1 december: zo opgelost.)
+- [ ] Eerste `uv run`: Windows blokkeert `.venv\Scripts\python.exe` (*This content is blocked*). Eenmalig als beheerder goedkeuren werkt (proefrun 1 december). Test of de melding terugkomt na `Remove-Item -Recurse -Force .venv`.
 - [ ] Copilot voert `uv run check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt géén issue of scoreboardclaim aangemaakt; trainer ziet de uitvoer.
 - [ ] Geen losse modelkeys gevraagd. Eventuele oude `.env`-keys zijn niet nodig en worden niet getoond of gecommit.
 - [ ] Werkende duo-laptop of goedgekeurde reserveomgeving getest, inclusief Copilot en Python. Codespaces alleen als de trainer die route heeft goedgekeurd en getest.
@@ -29,6 +31,7 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 
 - [ ] `bash trainer/proefrun.sh` groen; opnames en lokale trace klaar.
 - [ ] Interne beleids- en licentieclaims met Valcon/klant bevestigd.
+- [ ] Copilot-tegoed: de Free-tier liet bij de proefrun 200 credits zien (1 credit = $0,01). Noteer de stand vóór en ná de hele proefrun en reken om naar zeven deelnemers. Bevestig ook of de Free-tier op een eigen account binnen het Valcon-beleid voor deze training valt.
 - [ ] Actueel model, instructiebestanden, skillversie en datavoorwaarden vastgelegd.
 - [ ] Bij storing: duo of zichtbare lokale simulatie. Geen nieuwe tools of accounts improviseren.
 

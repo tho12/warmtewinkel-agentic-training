@@ -176,11 +176,13 @@ cd betekent change directory: je stapt de nieuwe map in. Met git config vertel j
 Tot slot Copilot. Klik in VS Code op het chat-icoon, meld je aan met het GitHub-account waarvoor de licentie geregeld is, en kies Agent.
 ## Slide 13 · Controleren of alles werkt
 
-*Rood bij check_setup: lees de regel voor en los samen op. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.*
+*Rood bij check_setup: lees de regel voor en los samen op. Beveiligingsmelding bij de eerste uv run: Windows blokkeert het nieuwe .venv\Scripts\python.exe; als beheerder goedkeuren, daarna werkt het. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.*
 
 Laatste stap: controleren. Open in het nieuwe VS Code-venster met de oefenmap de terminal via Terminal, New Terminal. Die staat dan meteen in de goede map.
 
 Typ uv run check_setup.py. Uv run betekent: voer dit Python-script uit met de juiste Python-versie en de juiste pakketten. Min min python 3.12 kiest Python 3.12. Dat is een klein script dat alles nakijkt. Je wilt een rijtje OK zien. Staat er FOUT, lees de regel dan voor; dan lossen we het samen op.
+
+Krijg je een melding dat de inhoud geblokkeerd is? Dat is Windows-beveiliging: uv maakt in de oefenmap een nieuw programma, en Windows kent dat nog niet. Kies uitvoeren als beheerder. Daarna werkt het; gooi de map .venv niet weg.
 
 En dan het eerste werk voor Copilot. Typ in de chat: draai uv run check_setup.py --agent en vertel me de uitkomst. Min min agent is een optie van ons eigen script: dan meldt het dat een agent het draaide. Copilot vraagt toestemming om het commando uit te voeren. Lees het, en keur het goed. Dat is meteen je eerste kennismaking met een agent: hij doet een voorstel, jij beslist.
 
