@@ -131,11 +131,11 @@ De eerste vijftien minuten installeren we VS Code, Git, uv, GitHub CLI en Node. 
 
 Na dertig minuten kijk ik wie nog vastzit. Dan ga je samen op een werkende laptop verder, zodat iedereen de eerste oefening kan doen. Deel geen wachtwoorden. Eén bedient, de ander kijkt mee; wissel bij de volgende opdracht. Een goedgekeurde reserveomgeving is een uitwijk van de trainer, geen extra installatie die iedereen moet doorlopen.
 
-Ben je eerder klaar? Bekijk de mappen data en exercises en noteer een vraag. Nog geen oefeningen vooruitmaken. Technische problemen zijn geen achterstand.
+Ben je eerder klaar? Doe alvast de git-opfrisser in exercises/ex00_start/GIT_OPFRISSER.md. Die doen we straks ook samen; dan kun je je buur helpen. Technische problemen zijn geen achterstand.
 
 ## Slide 10 · Git is je vangnet als een agent meewerkt
 
-*10:05–10:15 · 10 min · 2 min uitleg, 6 min zelf status/log/remotes proberen, 2 min vragen. Branches en pull requests komen later.*
+*10:05–10:15 · 10 min · 2 min uitleg, 6 min git-opfrisser, 2 min vragen. Wie git al kent, helpt de buur. Branches en pull requests komen later.*
 
 Voordat we de agent loslaten, eerst het belangrijkste vangnet: git. Wie heeft al eens met git gewerkt? (Handen tellen; pas het tempo aan.)
 
@@ -147,7 +147,11 @@ Jullie hebben git al gebruikt zojuist bij de gezamenlijke setup. Met gh repo for
 
 Voor het werk met de agent zijn vier commando's genoeg. git status: welke bestanden zijn gewijzigd? git diff: wat is er precies veranderd? git add en git commit: leg de huidige stand vast. En git restore: gooi wijzigingen weg die je nog niet hebt vastgelegd.
 
-Probeer het nu. Open in VS Code de terminal via het menu Terminal, New Terminal. Typ git status. Je ziet als het goed is: niets te committen, alles schoon. Typ dan git log --oneline -3. Dat zijn de laatste drie commits in deze repo. En typ git remote -v. Origin is jouw fork, upstream is de repo van de trainer.
+Nu de opfrisser, zes minuten. Wie git al kent, helpt zijn buur. Open in VS Code de terminal via het menu Terminal, New Terminal. Volg de stappen op de slide; de uitgebreide versie met hulp bij foutmeldingen staat in exercises/ex00_start/GIT_OPFRISSER.md.
+
+Eén: git status. Je ziet als het goed is: niets te committen, alles schoon. Twee: maak in VS Code een bestand notities.md met één regel en sla het op. Drie: git status opnieuw. Het bestand staat rood: git ziet het, maar houdt het nog niet bij. Vier: git add notities.md en git commit -m "Eerste notitie". Nu is de stand vastgelegd; git log --oneline laat je commit bovenaan zien. Vijf: verander de regel en typ git diff. Rood is weg, groen is nieuw. Zo bekijk je straks wat de agent veranderde. Zes: git restore notities.md. De wijziging is weg en de map is weer schoon.
+
+(Loop rond. Drie fouten die je gaat zien. "Please tell me who you are": laat ze git config --global user.name en user.email instellen. Een editor die opent omdat -m ontbrak: in Vim typ je :q! en Enter. En "not a git repository": de terminal staat in de verkeerde map.)
 
 (Loop rond bij wie git nog niet gebruikte. Krijgt iemand "not a git repository"? Dan staat de terminal in de verkeerde map: open de oefenrepo via File, Open Folder.)
 
@@ -953,7 +957,7 @@ Wat moet je zelf blijven oefenen om het werk van een agent te kunnen beoordelen?
 
 ## Slide 82 · Schrijf op wat je deze maand met een agent gaat doen.
 
-*16:49–16:50 · 1 min · Schrijf één voornemen op. *
+*16:49–16:50 · 1 min · Schrijf één voornemen op.*
 
 Schrijf één ding op dat je deze maand met een agent gaat doen, met een controle erbij. Bewaar je opdrachtkaart en je bewijs. We hebben tot 17:00 tien minuten buffer voor uitloop en laatste vragen. Bedankt!
 

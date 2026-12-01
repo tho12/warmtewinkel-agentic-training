@@ -66,7 +66,7 @@ Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor
 
 | Pad | Wat | Blok |
 | --- | --- | --- |
-| `exercises/ex00_start/` | Eerste opdracht met Copilot, na de rondvraag en de git-uitleg | 0 |
+| `exercises/ex00_start/` | Git-opfrisser (`GIT_OPFRISSER.md`) en eerste opdracht met Copilot | 0 |
 | `llm.py`, `fixtures/` | Standaard simulatie; optionele live modelverbinding via `.env` | 3 |
 | `exercises/ex02_context/` | Modellen vergelijken in Copilot, CSV-datastroom en JSON controleren | 2 |
 | `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | 3 |
