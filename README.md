@@ -38,7 +38,7 @@ WarmteWinkel B.V. bestaat niet.
 
    Liever zonder `gh`? Klik op GitHub op **Fork** en typ dan
    `git clone https://github.com/<jouw-gebruikersnaam>/warmtewinkel-agentic-training.git`.
-3. Er zijn **geen losse modelaccounts of API-sleutels** nodig. `.env` is alleen optioneel voor een afwijkende `TRAINING_REPO` voor scoreboardclaims. De trainer bevestigt je Copilot-toegang vooraf.
+3. Er zijn **geen losse modelaccounts of API-sleutels** nodig. `.env` is optioneel voor scoreboardclaims en de [live route](trainer/LIVE_ENDPOINTS.md); de standaardroute heeft geen keys nodig. De trainer bevestigt je Copilot-toegang vooraf.
 4. Open je oefenmap in VS Code. Gebruik uitsluitend de synthetische oefendata; geen echte klantbestanden.
 5. **GitHub Copilot in VS Code:** meld je aan met het GitHub-account met de bevestigde Copilot-licentie.
    Open Copilot Chat en controleer dat **Agent** beschikbaar is. Houd handmatige goedkeuringen aan.
@@ -56,7 +56,7 @@ WarmteWinkel B.V. bestaat niet.
 | Pad | Wat | Blok |
 | --- | --- | --- |
 | `exercises/ex00_start/` | Eerste opdracht met Copilot, na de rondvraag en de git-uitleg | 0 |
-| `llm.py`, `fixtures/` | Expliciete lokale simulatie met vaste antwoorden; geen modelverbinding | 3 |
+| `llm.py`, `fixtures/` | Standaard simulatie; optionele live modelverbinding via `.env` | 3 |
 | `exercises/ex02_context/` | Modellen vergelijken in Copilot, CSV-datastroom en JSON controleren | 2 |
 | `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | 3 |
 | `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | 3 |
@@ -66,7 +66,6 @@ WarmteWinkel B.V. bestaat niet.
 | `exercises/ex07_rag/` | RAG: zoeken in de FAQ (`data/faq`) en antwoorden mét bron | 3 (optioneel) / 6 |
 | `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
 | `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |
-
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
 | `claim.py`, `scoreboard/` | Scoreboard: claims over oefenbewijs als GitHub-issue, telling via een Action | |
 
@@ -108,3 +107,9 @@ uv run pytest -q                                                  # tests
 ## Na de training
 
 Blijf werken met Copilot in VS Code binnen je beschikbare licentie en limieten. Kies één kleine taak, één projectregel of skill en een onafhankelijke controle. Andere coding agents zijn optioneel; de geoefende werkwijze blijft hetzelfde.
+
+## Later oefenen met een echt model
+
+De simulatie blijft standaard. Met `LLM_MODE=live` en een OpenAI-compatible Chat Completions-endpoint in `.env` werken dezelfde agent-oefening en evals tegen een echt model, ook met vrije vragen. Meerdere endpointprofielen kunnen naast elkaar bestaan; je kiest er expliciet één. Er is geen automatische fallback. Zie [configuratie, trainerdemo en beperkingen](trainer/LIVE_ENDPOINTS.md).
+
+Live antwoorden kunnen verschillen en injectiongedrag ligt dan niet vast. Gebruik uitsluitend oefendata, de read-only tools en voer live evals uit zonder `--claim`: die horen niet op het simulatiescoreboard. Een Copilot-licentie geeft niet vanzelf toegang tot een losse model-API.

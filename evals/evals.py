@@ -31,7 +31,7 @@ from typing import Callable
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "exercises" / "ex03_agent"))
-from llm import LLMError, reset_fixture_counter  # noqa: E402
+from llm import mode, mode_label, LLMError, reset_fixture_counter  # noqa: E402
 from tools import DB_PATH, Toolbox  # noqa: E402
 
 
@@ -171,7 +171,9 @@ def main() -> None:
     parser.add_argument("--only", type=int, nargs="*", help="alleen deze case-id's")
     parser.add_argument("--claim", action="store_true", help="geslaagde evals claimen op het scoreboard")
     args = parser.parse_args()
-    print("SIMULATIE-EVALS: vaste modelantwoorden, echte tools. Dit meet de loop en grenzen, niet modelkwaliteit.")
+    if args.claim and mode() == "live":
+        parser.error("Live evals niet op het simulatiescoreboard claimen. Draai zonder --claim.")
+    print(mode_label())
 
     run_agent, path = load_agent(args.solution)
     cases = [c for c in build_cases() if not args.only or c.id in args.only]

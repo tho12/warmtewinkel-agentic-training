@@ -36,10 +36,10 @@ def check_python() -> None:
 
 def check_simulation() -> None:
     try:
-        from llm import scenario_for, reset_fixture_counter, chat
-        tag = scenario_for("Hoeveel klanten heeft WarmteWinkel?")
+        from llm import reset_fixture_counter, _replay
+        tag = "eval/01"
         reset_fixture_counter(tag)
-        reply = chat([], tag=tag)
+        reply = _replay(tag)
         record(OK if reply.tool_calls else FAIL, "Simulatie", "vaste antwoorden lokaal; geen live modeltest")
     except Exception as e:
         record(FAIL, "Simulatie", str(e))

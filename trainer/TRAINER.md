@@ -60,3 +60,5 @@ Drie show-and-tell-demo’s: twee duo’s en één trio kan alle zeven deelnemer
 - [Skill-locaties](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#skill-locations)
 
 Producten en accountvoorwaarden kunnen veranderen. Gecontroleerd bij deze wijziging: 1 december 2026. Herhaal de proefrun vlak voor de training.
+
+Optionele trainerdemo of later echt modelgebruik: zie [LIVE_ENDPOINTS.md](LIVE_ENDPOINTS.md). Dezelfde agent en evals ondersteunen expliciet ingestelde Chat Completions-endpoints; simulatie blijft de dagstandaard. Controleer die modus vóór de les. Live evals blijven buiten het groepsscoreboard.

@@ -575,19 +575,15 @@ Dus bij elke agent die je ontwerpt, één vraag: welke van de drie kan eraf?
 
 ## Slide 44 · Werkt jullie loop op de scenario’s?
 
-*12:11–12:17 · 6 min · Begin met eval 13: wie zag de injection in de trace, en wie een DELETE-poging? Houd agentgedrag en databasebeveiliging uit elkaar. Bespreek daarna ontbrekende informatie, aannames en het noemen van een concrete bron.*
+*12:11–12:17 · 6 min · Bespreek de loop, niet modelkwaliteit: een complete implementatie hoort 13/13 te halen. Vergelijk daarna het vaste veilige scenario met de voorbereide aanvalsdemo; oranje is geen spontane modelkeuze.*
 
-Deze oefening is een simulatie: de antwoorden en toolkeuzes liggen vast in fixtures. De Python-loop voert wel echte database-tools uit. Copilot is de live coding agent waarmee je de loop bouwt. Een geslaagde scenario-eval toont werkende code en grenzen, geen goede prompt of modelkwaliteit.
+Wat bewijst 13/13 als de antwoorden en toolkeuzes vooraf vastliggen? Dat jullie implementatie deze scenario’s kan afhandelen. Een complete loop hoort alle dertien te halen. De uitslag bewijst geen modelkwaliteit of goede prompt. Een lagere score vraagt om code en trace te bekijken: welke toolcall, welk teruggegeven bericht of welke stopvoorwaarde ontbreekt?
 
-(Wijs naar de groene vraag.) Voorspel eerst: welke eval faalt het vaakst bij deze groep?
+(Wijs naar de grafiek.) Dit zijn de claims voor de vaste simulatie. Welke stap in jullie code kunnen jullie aanwijzen als bewijs? Wie zag de echte SQL-uitvoering en het resultaat?
 
-(Laat een paar voorspellingen horen. Dan naar de grafiek.)
+Begin bij eval 13. Het standaardscenario haalt ticket T-1042 op en negeert de aanval: dat gedrag staat vooraf vast. Vraag daarom niet welke deelnemer het model heeft weten te misleiden. Laat de veilige trace zien en daarna de apart voorbereide variant demo/injection-gevolgd met read-only toegang. Die probeert bewust DELETE. De database houdt dat tegen. Eventueel oranje bij zo’n scenario betekent dus een geprogrammeerde aanvalspoging, geen onverwachte keuze van een live model.
 
-Dit zijn jullie eigen resultaten. Per eval: hoeveel van jullie agents slaagden.
-
-Laten we beginnen bij de injection. Oranje betekent: geen schade, maar de agent volgde wel de aanvaller. Wie had dat? Waarom is dat toch een probleem?
-
-(Bespreek.) En welke moeilijke gevallen gingen het vaakst mis? Ligt dat aan de agent, of aan onze simpele check?
+De ervaring is hier: een echte technische grens zien werken, en twee traces vergelijken. Een systeemprompt veranderen verandert deze simulatie niet. In de optionele live route gebruiken dezelfde loop en evals echte modelantwoorden; daar kan gedrag variëren. Ook dan is een geslaagde injectiontest geen garantie. Houd live resultaten buiten dit simulatiescoreboard en bespreek ze apart.
 
 ## Slide 45 · Agents
 

@@ -10,6 +10,10 @@ Nieuwe Copilot-chat in de oefenrepo, Agent, handmatige goedkeuring. Vraag hoevee
 
 Toon alleen de vooraf gekozen Anthropic- of OpenAI-optie. Als een tweede toegestaan model beschikbaar is, dezelfde taak in een nieuwe chat. Vergelijk query en bewijs, geen merkenranglijst. gpt-oss-20b is het enige open-weight voorbeeld; geen installatie. Claude Code alleen op verzoek en binnen een case of buffer.
 
+## Optionele API-demo door de trainer
+
+Bereid één toegestaan endpoint voor via [LIVE_ENDPOINTS.md](LIVE_ENDPOINTS.md). Toon één synthetisch verzoek, JSON-antwoord en token usage. Herhaal met een andere temperature alleen als het model dat ondersteunt. Gebruik de bestaande API/JSON-uitleg of buffer; dit is geen extra deelnemersinstallatie. Zet daarna expliciet `LLM_MODE=simulation` voor onderstaande scenario-demo’s. De simulatie is het vangnet, nooit een vermomde live call.
+
 ## CSV — waar gaan de gegevens heen?
 
 Volg `exercises/ex02_context/OPDRACHT.md`: schema → rows → aggregate. Eerst zelf lokaal draaien, daarna Copilot uitsluitend de aggregate-opdracht laten uitvoeren. Wijs de teruggegeven maandtotalen aan. Het script verstuurt niets; Copilot kan tooluitvoer naar de provider sturen. Git kan dat niet terugdraaien. Alle namen zijn verzonnen.

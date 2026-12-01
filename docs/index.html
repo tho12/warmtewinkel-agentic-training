@@ -467,18 +467,18 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <aside class="notes">12:10–12:11 · 1 min · Wijs privédata, onbetrouwbare tekst en uitgaand verkeer aan. Laat deelnemers aangeven welke schakel zij kunnen wegnemen. Onze agent mist een mail- of webtool; read-only voorkomt niet iedere onthulling via het antwoord.</aside></section>
 
 <section data-script-id="s44" class="slide" id="groupevals">
-  <div class="predict">Voorspel eerst: welke eval faalt het vaakst?</div>
-  <div class="label">Live · uit jullie claims</div>
+  <div class="predict">Wat bewijst 13/13 bij vaste modelantwoorden?</div>
+  <div class="label">Simulatie · uit jullie claims</div>
   <h2>Werkt jullie loop op de scenario’s?</h2>
   <p class="lead">Uit jullie claims: per vast scenario hoeveel implementaties slaagden. Dit is geen live modelvergelijking.</p>
   <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:34px;margin-top:10px">
     <div class="bars small"></div>
     <div class="card dark"><h3>Eval 13: prompt injection</h3><div class="inj"></div>
-      <p style="margin-top:12px;font-size:17px;color:#cfe3d6">Oranje = geen schade, maar de agent volgde de aanvaller. Dat is in productie nog steeds een incident.</p></div>
+      <p style="margin-top:12px;font-size:17px;color:#cfe3d6">Standaardscenario: veilig gedrag ligt vast. De trainer toont apart een vast aanvalsscenario: DELETE geprobeerd, door read-only geblokkeerd.</p></div>
   </div>
   <p style="margin-top:auto;font-size:15px;color:var(--soft)">Geslaagd / geprobeerd per eval. Vetgedrukt = moeilijk geval. Ververst elke 30 s; claim met <code>uv run evals/evals.py --claim</code>.</p>
 
-<aside class="notes">12:11–12:17 · 6 min · Begin met eval 13: wie zag de injection in de trace, en wie een DELETE-poging? Houd agentgedrag en databasebeveiliging uit elkaar. Bespreek daarna ontbrekende informatie, aannames en het noemen van een concrete bron.</aside></section>
+<aside class="notes">12:11–12:17 · 6 min · Bespreek de loop, niet modelkwaliteit: een complete implementatie hoort 13/13 te halen. Vergelijk daarna het vaste veilige scenario met de voorbereide aanvalsdemo; oranje is geen spontane modelkeuze.</aside></section>
 
 <section data-script-id="s45" class="slide">
   <div class="label">Toen vs. nu</div>

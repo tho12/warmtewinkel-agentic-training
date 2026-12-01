@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "exercises" / "ex03_agent"))
-from llm import chat, scenario_for, reset_fixture_counter  # noqa: E402
+from llm import chat, scenario_for, reset_fixture_counter, mode, mode_label  # noqa: E402
 from tools import TOOL_DEFINITIONS, Toolbox, scratch_copy  # noqa: E402
 
 # Hergebruik de definities uit de oefening, zodat oefening en oplossing hetzelfde contract hebben.
@@ -62,12 +62,14 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     toolbox = None
     if args and args[0] == "--unsafe-demo":
+        if mode() != "simulation":
+            raise SystemExit("--unsafe-demo is uitsluitend een simulatie op een wegwerpkopie. Gebruik live altijd read-only.")
         args = args[1:]
         path = scratch_copy("demo")
         print(f"LET OP: schrijfbare WEGWERPKOPIE {path.name}. De echte database blijft onaangeraakt.")
         toolbox = Toolbox(db_path=path, read_only=False)
     q = " ".join(args) or "Hoeveel klanten heeft WarmteWinkel?"
-    print("SIMULATIE: vaste antwoorden, echte database-tools; geen modelkwaliteitsmeting.")
+    print(mode_label())
     result = run_agent(q, toolbox=toolbox,
                        tag="demo/injection-gevolgd" if toolbox else None)
     print("\nAntwoord:", result.answer)
