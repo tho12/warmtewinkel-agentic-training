@@ -37,7 +37,7 @@ Maar voordat ik iets ga uitleggen, wil ik eerst jullie horen.
 
 ## Slide 2 · Eerst jullie
 
-*09:01–09:15 · 14 min · Iedereen ±2 min. Typ trefwoorden in de vakken; ze blijven bewaard in deze browser. Geen goed of fout; vraag door op concrete voorbeelden.*
+*09:01–09:13 · 12 min · Iedereen ±2 min. Typ trefwoorden in de vakken; ze blijven bewaard in deze browser. Geen goed of fout; vraag door op concrete voorbeelden.*
 
 We doen eerst een rondvraag over de vier vragen op de slide. Ieder ongeveer twee minuten; ik typ trefwoorden mee in de vakken.
 
@@ -57,7 +57,7 @@ Dank jullie wel. Ik bewaar deze trefwoorden; aan het eind van de dag kijken we s
 
 ## Slide 3 · Wat verandert er als je code in een team schrijft?
 
-*09:15–09:17 · 2 min · Koppel aan de rondvraag: welke kant herkennen ze? Vraag wie al met git heeft gewerkt. Benoem dat dit oefenen is: fouten maken mag.*
+*09:13–09:15 · 2 min · Koppel aan de rondvraag: welke kant herkennen ze? Vraag wie al met git heeft gewerkt. Benoem dat dit oefenen is: fouten maken mag.*
 
 Een paar van jullie noemden het al. Op de studie werk je meestal alleen. Je schrijft een script of een notebook. Een oude versie bewaren doe je door een kopie te maken of een zip in te leveren. En het is klaar als het één keer draait en je het hebt ingeleverd. AI is dan een chatvenster: je vraagt iets, je kopieert de code, je plakt een foutmelding terug.
 
@@ -71,7 +71,7 @@ Een agent maakt beide sneller, ook de fouten. Daarom oefenen jullie vandaag niet
 
 ## Slide 4 · Twee vaardigheden
 
-*09:17–09:18 · 1 min · Twee vaardigheden; hoofddoel is werken met Copilot, niet zoveel mogelijk code typen.*
+*09:15–09:16 · 1 min · Twee vaardigheden; hoofddoel is werken met Copilot, niet zoveel mogelijk code typen.*
 
 Vandaag oefenen we twee vaardigheden. De belangrijkste is bouwen mét een agent: duidelijk vragen, context geven, beoordelen en bijsturen. Daar beginnen jullie straks meteen mee.
 
@@ -79,7 +79,7 @@ We bouwen ook een kleine agent-loop om te begrijpen wat er onder de motorkap geb
 
 ## Slide 5 · Aan het eind van de dag kun je…
 
-*09:18–09:19 · 1 min · Benadruk het tweede leerdoel: één wijziging laten uitvoeren, onafhankelijk controleren en kunnen herstellen. Kondig de individuele eindcheck aan.*
+*09:16–09:17 · 1 min · Benadruk het tweede leerdoel: één wijziging laten uitvoeren, onafhankelijk controleren en kunnen herstellen. Kondig de individuele eindcheck aan.*
 
 Aan het eind van de dag kun je vier dingen. Uitleggen hoe een LLM en een agent werken. Eén afgebakende wijziging door een agent laten uitvoeren, aantonen dat die klopt, en herstellen als het misgaat. Benoemen wat er nodig is om dit naar productie te brengen. En inschatten wanneer een agent juist níet de goede oplossing is.
 
@@ -87,7 +87,7 @@ Het tweede leerdoel is het belangrijkste. Aan het eind van de dag loop ik bij ie
 
 ## Slide 6 · Zes principes
 
-*09:19–09:21 · 2 min · Licht elk principe toe met één concreet voorbeeld. Loop en gelezen inhoud krijgen in blok 3 een eigen oefening.*
+*09:17–09:19 · 2 min · Licht elk principe toe met één concreet voorbeeld. Loop en gelezen inhoud krijgen in blok 3 een eigen oefening.*
 
 Wat ik jullie vandaag laat zien, heet volgend jaar misschien anders. Deze zes principes blijven gelden, en ze komen vandaag in elk blok terug. Ik licht ze kort toe; twee ervan bouwen we vanochtend zelf na.
 
@@ -105,13 +105,13 @@ En zes: jij bent eigenaar van elke regel die je oplevert. Je moet kunnen uitlegg
 
 ## Slide 7 · De dag
 
-*09:21–09:22 · 1 min · Agenda kort aanwijzen; vaste middagpauze.*
+*09:19–09:20 · 1 min · Agenda kort aanwijzen; vaste middagpauze.*
 
 De pauzes zijn 10:30–10:45, 12:30–13:15 en 15:00–15:15. Om 16:50 begint de buffer; we eindigen om 17:00. We oefenen steeds dezelfde routine: afbakenen, context en rechten kiezen, uitvoeren, onafhankelijk controleren en herstellen.
 
 ## Slide 8 · Zo werkt het scoreboard
 
-*09:22–09:23 · 1 min · Licht punten voor bewijs, bugs en onafhankelijke tests toe. Kondig het groepsdoel aan; het claim-commando volgt op de volgende slide. Wacht niet op het scoreboard.*
+*09:20–09:21 · 1 min · Licht punten voor bewijs, bugs en onafhankelijke tests toe. Kondig het groepsdoel aan; het claim-commando volgt op de volgende slide. Wacht niet op het scoreboard.*
 
 Er is een scoreboard, want een beetje competitie is leuk. Je krijgt punten als je laat zien dat iets klopt. Wie als eerste klaar is, krijgt niets extra. Het scoreboard telt automatisch.
 
@@ -123,7 +123,7 @@ Op de volgende slide testen we het claim-commando.
 
 ## Slide 9 · Zo werken de oefeningen
 
-*09:23–09:24 · 1 min · Oefenafspraken, één claim, overgang. Niet wachten op het scoreboard.*
+*09:21–09:22 · 1 min · Oefenafspraken, één claim, overgang. Niet wachten op het scoreboard.*
 
 Elke oefening heeft een kleine basis. Uitdagingen zijn voor wie tijd over heeft. Zit je vijf minuten vast? Open de oplossing en leg aan je buur uit wat die doet. Begrijpen is belangrijker dan zelf typen.
 
@@ -133,7 +133,7 @@ In het deck geeft N de sprekersnotities. Jullie hoeven die niet te openen: de op
 
 ## Slide 10 · Git is je vangnet als een agent meewerkt
 
-*09:24–09:27 · 3 min · 2 min uitleg, 4 min zelf proberen, 1 min vragen. Loop rond bij wie git nog nooit gebruikte. Branches en pull requests komen later op de dag.*
+*09:22–09:27 · 5 min · 1 min uitleg, 3 min zelf proberen, 1 min vragen. Loop rond bij wie git nog nooit gebruikte. Branches en pull requests komen later op de dag.*
 
 Voordat we de agent loslaten, eerst het belangrijkste vangnet: git. Wie heeft al eens met git gewerkt? (Handen tellen; pas het tempo aan.)
 
@@ -1105,7 +1105,7 @@ Wat moet je zelf blijven oefenen om het werk van een agent te kunnen beoordelen?
 
 ## Slide 92 · Schrijf op wat je deze maand met een agent gaat doen.
 
-*16:49–16:50 · 1 min · Schrijf één voornemen op. *
+*16:49–16:50 · 1 min · Schrijf één voornemen op.*
 
 Schrijf één ding op dat je deze maand met een agent gaat doen, met een controle erbij. Bewaar je opdrachtkaart en je bewijs. We hebben tot 17:00 tien minuten buffer voor uitloop en laatste vragen. Bedankt!
 
