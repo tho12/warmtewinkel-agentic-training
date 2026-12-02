@@ -8,7 +8,7 @@ Werk met **Copilot in VS Code**, op één laptop per duo. Zo delen jullie de AI 
 |---|---|---|---|
 | 2 | Versie 1 | Publiek en product kiezen, bouwen met alleen de database, bewust kiezen welke data meegaat | Keuzes, drie testvragen, antwoorden van v1, credits |
 | 3 | Versie 2 | De FAQ (RAG) en een begrippenlijst (`BEGRIPPEN.md`) | Antwoorden van v2 op dezelfde testvragen |
-| 4 | Versie 3 | Een opdrachtkaart voor de volgende uitbreiding en een projectregel | De kaart, de regel, antwoorden van v3 |
+| 4 | Versie 3 | Een opdrachtkaart voor de volgende uitbreiding, een projectregel en één skill | De kaart, de regel, antwoorden van v3 |
 | 5 | Review | Eén onafhankelijke controle, en een ander duo test jullie product | Wat de controle vond |
 | 6 | Sprint | Afmaken voor je publiek | Wat af is en wat niet |
 | 7 | Show & tell | Laat het zien alsof je publiek in de zaal zit | Testvragen van v1 tot nu |
@@ -56,8 +56,9 @@ Nu krijgt je product de documenten en de afspraken die het in versie 1 miste.
 
 1. **Opdrachtkaart.** Kies de volgende uitbreiding van je product. Vul de vijf vragen in met de builder in het deck of `exercises/ex04_opdrachtkaart/OPDRACHTKAART.md`. Laat Copilot eerst plannen, beoordeel het plan, laat dan uitvoeren.
 2. **Projectregel.** Zet in `.github/copilot-instructions.md` wie jullie publiek is en dat `exercises/product/BEGRIPPEN.md` geldt. Dan hoef je dat niet in elke chat te herhalen. Test het: nieuwe chat, één testvraag, zonder het publiek te noemen.
-3. **Ruil kaarten** met een ander duo. Begrijpen zij wanneer jullie uitbreiding klaar is?
-4. Vul de kolom voor versie 3 in.
+3. **Eén skill.** Zoek op [skills.sh](https://skills.sh) een skill die jullie product helpt. Een HTML-pagina? Probeer `web-design-guidelines` van vercel-labs. Lees eerst de `SKILL.md`, voeg hem toe aan je project en gebruik hem op jullie product. Controleer één bevinding zelf. De stappen staan in `exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md`.
+4. **Ruil kaarten** met een ander duo. Begrijpen zij wanneer jullie uitbreiding klaar is?
+5. Vul de kolom voor versie 3 in.
 
 ## Review · blok 5
 

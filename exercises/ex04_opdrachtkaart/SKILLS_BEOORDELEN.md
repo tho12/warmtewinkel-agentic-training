@@ -2,6 +2,8 @@
 
 Een skill biedt herbruikbare instructies, soms met referentiebestanden en scripts. Het model wordt niet opnieuw getraind. Wat de agent kan uitvoeren hangt ook af van zijn tools en rechten.
 
+Bij versie 3 van jullie product kies je bij voorkeur een skill die bij het product past. De stappen hieronder gaan over `web-design-guidelines`; voor een andere skill vervang je alleen de naam. Geen passende skill? Volg dit voorbeeld op `skill_demo.html`.
+
 ## Gezamenlijke oefening
 
 Voorbereiding: Node.js 18 of hoger, werkende Copilot in VS Code, eigen fork geopend. De trainer test deze route vooraf met de trainingsversie. We zetten skills vast op 1.5.0: die ondersteunt Node 18; de nieuwste CLI kan een hogere Node-versie vereisen.

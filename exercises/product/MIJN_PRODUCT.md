@@ -36,6 +36,7 @@ Schrijf per cel: goed, fout of "weet ik niet", met een paar woorden waarom.
 
 - **Onze opdrachtkaart:** (plak hier de vijf antwoorden)
 - **Onze projectregel:**
+- **Onze skill, en welke bevinding we zelf controleerden:**
 
 ## Review
 
