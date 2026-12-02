@@ -31,7 +31,10 @@ ANTWOORDSLEUTEL = "data/antwoordsleutel_ticket_labels.csv"
 
 
 def git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
-    return subprocess.run(["git", *args], cwd=cwd, check=check, capture_output=True, text=True).stdout.strip()
+    r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if check and r.returncode:
+        raise SystemExit(f"git {' '.join(args)} mislukte:\n{r.stderr.strip()}")
+    return r.stdout.strip()
 
 
 def bestanden() -> list[str]:
