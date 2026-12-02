@@ -14,7 +14,7 @@ Deelnemers gebruiken naast de slides alleen `exercises/product/BEGRIPPEN.md`, de
 
 ## Werkafspraken voor elke stap
 
-- Copilot Chat openen: `Ctrl+Alt+I`. De modus kies je onderin het chatvenster: **Interactive** om uit te voeren (met toestemming per stap), **Plan** om eerst een plan te krijgen. **Autopilot** gebruiken we niet. Wil je dat Copilot alleen leest, zet dan `Wijzig niets.` in de vraag.
+- Copilot Chat openen: `Ctrl+Alt+I`. Terminal: altijd die in VS Code (`` Ctrl+` ``), zodat je in dezelfde map werkt als Copilot. De modus kies je onderin het chatvenster: **Interactive** om uit te voeren (met toestemming per stap), **Plan** om eerst een plan te krijgen. **Autopilot** gebruiken we niet. Wil je dat Copilot alleen leest, zet dan `Wijzig niets.` in de vraag.
 - Een **nieuwe chat** start je met de `+` bovenin het chatvenster. Doe dat bij elke nieuwe versie; dan zie je wat de projectregel en de skill doen.
 - Keur een commando alleen goed als je het gelezen hebt. Weiger alles wat de database wijzigt (`DELETE`, `UPDATE`, `INSERT`, `DROP`) of bestanden buiten `product/` aanraakt zonder dat je erom vroeg.
 - Commit na elke versie, in de terminal (PowerShell, elk commando op een eigen regel):
@@ -153,6 +153,15 @@ En zelf in de terminal:
 ```powershell
 py product/triage.py
 ```
+
+**Als het misgaat:**
+- `No module named 'yaml'`: Copilot gebruikte toch PyYAML, ondanks "zonder extra pakketten" in het plan. Niet installeren; typ in Interactive:
+  ```text
+  py product/triage.py geeft "No module named yaml". Lees categories.yaml zonder extra
+  pakketten in: het bestand heeft alleen regels "naam: beschrijving". Draai het daarna zelf.
+  ```
+  **Zo leg je het uit:** "De agent hield zich niet aan een grens uit het plan, en draaide zijn eigen code niet. Daarom draai je het altijd zelf."
+- `can't open file ... No such file or directory`: de terminal staat in een andere map dan VS Code. Gebruik de terminal in VS Code (`` Ctrl+` ``); `pwd` laat zien waar je bent.
 
 **Verwacht:** `product/triage.py`, `product/labels.json`, `product/antwoorden.md` (20 kopjes, één per onderwerp) en een telling met totaal 301. Bij "Vraag over garantie" en "Ketel geeft storing" verzint versie 1 vaak garantietermijnen of uitleg bij storingscodes. Dat is het punt.
 

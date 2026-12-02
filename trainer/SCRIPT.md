@@ -142,7 +142,7 @@ Belangrijk: heb je iets geïnstalleerd, sluit VS Code dan helemaal af en open he
 
 ## Slide 9 · Aanmelden en de oefenrepo ophalen
 
-*gh auth login opent een browser met een code. Daarna Copilot: links het chat-icoon, aanmelden met het GitHub-account met licentie, Agent kiezen.*
+*gh auth login opent een browser met een code. Daarna Copilot: links het chat-icoon, aanmelden met het GitHub-account met licentie, Interactive kiezen. Laat het oude PowerShell-venster sluiten: vanaf nu alleen de terminal in VS Code.*
 
 Nu halen we de oefenrepo op. Typ de commando's op de slide; de groene regels zijn uitleg, die typ je niet.
 
@@ -513,7 +513,7 @@ Stelt Copilot vragen? Beantwoord ze. Een agent die vraagt, is beter dan een agen
 
 ## Slide 30 · Laat Copilot bouwen, en keur zelf goed
 
-*Loop rond bij de eerste goedkeuringsvraag. Laat hardop zeggen wat het commando doet voordat ze op Allow klikken.*
+*Loop rond bij de eerste goedkeuringsvraag. Laat hardop zeggen wat het commando doet voordat ze op Allow klikken. Veelvoorkomend: No module named yaml. Copilot gebruikte toch een extra pakket; laat ze vragen om categories.yaml zonder pakket in te lezen. Vindt de terminal het bestand niet? Check of het de terminal van VS Code is.*
 
 Stap vijf: bouwen.
 
@@ -533,6 +533,9 @@ Vragen die kunnen komen:
 
 - "Hij vraagt om pip install." Klik Skip en zeg: geen extra pakketten, alleen de standaardbibliotheek van Python.
 - "Het script geeft een foutmelding." Plak de foutmelding in de chat en vraag Copilot hem op te lossen. Dat is normaal werk met een agent.
+
+- "No module named yaml." Copilot gebruikte toch een extra pakket, terwijl het plan zei: zonder extra pakketten. Typ in Interactive: lees categories.yaml zonder extra pakketten in, het bestand is eenvoudig genoeg. Daarna opnieuw draaien. Goed moment om te benoemen: een agent houdt zich niet altijd aan de grenzen, en draait zijn eigen code niet altijd. Daarom draai je het zelf.
+- "Can't open file ... No such file or directory." De terminal staat in een andere map dan VS Code. Gebruik de terminal in VS Code: Control plus backtick.
 
 ## Slide 31 · Klopt het? Leg het dan vast
 
