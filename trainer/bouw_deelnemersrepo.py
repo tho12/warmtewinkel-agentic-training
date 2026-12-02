@@ -92,7 +92,7 @@ def publiceer(werkmap: Path, met_antwoordsleutel: bool, bericht: str) -> None:
         werkmap.mkdir(parents=True, exist_ok=True)
         git("init", "-b", "main", cwd=werkmap)
         git("remote", "add", "origin", REPO_URL, cwd=werkmap)
-    git("fetch", "origin", cwd=werkmap, check=False)
+    git("fetch", "origin", "+refs/heads/*:refs/remotes/origin/*", cwd=werkmap, check=False)
     heeft_main = bool(git("ls-remote", "--heads", "origin", "main", cwd=werkmap, check=False))
     git("checkout", "-B", "main", *(["origin/main"] if heeft_main else []), cwd=werkmap)
     if heeft_main and not met_antwoordsleutel:
