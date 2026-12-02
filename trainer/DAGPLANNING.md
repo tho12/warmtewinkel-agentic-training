@@ -4,9 +4,9 @@ Er is geen vaste klok. Neem pauzes wanneer het uitkomt; komen we niet alles door
 
 1. Rondvraag, doel en oefenafspraken
 2. Samen installeren, aanmelden en setup controleren
-3. Git-basis, pull requests, git-opfrisser, demo en eerste Copilot-opdracht
+3. Git-basis, pull requests, git-opfrisser en eerste Copilot-opdracht in duo's
 4. Blok 1 · Modellen, tokens en context
-5. Blok 2 · Modelkeuze, data delen en JSON
+5. Blok 2 · Copilot Fusion, kosten, data delen en JSON
 6. Blok 3 · Agent-loop, evals, RAG en ontologie
 7. Blok 4 · Vrijwillige competitie, opdrachtkaart en skills
 8. Blok 5 · Reviewen en herstellen

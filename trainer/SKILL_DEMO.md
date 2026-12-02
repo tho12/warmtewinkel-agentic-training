@@ -13,7 +13,7 @@ Je vraagt maximaal drie bevindingen. Niet elke skill of run vindt dezelfde drie.
 
 De lokale uitwijk staat buiten de actieve skillmappen, zodat hij niet onbedoeld al meedoet. Laat deelnemers hem pas kopiëren als dat nodig is.
 
-Openingsdemo: laat Copilot het aantal klanten opzoeken met een read-only verbinding. Controleer zelf vóór de dag de aantallen met SQLite. Gebruik de opname als de live demo vastloopt; presenteer een opname niet als live uitvoering.
+Eerste opdracht: duo's laten Copilot zelf het aantal klanten opzoeken met een read-only verbinding. Controleer vóór de dag de aantallen met SQLite, zodat je bij het rondlopen het juiste getal kent.
 
 ## Node en installatiemap
 

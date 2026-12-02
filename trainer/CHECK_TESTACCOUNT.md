@@ -18,7 +18,7 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 ## Deelnemersroute
 
 - [ ] Eerste query read-only, resultaat en gebruikte tabellen zichtbaar. Git-check uitgelegd als bestandscontrole, niet als bewijs van geen netwerkverkeer.
-- [ ] Modelkeuze in dezelfde app; tweede model alleen als het account dat al mag gebruiken.
+- [ ] Copilot Fusion staat aan; controleer hoeveel credits één agent-taak kost in het gebruiksoverzicht.
 - [ ] CSV-modes schema, rows, aggregate lokaal uitgevoerd. Copilot leest bij de aggregatie alleen de nodige uitvoer; leg uit dat de prompt geen toegangsgrens is.
 - [ ] JSON-bestand met Copilot gemaakt, lokaal gevalideerd, daarna inhoudelijk gecontroleerd.
 - [ ] Copilot helpt de loop-TODO’s invullen; vaste simulatievraag en scenario-evals uitgevoerd. Geen live modelkwaliteit geclaimd.

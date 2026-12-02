@@ -2,15 +2,15 @@
 
 Gebruik uitsluitend de synthetische data en dezelfde Copilot in VS Code als deelnemers. Demo's zijn inbegrepen in de slidetijd. Toon eerst de verwachting, dan de uitvoering en de controle. Een opname of simulatie benoem je als zodanig.
 
-## Na de gezamenlijke setup — welke stappen neemt Copilot over?
+## Eerste opdracht: geen trainerdemo
 
-Nieuwe Copilot-chat in de oefenrepo, Agent, handmatige goedkeuring. Vraag hoeveel klanten er zijn, met read-only toegang en de query plus uitvoer. Laat eerst voorspellen welke context nodig is. Controleer de voorgestelde terminalopdracht vóór goedkeuring. Laat na afloop `git status` zien: dit ziet bestandswijzigingen, niet het versturen van gegevens. Vangnet: opname of duo.
+Na de gezamenlijke setup beginnen duo's direct zelf met de eerste Copilot-opdracht (slide "Eerste oefening · in duo's"). Eén laptop per duo, zodat de 200 AI credits van Copilot Free genoeg zijn. Loop rond en wijs bij een goedkeuringsvraag aan welk commando de agent wil uitvoeren. Laat na afloop `git status` zien: dit ziet bestandswijzigingen, niet het versturen van gegevens.
 
 De ochtend gebruikt geen scoreboard of claims. check_setup.py --agent toont alleen lokale gereedheid.
 
 ## Modellen binnen één app
 
-Toon alleen de vooraf gekozen Anthropic- of OpenAI-optie. Als een tweede toegestaan model beschikbaar is, dezelfde taak in een nieuwe chat. Vergelijk query en bewijs, geen merkenranglijst. gpt-oss-20b is het enige open-weight voorbeeld; geen installatie. Claude Code alleen op verzoek en binnen een case of buffer.
+Copilot kiest het model zelf via Copilot Fusion (Standard of High). Er valt niets te vergelijken tussen modellen; leg alleen uit wat Fusion doet en wat een taak aan credits kost. gpt-oss-20b is het enige open-weight voorbeeld; geen installatie. Claude Code alleen op verzoek en binnen een case.
 
 ## Optionele API-demo door de trainer
 

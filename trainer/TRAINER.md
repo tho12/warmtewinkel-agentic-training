@@ -9,7 +9,7 @@ Doel: deelnemers kunnen één afgebakende taak met Copilot uitvoeren, context en
 - Kies één beschikbaar Anthropic- of OpenAI-model voor de groep. Vergelijk een tweede alleen als het al beschikbaar en toegestaan is. Geen losse model-API-accounts, sleutels of geheimen in repository-secrets nodig.
 - Tijdens het setupblok op de dag: laat `uv run check_setup.py` door de deelnemer én door Copilot uitvoeren. Dat controleert lokale vereisten; de trainer ziet in de chat of Copilot echt uitvoerde. Doe ook de [deelnemersproefrun](CHECK_TESTACCOUNT.md).
 - Test Node 18+ en `npx skills@1.5.0 add` (in PowerShell, na `$env:DISABLE_TELEMETRY=1`) volgens de [skills-opdracht](../exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md). De projectmap van de CLI is `.agents/skills`; voor Copilot verplaatsen we de hele skill naar `.github/skills` en testen loading.
-- Maak opnames van de Copilot-demo en skill-loading. Deel uitsluitend synthetische data. Deelnemers hebben geen huiswerk. Regel accounttoegang, licenties, installatiebevoegdheden en een goedgekeurde reserveomgeving als trainer met de organisatie. Meld deelnemers op de dag samen aan; bij account- of rechtenproblemen in duo’s verder.
+- Maak een opname van skill-loading. Deel uitsluitend synthetische data. Deelnemers hebben geen huiswerk. Regel accounttoegang, licenties, installatiebevoegdheden en een goedgekeurde reserveomgeving als trainer met de organisatie. Meld deelnemers op de dag samen aan; bij account- of rechtenproblemen in duo’s verder.
 
 ## Technische proefrun
 
@@ -37,9 +37,9 @@ Er is geen vaste klok. Neem pauzes wanneer het uitkomt; komen we niet alles door
 
 1. Rondvraag, doel en oefenafspraken
 2. Samen installeren, aanmelden en setup controleren
-3. Git-basis, pull requests, git-opfrisser, demo en eerste Copilot-opdracht
+3. Git-basis, pull requests, git-opfrisser en eerste Copilot-opdracht in duo's
 4. Blok 1 · Modellen, tokens en context
-5. Blok 2 · Modelkeuze, data delen en JSON
+5. Blok 2 · Copilot Fusion, kosten, data delen en JSON
 6. Blok 3 · Agent-loop, evals, RAG en ontologie
 7. Blok 4 · Vrijwillige competitie, opdrachtkaart en skills
 8. Blok 5 · Reviewen en herstellen

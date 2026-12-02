@@ -1,12 +1,6 @@
 # Modellen, gegevens en controle in dezelfde app
 
-Alles gebeurt met Copilot in VS Code. Geen losse modelaccounts of API-sleutels. De trainer kiest vooraf een beschikbaar Anthropic- of OpenAI-model voor de groep. Een model wisselen gebeurt in dezelfde Copilot-chatinterface; een Copilot-licentie is geen losse API-key.
-
-## Modelkeuze
-
-Gebruik een nieuwe chat en dezelfde afgebakende opdracht als in de opening. Vraag eerst om een plan: welke tabellen en controle zijn nodig voor het aantal geannuleerde orders? Laat daarna uitvoeren, met handmatige goedkeuring. Noteer gekozen model, taak, query, resultaat en één eigen controle.
-
-Alleen als de eerste controle klaar is en twee goedgekeurde modellen beschikbaar zijn: vergelijk een Anthropic- en OpenAI-model op exact dezelfde taak en context. Vergelijk bewijs en bruikbaarheid, niet alleen schrijfstijl. Anders herhaal je de taak met hetzelfde model: variatie is ook leerzaam. Dit kleine experiment is geen ranglijst of benchmark. Geen modeltoegang? Werk in een duo.
+Alles gebeurt met Copilot in VS Code. Geen losse modelaccounts of API-sleutels. Copilot kiest het model zelf via Copilot Fusion; jullie kiezen geen model. Werk in duo's op één laptop, zodat de AI credits van Copilot Free genoeg zijn.
 
 ## Waar gaat mijn CSV heen?
 
