@@ -357,21 +357,25 @@ Een model bestaat uit geleerde gewichten en rekenregels. Trainen past die gewich
 
 Vraag: wat gebruiken jullie als app, en waar kies je het model? Leg kort uit dat een cloudmodel context ontvangt. Een open-weight model kun je op geschikte hardware zelf draaien; dat installeren we vandaag niet. Houd het bij dit onderscheid.
 
-## Slide 23 · Betekenis als plek op een kaart
+## Slide 23 · Hoe wordt een woord een getal?
 
-*Wijs de drie groepjes aan, dan de ster: een vraag landt tussen apparaten en problemen. Verwijs vooruit naar RAG in blok 3. Kanttekening: twee dimensies is een vereenvoudiging.*
+*Eerst rechts: van woord via tokennummer naar een rij getallen. Dan links: elk getal is een as; lees de coördinaten van ketel voor. Daarna de groepjes, ‘factuur klopt niet’ als combinatie, en de vraag als ster. Kanttekening: echte assen hebben geen naam.*
 
 Voordat we de transformer openmaken, eerst één bouwsteen: de embedding. Een neuraal netwerk rekent alleen met getallen. Maar tekst is geen getal. Hoe maak je van het woord "ketel" iets waarmee je kunt rekenen?
 
-(Wijs de kaart aan.) Je geeft elk woord, of eigenlijk elk token, een plek op een kaart. Die plek is een lijst getallen: dat is de embedding. Rechtsboven zie je een voorbeeld: ketel is nul komma twaalf, min nul komma drieëntachtig, nul komma vijfenveertig, en zo verder.
+(Wijs het kader rechtsboven aan.) In twee stappen. Eerst knipt de tokenizer de tekst in tokens, en elk token heeft een vast nummer in de woordenlijst van het model. Stel dat "ketel" nummer 48213 is. Dat nummer zegt niets over de betekenis: het is gewoon de plek in de lijst, zoals een huisnummer. Dan de tweede stap: het model zoekt rij 48213 op in een grote tabel, de embeddingtabel. In die rij staat een lijst getallen. Dié getallen dragen de betekenis. Die lijst heet de embedding van "ketel".
 
-Het slimme is waar de woorden terechtkomen. Kijk linksboven: ketel, cv-ketel, boiler en warmtepomp liggen bij elkaar. Rechtsonder liggen lekkage, storing, geen warm water en druk te laag bij elkaar. Rechtsboven factuur, betaling en incasso. Dichtbij betekent: lijkt in betekenis. Boiler ligt naast ketel, terwijl de woorden helemaal niet op elkaar lijken.
+(Wijs de kaart links aan.) Wat betekenen die getallen? Stel dat elk token maar twee getallen krijgt. Dan kun je ze tekenen: het eerste getal is de plek van links naar rechts, het tweede van onder naar boven. Op deze kaart hebben we de assen een naam gegeven. Het eerste getal zegt: gaat dit woord over apparaten, links, of over geld, rechts? Het tweede getal: is het neutraal, onderaan, of gaat het over een probleem, bovenaan?
 
-Niemand heeft die plekken met de hand gekozen. De getallen zijn gewichten, net als in ons kleine netwerk, en trainen zet ze goed. Woorden die in vergelijkbare zinnen voorkomen, schuiven vanzelf naar elkaar toe.
+Kijk naar "ketel": nul komma tien, nul komma vijftien. Dat is precies de rij uit de tabel rechts. Ver naar links, want het gaat over een apparaat. En laag, want "ketel" zelf is geen probleem.
 
-Een eerlijke kanttekening: deze kaart heeft twee richtingen, zodat je hem kunt tekenen. Een echte embedding heeft er duizenden. Daardoor kan een woord in de ene richting dicht bij "apparaten" liggen en in een andere dicht bij "problemen".
+Nu de groepjes. Linksonder de apparaten: ketel, cv-ketel, boiler, warmtepomp. Linksboven de problemen met die apparaten: lekkage, storing, geen warm water. Rechtsonder het geld: factuur, betaling, incasso. En rechtsboven "factuur klopt niet": over geld én een probleem. Dichtbij betekent dus: lijkt in betekenis. Boiler ligt naast ketel, terwijl de woorden helemaal niet op elkaar lijken.
 
-(Wijs de ster aan.) En dan de truc die jullie in blok 3 terugzien. Zet een vraag ook op de kaart: "mijn boiler doet het niet". Die landt tussen apparaten en problemen. Pak wat binnen de cirkel ligt, en je vindt de passages die over hetzelfde gaan, ook als er andere woorden in staan. Dat is zoeken op betekenis, en het is de basis van RAG.
+Niemand heeft die getallen met de hand ingevuld. De embeddingtabel bestaat uit gewichten, net als in ons kleine netwerk, en trainen zet ze goed. Woorden die in vergelijkbare zinnen voorkomen, krijgen vanzelf vergelijkbare getallen.
+
+Een eerlijke kanttekening, die ook onder de kaart staat. Wij hebben twee getallen genomen en die een naam gegeven, zodat je het kunt tekenen en lezen. Een echt model gebruikt er duizenden per token. En die hebben geen naam: het model heeft zelf uitgevonden welke richtingen handig zijn. Een richting kan iets betekenen als "gaat over techniek", maar vaak is het een mengsel dat wij niet kunnen benoemen.
+
+(Wijs de ster aan.) En dan de truc die jullie in blok 3 terugzien. Je kunt ook een hele vraag op de kaart zetten: "mijn boiler doet het niet". Die gaat over een apparaat en over een probleem, dus hij landt links, halverwege. Pak alles binnen de cirkel, en je vindt boiler, geen warm water en ketel: de stukken die over hetzelfde gaan, ook als er andere woorden in staan. Dat is zoeken op betekenis, en het is de basis van RAG.
 
 ## Slide 24 · Zo werkt een transformer
 
