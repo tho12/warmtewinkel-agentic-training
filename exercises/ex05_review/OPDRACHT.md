@@ -54,7 +54,6 @@ git revert <commit>      # wel gecommit; <commit> = de code uit git log --onelin
 4. Kan ik het terugdraaien?
 
 Groene tests geven alleen zekerheid over wat ze daadwerkelijk controleren.
-Gevonden? Claim `bug-caught`. Onafhankelijke test geschreven? Claim `independent-test`.
 
 ## 6. Daarna: jullie eigen product
 

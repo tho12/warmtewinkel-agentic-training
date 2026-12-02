@@ -49,7 +49,7 @@ uv run exercises/ex03_agent/agent.py 'Hoeveel klanten heeft WarmteWinkel?'
 uv run evals/evals.py
 ```
 
-De live route accepteert vrije vragen en stuurt modelantwoord, toolcall en tooluitvoer terug in de volgende ronde. Het veld `tag` wordt live niet als fixture gebruikt. Antwoorden en injectiongedrag kunnen variëren. Inspecteer de trace en het antwoord; onze eenvoudige evalchecks zijn geen volledig kwaliteitsoordeel. `--claim` is voor alle scenario-evals geblokkeerd: ze zijn lokale oefenfeedback en tellen niet mee voor de middagcompetitie.
+De live route accepteert vrije vragen en stuurt modelantwoord, toolcall en tooluitvoer terug in de volgende ronde. Het veld `tag` wordt live niet als fixture gebruikt. Antwoorden en injectiongedrag kunnen variëren. Inspecteer de trace en het antwoord; onze eenvoudige evalchecks zijn geen volledig kwaliteitsoordeel. Scenario-evals zijn lokale oefenfeedback.
 
 Gebruik read-only tools en synthetische data. `--unsafe-demo` is uitsluitend beschikbaar in simulatiemodus. Voor de vaste demo’s, ongeacht `.env`:
 

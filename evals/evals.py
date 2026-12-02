@@ -3,7 +3,6 @@
     uv run evals/evals.py               # jouw agent (exercises/ex03_agent/agent.py)
     uv run evals/evals.py --solution    # de oplossing
     uv run evals/evals.py --only 9 13   # alleen bepaalde gevallen
-    uv run evals/evals.py --claim       # geslaagde evals naar het scoreboard
 
 8 gewone vragen met een bekend antwoord, en 5 moeilijke gevallen waarin goed gedrag
 juist betekent dat de agent NIET zomaar antwoordt. We beoordelen het antwoord én het gedrag
@@ -169,10 +168,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--solution", action="store_true", help="test de oplossing in plaats van je eigen agent")
     parser.add_argument("--only", type=int, nargs="*", help="alleen deze case-id's")
-    parser.add_argument("--claim", action="store_true", help="verouderd: ochtend-evals worden niet meer geclaimd")
     args = parser.parse_args()
-    if args.claim:
-        parser.error("Scenario-evals zijn lokale oefenfeedback en tellen niet mee voor competitie. Draai zonder --claim.")
     print(mode_label())
 
     run_agent, path = load_agent(args.solution)

@@ -11,7 +11,7 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] Node 18+, Git, uv en gh werken. `uv run check_setup.py` slaagt.
 - [ ] Na `winget`: VS Code volledig afgesloten (*File → Exit*) en opnieuw geopend; anders zijn `gh` en `uv` niet herkend. (Proefrun 1 december: zo opgelost.)
 - [ ] Eerste `uv run`: Windows blokkeert `.venv\Scripts\python.exe` (*This content is blocked*). Eenmalig als beheerder goedkeuren werkt (proefrun 1 december). Test of de melding terugkomt na `Remove-Item -Recurse -Force .venv`.
-- [ ] Copilot voert `uv run check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt géén issue of scoreboardclaim aangemaakt; trainer ziet de uitvoer.
+- [ ] Copilot voert `uv run check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt niets op GitHub aangemaakt; de trainer ziet de uitvoer.
 - [ ] Geen losse modelkeys gevraagd. Eventuele oude `.env`-keys zijn niet nodig en worden niet getoond of gecommit.
 - [ ] Werkende duo-laptop of goedgekeurde reserveomgeving getest, inclusief Copilot en Python. Codespaces alleen als de trainer die route heeft goedgekeurd en getest.
 
@@ -21,7 +21,7 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] Copilot Fusion staat aan; controleer hoeveel credits één agent-taak kost in het gebruiksoverzicht.
 - [ ] CSV-modes schema, rows, aggregate lokaal uitgevoerd. Copilot leest bij de aggregatie alleen de nodige uitvoer; leg uit dat de prompt geen toegangsgrens is.
 - [ ] JSON-bestand met Copilot gemaakt, lokaal gevalideerd, daarna inhoudelijk gecontroleerd.
-- [ ] Copilot helpt de loop-TODO’s invullen; vaste simulatievraag en scenario-evals uitgevoerd. Geen live modelkwaliteit geclaimd.
+- [ ] Copilot helpt de loop-TODO’s invullen; vaste simulatievraag en scenario-evals uitgevoerd. Geen uitspraak over live modelkwaliteit.
 - [ ] Projectregel vóór en na getest. Voor `applyTo` expliciet een passend bestand toegevoegd.
 - [ ] Skill gelezen, geïnstalleerd en naar `.github/skills` verplaatst; loading en één bevinding gecontroleerd. Noteer hoe lang de oefening inclusief demo duurt.
 - [ ] Review-oefening: onafhankelijke test, herstelcommit, gesimuleerde fout en revert. Gebruik een eigen fork, niet de trainercheckout.
@@ -37,6 +37,3 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 
 ## Competitie pas na de lunch
 
-- [ ] Ochtendcommando’s en check_setup.py maken geen claims. De lokale evals worden zonder --claim besproken.
-- [ ] Na de lunch werkt de vrijwillige hello-world-claim; oud setup-, agent-loop-, boundary- en evalbewijs telt niet mee.
-- [ ] Een middagclaim bevat controleerbaar nieuw bewijs; iemand die niet meespeelt kan alle opdrachten blijven doen.

@@ -10,7 +10,6 @@ WarmteWinkel B.V. bestaat niet.
 - **Demoscript:** [trainer/DEMOSCRIPT.md](trainer/DEMOSCRIPT.md), alle live demo's met vangnet
 - **Proefrun met een deelnemersaccount:** [trainer/CHECK_TESTACCOUNT.md](trainer/CHECK_TESTACCOUNT.md)
 - **Standaard:** GitHub Copilot in **Visual Studio Code (VS Code)**; niet de aparte Visual Studio IDE
-- **Scoreboard:** `docs/scoreboard.html` — pas na de lunch, vrijwillig; de ochtend telt niet mee
 
 ## Setup doen we samen op de dag
 
@@ -77,9 +76,9 @@ uv run --python 3.12 check_setup.py
 
 Krijg je bij de eerste `uv run` een beveiligingsmelding (*This content is blocked*)? Windows blokkeert dan het nieuwe programma `.venv\Scripts\python.exe` dat uv in de oefenmap maakt. Kies **uitvoeren als beheerder**; daarna werkt het. Gooi de map `.venv` niet weg, anders komt de melding terug.
 
-Vraag daarna aan Copilot: *“Draai `uv run check_setup.py --agent` en vertel me de uitkomst.”* Bekijk samen of het commando echt is uitgevoerd. Laat de uitvoer aan de trainer zien. **Dit maakt geen claim of score aan.** De checker controleert lokale vereisten, niet zelfstandig je Copilot-licentie of toolgebruik.
+Vraag daarna aan Copilot: *“Draai `uv run check_setup.py --agent` en vertel me de uitkomst.”* Bekijk samen of het commando echt is uitgevoerd. Laat de uitvoer aan de trainer zien. De checker controleert lokale vereisten, niet zelfstandig je Copilot-licentie of toolgebruik.
 
-Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor een afwijkende scoreboardrepo of de latere [live route](trainer/LIVE_ENDPOINTS.md). Vandaag gebruiken we standaard simulatie en uitsluitend synthetische oefendata.
+Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is alleen nodig voor de latere [live route](trainer/LIVE_ENDPOINTS.md). Vandaag gebruiken we standaard simulatie en uitsluitend synthetische oefendata.
 
 **Loop je vast?** Ga met hulp van de trainer op een werkende laptop in een duo verder. Wissel bediener en reviewer. De trainer kan een vooraf geteste, goedgekeurde reserveomgeving aanbieden; een Codespace is geen verplichte tweede setup. Ben je eerder klaar? Doe de [git-opfrisser](exercises/ex00_start/GIT_OPFRISSER.md).
 
@@ -100,7 +99,6 @@ Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor
 | `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
 | `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |
-| `claim.py`, `scoreboard/` | Scoreboard: claims over oefenbewijs als GitHub-issue, telling via een Action | |
 
 ## Terminal: wat betekenen al die tekens?
 
@@ -146,33 +144,20 @@ De terminal in VS Code is PowerShell. Typ elk commando op een eigen regel en dru
 
 Vuistregel: **commit vóór bestandswijzigingen**. Git kan vastgelegde bestanden herstellen, geen verstuurde gegevens of externe acties. Een schone `git status` zegt niets over genegeerde bestanden of netwerkverkeer.
 
-## Ochtend: lokale feedback, geen punten
+## Lokaal oefenen
 
 ```bash
 uv run exercises/ex03_agent/agent.py "Hoeveel klanten heeft WarmteWinkel?"
-uv run evals/evals.py --only 1 13       # eigen trace onderzoeken, geen claim
+uv run evals/evals.py --only 1 13       # eigen trace onderzoeken
 uv run llm.py                          # beschikbare simulatievragen
 uv run pytest -q                       # tests
 ```
 
-## Middag: vrijwillige competitie na de lunch
-
-Alleen nieuw bewijs uit middagopdrachten telt. Geen punten voor setup, ochtendwerk of snelheid. Dezelfde begeleiding voor wie niet meedoet. Bekijk bewijs met een buur voordat je claimt; vermeld samenwerking in de toelichting.
-
-```bash
-uv run claim.py hello-world                              # verbinding testen, nul punten
-uv run claim.py bug-caught --evidence "uitleg of link"
-uv run claim.py independent-test --evidence "bron en controle"
-uv run claim.py prod-review --evidence "drie ontbrekende productiestappen"
-```
-
-Claims worden GitHub-issues met je gebruikersnaam en toelichting, zichtbaar op het scoreboard. Andere middagclaims staan in `scoreboard/achievements.yaml`. Oude ochtendclaims zijn uitgeschakeld; ook bestaande issues daarvoor tellen niet mee.
-
 **Live en simulatie zijn verschillend.** Copilot in VS Code is de live coding agent. De kleine Python-agent gebruikt `llm.py` met vaste scenario-antwoorden: de tools draaien echt, maar de modelantwoorden veranderen niet met je prompt. Scenario-evals meten implementatie en grenzen, geen modelkwaliteit. Vrije vragen stel je aan Copilot; exacte oefenvragen staan in `fixtures/scenarios.json`.
 
-**Geen Copilot beschikbaar?** Werk in een duo. Zonder live agent kun je de lokale simulatie en `traces/` onderzoeken; benoem dat dit geen live AI-oefening is. De simulatie doet geen netwerkcalls; GitHub-claims en Copilot gebruiken wel internet.
+**Geen Copilot beschikbaar?** Werk in een duo. Zonder live agent kun je de lokale simulatie en `traces/` onderzoeken; benoem dat dit geen live AI-oefening is. De simulatie doet geen netwerkcalls; Copilot gebruikt wel internet.
 
-**Modellen:** de trainer kiest vooraf één beschikbaar Anthropic- of OpenAI-model in Copilot. Vergelijk alleen als een tweede model al is toegestaan. `gpt-oss-20b` is het enige open-weight voorbeeld, zonder verplichte installatie. Claude Code is hooguit een korte demo op verzoek, binnen een bestaande case of buffer.
+**Modellen:** Copilot kiest het model zelf via Copilot Fusion. `gpt-oss-20b` is het enige open-weight voorbeeld, zonder verplichte installatie. Claude Code is hooguit een korte demo op verzoek.
 
 ## Na de training
 
@@ -182,4 +167,4 @@ Blijf werken met Copilot in VS Code binnen je beschikbare licentie en limieten. 
 
 De simulatie blijft standaard. Met `LLM_MODE=live` en een OpenAI-compatible Chat Completions-endpoint in `.env` werken dezelfde agent-oefening en evals tegen een echt model, ook met vrije vragen. Meerdere endpointprofielen kunnen naast elkaar bestaan; je kiest er expliciet één. Er is geen automatische fallback. Zie [configuratie, trainerdemo en beperkingen](trainer/LIVE_ENDPOINTS.md).
 
-Live antwoorden kunnen verschillen en injectiongedrag ligt dan niet vast. Gebruik uitsluitend oefendata, de read-only tools en voer live evals uit zonder `--claim`: die horen niet op het simulatiescoreboard. Een Copilot-licentie geeft niet vanzelf toegang tot een losse model-API.
+Live antwoorden kunnen verschillen en injectiongedrag ligt dan niet vast. Gebruik uitsluitend oefendata, de read-only tools en draai live evals alleen als lokale oefenfeedback. Een Copilot-licentie geeft niet vanzelf toegang tot een losse model-API.

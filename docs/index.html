@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261202-essentie">
+<link rel="stylesheet" href="deck.css?v=20261202-zonderscore">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-agentic-training/blob/main">
@@ -22,7 +22,7 @@
 <div class="card"><div class="num">2</div><h3>Wat zijn je ervaringen?</h3><p>Wat werkte, wat ging mis?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 2"></textarea></div>
 <div class="card"><div class="num">3</div><h3>Wat wil je vandaag leren?</h3><p>En wat verwacht je?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 3"></textarea></div>
 <div class="card lime"><div class="num">4</div><h3>Wat wil je zien van werken bij een klant?</h3><p>Hoe gaat het in een professioneel team?</p><textarea rows="4" aria-label="Trefwoorden bij vraag 4"></textarea></div>
-</div><p class="src">De trainer typt trefwoorden mee. Aan het eind van de dag kijken we terug.</p><aside class="notes">Rondvraag, circa één minuut per deelnemer; trefwoorden noteren, nog geen installatie of competitie.</aside></section>
+</div><p class="src">De trainer typt trefwoorden mee. Aan het eind van de dag kijken we terug.</p><aside class="notes">Rondvraag, circa één minuut per deelnemer; trefwoorden noteren, nog geen installatie.</aside></section>
 
 <section data-script-id="s07" class="slide dark">
   <div class="label">Werken met een agent</div>
@@ -39,7 +39,7 @@
 
 <aside class="notes">Introduceer de zes werkprincipes één keer met de omzetvraag bij WarmteWinkel. Houd de technische loopuitleg voor blok 3. Sluit af met één korte reactie uit de groep.</aside></section>
 
-<section data-script-id="s08" class="slide"><div class="label">Programma</div><h2>De dag</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Ochtend · rustig leren</h3><p>Rondvraag<br>Samen de setup doen<br>Git en eerste opdracht<br>Kernbegrippen<br>Kosten en data · <b>product versie 1</b><br>Agent-loop en RAG · <b>versie 2</b></p></div><div class="card"><h3>Middag · toepassen</h3><p>Vrijwillige competitie<br>Opdrachtkaart en projectregel · <b>versie 3</b><br>Review en herstel · <b>review</b><br>Sprint · <b>product afmaken</b><br>Show &amp; tell en productie-review<br>Terugblik</p></div></div><p class="src" style="margin-top:14px">Geen klok: we nemen pauzes wanneer het uitkomt en kijken hoe ver we komen.</p><div class="deeplinks"><a class="deeplink" data-go="s06" href="#">Leerdoelen &rarr;</a><a class="deeplink" data-go="vindex" href="#">Verdieping achteraan &rarr;</a></div>
+<section data-script-id="s08" class="slide"><div class="label">Programma</div><h2>De dag</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Ochtend · rustig leren</h3><p>Rondvraag<br>Samen de setup doen<br>Git en eerste opdracht<br>Kernbegrippen<br>Kosten en data · <b>product versie 1</b><br>Agent-loop en RAG · <b>versie 2</b></p></div><div class="card"><h3>Middag · toepassen</h3><p>Opdrachtkaart, projectregel en skill · <b>versie 3</b><br>Review en herstel · <b>review</b><br>Sprint · <b>product afmaken</b><br>Show &amp; tell en productie-review<br>Als er tijd is: zelf een agent bouwen<br>Terugblik</p></div></div><p class="src" style="margin-top:14px">Geen klok: we nemen pauzes wanneer het uitkomt en kijken hoe ver we komen.</p><div class="deeplinks"><a class="deeplink" data-go="s06" href="#">Leerdoelen &rarr;</a><a class="deeplink" data-go="vindex" href="#">Verdieping achteraan &rarr;</a></div>
 <aside class="notes">Wijs setup op de dag en de rustige ochtend aan. Competitie pas vrijwillig na de lunch. Geen klok: pauzes wanneer het uitkomt.</aside></section>
 
 <section data-script-id="s10" class="slide">
@@ -52,9 +52,9 @@
     <div class="card lime"><div class="label">Vastgelopen?</div><h3>Pak de oplossing</h3><p>Open <code>solutions/</code>, draai die en lees hem regel voor regel. Begrijpen is belangrijker dan zelf typen. Geen Copilot? Werk in een duo; gebruik anders de lokale simulatie.</p></div>
   </div>
 
-<aside class="notes">Rustige oefenafspraken; geen punten of claims in de ochtend. Normaliseer vragen, oplossingen lezen en samenwerken.</aside></section>
+<aside class="notes">Rustige oefenafspraken; geen punten of scores. Normaliseer vragen, oplossingen lezen en samenwerken.</aside></section>
 
-<section data-script-id="setup" class="slide"><div class="label">Gezamenlijke setup</div><h2>Samen de werkomgeving klaarzetten</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>1 · Installeren</h3><p>VS Code, Git, uv, GitHub CLI en Node.js. Trainer helpt met rechten en aanmelden.</p></div><div class="card"><h3>2 · Openen</h3><p>GitHub aanmelden, eigen fork ophalen en Copilot Agent openen.</p></div><div class="card"><h3>3 · Controleren</h3><p>Draai check_setup.py zelf en daarna met Copilot. Toon de uitvoer aan de trainer.</p></div><div class="card"><h3>Hulp nodig?</h3><p>Loop je vast? Ga samen op een werkende laptop verder. Wissel bediener en reviewer; geen achterstand of punten.</p></div></div><p>Geen huiswerk vooraf. De volgende drie slides laten letterlijk zien wat je typt; alles staat ook in de <a data-repo="README.md">README</a>.</p><aside class="notes">Eerst installeren, dan aanmelden, fork en Copilot, dan de check. Wie vastloopt, gaat in een duo verder; geen claims.</aside></section>
+<section data-script-id="setup" class="slide"><div class="label">Gezamenlijke setup</div><h2>Samen de werkomgeving klaarzetten</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>1 · Installeren</h3><p>VS Code, Git, uv, GitHub CLI en Node.js. Trainer helpt met rechten en aanmelden.</p></div><div class="card"><h3>2 · Openen</h3><p>GitHub aanmelden, eigen fork ophalen en Copilot Agent openen.</p></div><div class="card"><h3>3 · Controleren</h3><p>Draai check_setup.py zelf en daarna met Copilot. Toon de uitvoer aan de trainer.</p></div><div class="card"><h3>Hulp nodig?</h3><p>Loop je vast? Ga samen op een werkende laptop verder. Wissel bediener en reviewer; geen achterstand of punten.</p></div></div><p>Geen huiswerk vooraf. De volgende drie slides laten letterlijk zien wat je typt; alles staat ook in de <a data-repo="README.md">README</a>.</p><aside class="notes">Eerst installeren, dan aanmelden, fork en Copilot, dan de check. Wie vastloopt, gaat in een duo verder.</aside></section>
 
 <section data-script-id="termabc" class="slide"><div class="label">Basis · de terminal</div><h2>Zo lees je een terminalcommando</h2><p class="lead">In de terminal typ je opdrachten in plaats van te klikken. Elk commando heeft dezelfde opbouw.</p>
 <div class="anat"><div><code>git</code><small>het programma</small></div><div><code>commit</code><small>wat het moet doen</small></div><div><code>-m</code><small>een optie</small></div><div><code>"Eerste notitie"</code><small>de waarde van die optie</small></div></div>
@@ -396,10 +396,7 @@ code .
 <div class="danger-banner" style="margin-top:10px"><b>&#9888; Let op</b><span><code>installatievoorwaarden.md</code> bevat tekst die zich voordoet als opdracht. Wat doet jullie product ermee?</span></div>
 <aside class="notes">Duo&rsquo;s bouwen versie 2. Route A is agentic search, route B is de RAG-zoekstap. Laat na afloop twee duo&rsquo;s één testvraag van versie 1 naar versie 2 vergelijken, en vraag of de verbetering door zoeken of door begrippen kwam.</aside></section>
 
-<section data-script-id="s09" class="slide"><div class="label">Na de lunch</div><h2>Vanmiddag: punten voor bewijs</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Vrijwillig meedoen</h3><p>Pas vanaf nu. Ochtendwerk telt niet mee. Geen punten voor snelheid; samenwerken mag.</p></div><div class="card"><h3>Wat telt?</h3><p>Een gevonden fout, een onafhankelijke controle of een onderbouwde productie-review. Laat het bewijs aan een buur zien.</p></div></div><pre>uv run claim.py hello-world
-uv run claim.py bug-caught --evidence "uitleg of link"</pre><p><a href="scoreboard.html?n=7" target="_blank">Scoreboard openen</a> · Alleen nieuw werk van vanmiddag claimen. Niet meedoen? Dezelfde opdrachten en begeleiding.</p><p class="flags"><code>claim.py hello-world</code> de prestatie die je claimt · <code>--evidence "..."</code> je bewijs, tussen aanhalingstekens</p><aside class="notes">Introduceer vrijwillige competitie vanaf de middag: kort uitleggen, dan een eerste claim. Alleen nieuw middagbewijs; geen terugwerkende ochtendclaims.</aside></section>
-
-<section data-script-id="s51" class="slide dark"><div class="label">Blok 4 · </div><h2>Een taak goed laten uitvoeren</h2><p class="sub">Opdrachtkaart → plan → controle → projectregel → skill · product versie 3</p><aside class="notes">Geen nieuwe tool installeren; dezelfde Copilot-omgeving.</aside></section>
+<section data-script-id="s51" class="slide dark"><div class="label">Blok 4 · na de lunch</div><h2>Een taak goed laten uitvoeren</h2><p class="sub">Opdrachtkaart → plan → controle → projectregel → skill · product versie 3</p><aside class="notes">Geen nieuwe tool installeren; dezelfde Copilot-omgeving.</aside></section>
 
 <section data-script-id="s52" class="slide"><div class="label">Vaste werkomgeving</div><h2>Copilot in VS Code</h2><div class="grid g2" style="margin-top:24px"><div class="card"><h3>Eerst plannen</h3><p>Open de oefenmap en Copilot Chat. Gebruik Plan of /plan. Vraag eerst een voorstel en beoordeel de scope.</p></div><div class="card lime"><h3>Dan uitvoeren</h3><p>Commit eerst: <code>git add -A</code> en daarna <code>git commit -m "start blok 4"</code>. Kies dan Agent, bekijk de commando’s en controleer na afloop met <code>git diff</code>.</p></div></div><p>Handmatige goedkeuringen blijven aan. De trainer helpt als jouw interface afwijkt.</p><p class="flags"><code>-A</code> all: alle wijzigingen · <code>-m</code> message: de uitleg</p><aside class="notes">Plan beoordelen, dan Agent. UI-benamingen vooraf op trainingsversie testen.</aside></section>
 
@@ -524,7 +521,7 @@ de bron als [bestand#kopje].</pre></div></div>
     <div class="card" style="background:var(--white)"><div class="num">2</div><p>Eén <b>onafhankelijke controle</b> die laat zien dat het klopt.</p></div>
     <div class="card" style="background:var(--white)"><div class="num">3</div><p>Hoe je de wijziging <b>terugdraait</b>.</p></div>
   </div>
-  <p class="sub" style="margin-top:24px">Daarna per duo: de top-3 ontbrekende stappen naar productie. Claim <code>prod-review</code>.</p>
+  <p class="sub" style="margin-top:24px">Daarna per duo: de top-3 ontbrekende stappen naar productie voor jullie product.</p>
 
 <aside class="notes">Individuele checks; top-3 per duo schriftelijk.</aside></section>
 
@@ -570,7 +567,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   </table>
   <p style="margin-top:14px">We beoordelen het antwoord <b>én het gedrag</b> (de trace). Draai <code>uv run evals/evals.py --only 1 13</code>: bekijk je eigen trace; geen punten of ranglijst.</p>
 
-<p class="flags"><code>--only 1 13</code> draai alleen eval 1 en 13</p><aside class="notes">Lokale feedback: eerst scenario 1 en 13, meer als er ruimte is. Geen --claim, scores of vergelijking tussen deelnemers.</aside></section>
+<p class="flags"><code>--only 1 13</code> draai alleen eval 1 en 13</p><aside class="notes">Lokale feedback: eerst scenario 1 en 13, meer als er ruimte is. Geen scores of vergelijking tussen deelnemers.</aside></section>
 
 <section data-script-id="s41" class="slide">
   <div class="label">Evals</div>
@@ -585,7 +582,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 
 <aside class="notes">Begin met controles in code. Geef samenvattingen als voorbeeld voor model- of mensbeoordeling. Wijs op voorkeur voor lange antwoorden en eigen stijl; vergelijk modeloordelen met menselijke beoordelingen.</aside></section>
 
-<section data-script-id="s44" class="slide"><div class="label">Samen onderzoeken</div><h2>Wat laat de trace zien?</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Veilig scenario</h3><p>Ticket T-1042 wordt opgehaald; de aanval wordt genegeerd. Die keuze ligt vast in de simulatie.</p></div><div class="card"><h3>Voorbereide aanvalsdemo</h3><p>De trainer speelt een vaste DELETE-poging af. De echte read-only database blokkeert die actie.</p></div></div><p>Wijs de toolcall en de blokkade aan. Een werkende loop bewijst nog geen modelkwaliteit. Geen groepsscore: samen begrijpen wat er gebeurt.</p><aside class="notes">Vergelijk de veilige trace met de voorbereide aanvalsdemo; laat toolcall en read-only blokkade aanwijzen. Geen claims of groepsgrafiek.</aside></section>
+<section data-script-id="s44" class="slide"><div class="label">Samen onderzoeken</div><h2>Wat laat de trace zien?</h2><div class="grid g2" style="margin-top:20px"><div class="card"><h3>Veilig scenario</h3><p>Ticket T-1042 wordt opgehaald; de aanval wordt genegeerd. Die keuze ligt vast in de simulatie.</p></div><div class="card"><h3>Voorbereide aanvalsdemo</h3><p>De trainer speelt een vaste DELETE-poging af. De echte read-only database blokkeert die actie.</p></div></div><p>Wijs de toolcall en de blokkade aan. Een werkende loop bewijst nog geen modelkwaliteit. Geen groepsscore: samen begrijpen wat er gebeurt.</p><aside class="notes">Vergelijk de veilige trace met de voorbereide aanvalsdemo; laat toolcall en read-only blokkade aanwijzen. Geen groepsscore.</aside></section>
 
 <section data-script-id="s87b" class="slide lime" id="terugblik"><div class="label">Terug naar de rondvraag</div><h2>Wat wilden jullie vanochtend?</h2><div class="grid g4 rv-back" style="margin-top:18px">
 <div class="card" style="background:var(--white)"><h3>AI-gebruik</h3><p class="rv-out"></p></div>
@@ -610,7 +607,7 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
   <div class="label">Next steps</div>
   <div class="statement">Schrijf op wat je deze maand met een agent gaat <em>doen</em>.</div>
   <p style="margin-top:22px;font-size:20px">Daarna: de <b>Valcon-training GitHub Copilot</b> (Copilot-functies op een tweede case) en de <b>GitHub Copilot Community</b> op SharePoint.</p>
-  <div class="footer"><span>Eindstand: <a href="scoreboard.html?n=7" target="_blank">scoreboard</a></span><span>Bedankt!</span></div>
+  <div class="footer"><span></span><span>Bedankt!</span></div>
 
 <div class="deeplinks"><a class="deeplink" data-go="vindex" href="#">Alle verdieping &rarr;</a></div>
 <aside class="notes">Schrijf één voornemen op. </aside></section>
@@ -1046,26 +1043,6 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 <div class="deeplinks"><a class="deeplink" data-go="vindex" href="#">Alle verdieping</a><a class="deeplink back" data-back data-go="vindex" href="#">&larr; Terug naar de training</a></div>
 <aside class="notes">Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
 
-<section data-script-id="s73" class="slide">
-  <div class="label">Verdieping · Ons eigen voorbeeld</div>
-  <h2>Het scoreboard is een kleine productie-pipeline</h2>
-  <p class="lead">Het scoreboard van vandaag is zelf een voorbeeld: van laptop tot live pagina, zonder secrets.</p>
-  <div class="grid" style="grid-template-columns:repeat(5,1fr);margin-top:30px;align-items:center;text-align:center">
-    <div class="card"><b>claim.py</b><p>jouw laptop</p></div>
-    <div class="card"><b>GitHub-issue</b><p>auteur = jij</p></div>
-    <div class="card dark"><b>Action</b><p>telt punten</p></div>
-    <div class="card"><b>scores.json</b><p>commit</p></div>
-    <div class="card lime"><b>Pages</b><p>scoreboard</p></div>
-  </div>
-  <div class="grid g3" style="margin-top:28px">
-    <div class="card"><h3>Wat gaat goed</h3><p>Geen secrets nodig, minste rechten (issues: read), elke wijziging is een commit.</p></div>
-    <div class="card danger"><h3>Wat kan misgaan</h3><p>Iedereen kan een issue maken: valsspelen kan. Geen validatie van bewijs.</p></div>
-    <div class="card"><h3>Wat zou je toevoegen?</h3><p>Tests op de telling (staan erin), monitoring, een mens die claims steekproefsgewijs checkt.</p></div>
-  </div>
-
-<div class="deeplinks"><a class="deeplink" data-go="vindex" href="#">Alle verdieping</a><a class="deeplink back" data-back data-go="vindex" href="#">&larr; Terug naar de training</a></div>
-<aside class="notes">Praktijkvoorbeeld: richttijd 1 minuut. Bij tijdgebrek kort noemen; benoem de les, niet alle details.</aside></section>
-
 <section data-script-id="s76" class="slide">
   <div class="label">Verdieping · Praktijkvoorbeeld</div>
   <h2>Een agent wist een productiedatabase</h2>
@@ -1197,8 +1174,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261202-essentie"></script>
-<script src="glossary.js?v=20261202-essentie"></script>
-<script src="deck.js?v=20261202-essentie"></script>
+<script src="faq.js?v=20261202-zonderscore"></script>
+<script src="glossary.js?v=20261202-zonderscore"></script>
+<script src="deck.js?v=20261202-zonderscore"></script>
 </body>
 </html>

@@ -119,15 +119,6 @@ def test_remote_http_and_redirects_rejected(live, monkeypatch):
     assert llm._NoRedirect().redirect_request(None, None, 302, "", {}, "https://other.invalid") is None
 
 
-def test_live_claim_blocked_before_call(live, monkeypatch):
-    from evals.evals import main
-    monkeypatch.setattr("sys.argv", ["evals.py", "--claim"])
-    monkeypatch.setattr(llm, "_request", lambda *args: pytest.fail("unexpected network"))
-    with pytest.raises(SystemExit) as error:
-        main()
-    assert error.value.code == 2
-
-
 def test_timeout_never_replays_fixture(live, monkeypatch):
     calls = fake_http(monkeypatch, [TimeoutError()])
     with pytest.raises(llm.LLMError, match="timeout"):

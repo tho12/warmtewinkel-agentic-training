@@ -6,7 +6,7 @@ Gebruik uitsluitend de synthetische data en dezelfde Copilot in VS Code als deel
 
 Na de gezamenlijke setup beginnen duo's direct zelf met de eerste Copilot-opdracht (slide "Eerste oefening · in duo's"). Eén laptop per duo, zodat de 200 AI credits van Copilot Free genoeg zijn. Loop rond en wijs bij een goedkeuringsvraag aan welk commando de agent wil uitvoeren. Laat na afloop `git status` zien: dit ziet bestandswijzigingen, niet het versturen van gegevens.
 
-De ochtend gebruikt geen scoreboard of claims. check_setup.py --agent toont alleen lokale gereedheid.
+check_setup.py --agent toont alleen lokale gereedheid.
 
 ## Modellen binnen één app
 
@@ -57,6 +57,6 @@ Gebruik eerst `.github/copilot-instructions.md` met één regel: noem bij SQL de
 
 Deelnemers lezen eerst. Toon daarna kort één installatieroute. Volg SKILLS_BEOORDELEN.md: vaste CLI, telemetry uit, projectscope, hele map naar `.github/skills`. Lees de actuele SKILL.md: de huidige web-design-guidelines gebruikt een meegeleverd referentiebestand. Nieuwe chat, loading controleren, maximaal drie bevindingen en één daarvan zelf toetsen. Vangnet: lokale trainingsskill; benoem expliciet wanneer je losse context in plaats van automatische loading gebruikt.
 
-## Review en scoreboard
+## Review
 
-Na het geteste herstel en de commit draaien deelnemers `uv run trainer/simulate_bad_change.py`, lezen `git show HEAD`, draaien de onafhankelijke test en doen `git revert HEAD`. De scoreboard-pipeline kun je kort laten zien via Actions: issue → telling → bestand → Pages. Dit is geen bewijs dat een model goed werkt; het registreert oefenclaims.
+Na het geteste herstel en de commit draaien deelnemers `uv run trainer/simulate_bad_change.py`, lezen `git show HEAD`, draaien de onafhankelijke test en doen `git revert HEAD`.

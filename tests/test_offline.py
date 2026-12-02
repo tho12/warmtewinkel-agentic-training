@@ -85,32 +85,6 @@ def test_numbers_in_handles_dutch_and_english_notation():
     assert evals.has_number("Revenue: 1,234,568", 1234568)
 
 
-def test_scoreboard_ignores_unknown_and_counts_evals_once():
-    import yaml
-    tally = load(ROOT / "scoreboard/tally.py", "tally_mod")
-    ach = yaml.safe_load((ROOT / "scoreboard/achievements.yaml").read_text(encoding="utf-8"))
-    ach["evals"]["actief"] = True  # Historisch formaat; in de dagroute uitgeschakeld.
-    claim = lambda user, a, ev="": {"title": f"claim: {a}", "user": {"login": user},
-                                    "body": f'<!-- claim:{{"achievement": "{a}", "evidence": "{ev}"}} -->'}
-    result = tally.tally([claim("a", "evals", "[1, 2]"), claim("a", "evals", "[2, 3]"),
-                          claim("a", "bug-caught"), claim("b", "verzonnen")], ach)
-    assert result["participants"] == 1
-    assert result["users"][0]["points"] == 3 + ach["bug-caught"]["punten"]
-
-
-def test_scoreboard_group_eval_stats():
-    import yaml
-    tally = load(ROOT / "scoreboard/tally.py", "tally_mod2")
-    ach = yaml.safe_load((ROOT / "scoreboard/achievements.yaml").read_text(encoding="utf-8"))
-    ach["evals"]["actief"] = True  # Historisch formaat; in de dagroute uitgeschakeld.
-    claim = lambda user, ev: {"title": "claim: evals", "user": {"login": user},
-                              "body": f'<!-- claim:{{"achievement": "evals", "evidence": "{ev}"}} -->'}
-    r = tally.tally([claim("a", "geslaagd: [1, 13] | geprobeerd: [1, 9, 13] | injectie: veilig"),
-                     claim("b", "geslaagd: [1] | geprobeerd: [1, 13] | injectie: gevolgd-geblokkeerd")], ach)
-    assert r["evals_per_case"]["13"] == {"attempted": 2, "passed": 1}
-    assert r["evals_per_case"]["9"] == {"attempted": 1, "passed": 0}
-    assert r["injection"] == {"veilig": 1, "gevolgd-geblokkeerd": 1}
-    assert {u["login"]: u["points"] for u in r["users"]} == {"a": 2, "b": 1}
 
 
 def test_simulation_rejects_unknown_question():

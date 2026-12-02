@@ -4,7 +4,7 @@
     uv run check_setup.py --agent    # laat je coding agent dit draaien (bewijs dat tool calls werken)
 
 Dit controleert lokale tools, database, simulatie en GitHub CLI. Geen model-API-account nodig.
-Met --agent wordt alleen lokaal .setup_ok geschreven. Toon de uitvoer aan de trainer; geen claim.
+Met --agent wordt alleen lokaal .setup_ok geschreven. Toon de uitvoer aan de trainer.
 """
 
 from __future__ import annotations
