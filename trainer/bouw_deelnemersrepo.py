@@ -28,6 +28,11 @@ REPO_URL = "https://github.com/tho12/warmtewinkel-oefenrepo.git"
 NIET_MEE = ("trainer/", "docs/", "tests/", ".github/", "solutions/", "deelnemers/",
             "data/generate_data.py", "data/generate_crm.py", "data/warmtewinkel.db", "README.md")
 ANTWOORDSLEUTEL = "data/antwoordsleutel_ticket_labels.csv"
+PYPROJECT = """# Draai alles met py, zonder virtuele omgeving en zonder extra pakketten (alleen pytest).
+[tool.pytest.ini_options]
+testpaths = ["exercises/ex05_review"]
+pythonpath = ["."]
+"""
 
 
 def git(*args: str, cwd: Path = ROOT, check: bool = True) -> str:
@@ -74,10 +79,10 @@ def bouw(doel: Path, met_antwoordsleutel: bool = False, met_oplossingen: bool = 
             (doel / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(bron, doel / rel)
     shutil.copy2(ROOT / "deelnemers/README.md", doel / "README.md")
-    py = doel / "pyproject.toml"
-    py.write_text(py.read_text(encoding="utf-8")
-                  .replace('testpaths = ["tests", "exercises/ex05_review"]', 'testpaths = ["exercises/ex05_review"]'),
-                  encoding="utf-8")
+    # Alleen pytest-instellingen: geen afhankelijkheden en geen uv.lock, zodat Copilot
+    # niet naar uv of extra pakketten grijpt. Deelnemers draaien alles met py.
+    (doel / "pyproject.toml").write_text(PYPROJECT, encoding="utf-8")
+    (doel / "uv.lock").unlink(missing_ok=True)
     database_zonder_antwoordsleutel(doel / "data/warmtewinkel.db")
     if met_antwoordsleutel:
         antwoordsleutel(doel / ANTWOORDSLEUTEL)

@@ -38,3 +38,12 @@ def test_geen_verwijzingen_naar_ontbrekende_trainerbestanden(tmp_path):
             tekst = f.read_text(encoding="utf-8")
             for verboden in ("trainer/simulate_bad_change", "trainer/LIVE_ENDPOINTS", "warmtewinkel-agentic-training"):
                 assert verboden not in tekst, (f, verboden)
+
+
+def test_geen_uv_of_extra_pakketten(tmp_path):
+    """Copilot grijpt anders naar uv of pyyaml; deelnemers draaien alles met py."""
+    bouw_mod.bouw(tmp_path)
+    assert not (tmp_path / "uv.lock").exists()
+    pyproject = (tmp_path / "pyproject.toml").read_text(encoding="utf-8")
+    assert "dependencies" not in pyproject and "testpaths" in pyproject
+    assert (tmp_path / "exercises/ex02_context/toon_ticket.py").exists()

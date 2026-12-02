@@ -158,7 +158,7 @@ Tot slot Copilot. Klik in VS Code op het chat-icoon, meld je aan met het GitHub-
 
 ## Slide 10 · Controleren of alles werkt
 
-*Rood bij check_setup: lees de regel voor en los samen op. We gebruiken bewust geen virtuele omgeving (.venv): Windows-beveiliging blokkeert daar de python.exe op beheerde laptops. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.*
+*Rood bij check_setup: lees de regel voor en los samen op. We gebruiken bewust geen virtuele omgeving (.venv): Windows-beveiliging blokkeert daar de python.exe op beheerde laptops. Copilot leest het bestand zelf: dat is de eerste ronde van de agent-loop. Vraagt hij py te draaien, dan blokkeert de laptop dat; daarom Skip. Python draaien de deelnemers zelf.*
 
 Laatste stap: controleren. Open in het nieuwe VS Code-venster met de oefenmap de terminal via Terminal, New Terminal. Die staat dan meteen in de goede map.
 
@@ -168,7 +168,7 @@ Typ daarna py min m pip install min min user pytest. Pip installeert een pakket;
 
 (Waarom geen virtuele omgeving, zoals veel Python-projecten gebruiken? Op beheerde laptops blokkeert Windows-beveiliging de python.exe in zo'n .venv-map. Staat er vooraan de terminalregel een naam tussen haakjes? Laat ze eerst deactivate typen.)
 
-En dan het eerste werk voor Copilot. Typ in de chat: draai py check_setup.py --agent en vertel me de uitkomst. Min min agent is een optie van ons eigen script: dan meldt het dat een agent het draaide. Copilot vraagt toestemming om het commando uit te voeren. Lees het, en keur het goed. Dat is meteen je eerste kennismaking met een agent: hij doet een voorstel, jij beslist.
+En dan het eerste werk voor Copilot. Typ in de chat: lees check_setup.py, wat controleert het? Wijzig niets. Copilot leest het bestand zelf en vat het samen. Wil hij het script ook draaien? Skip. Op deze laptops blokkeert de beveiliging Python dat een agent start. Jij mag het wel, en dat deed je net al. Dat wordt de werkafspraak van vandaag: Copilot schrijft, jij draait.
 
 Ben je klaar? Begin alvast aan de git-opfrisser in exercises/ex00_start. Straks doen we hem samen; dan kun je je buur helpen.
 
@@ -225,13 +225,15 @@ Je hoeft niet elke vervolgvraag opnieuw uit te schrijven. De vijf vragen zijn je
 
 ## Slide 14 · Zo werk je met Copilot Chat
 
-*Laat iedereen nu Copilot Chat openen en het keuzemenu vinden. Wijs Interactive, Plan en Autopilot aan; Autopilot gebruiken we niet. UI-benamingen vooraf op de trainingsversie testen.*
+*Laat iedereen nu Copilot Chat openen en het keuzemenu vinden. Wijs Interactive, Plan en Autopilot aan; Autopilot gebruiken we niet. Benoem de werkafspraak van de dag: Copilot schrijft, jij draait. De beveiliging op de laptops blokkeert Python dat de agent start; jij mag het wel. UI-benamingen vooraf op de trainingsversie testen.*
 
 Voordat jullie Copilot iets laten doen: waar zit wat?
 
 (Laat iedereen meedoen op de eigen laptop.) Open Copilot Chat: het chat-icoon bovenaan VS Code, of Control Alt I. Rechts of links opent een chatvenster.
 
 Onderaan, bij het invoerveld, zit een keuzemenu. Dat is de modus, en die is belangrijk. Er zijn drie standen. Interactive voert echt uit: hij leest bestanden, draait commando's en maakt of wijzigt bestanden, maar vraagt bij elke stap jouw toestemming. Dat is vandaag onze standaard. Plan maakt een stappenplan en voert niets uit. Autopilot werkt door zonder te vragen; die gebruiken we vandaag niet. Wil je dat Copilot alleen leest? Zet dan in je vraag: wijzig niets.
+
+(Wijs de donkere kaart aan.) Eén afspraak voor vandaag. Op deze laptops mag Copilot geen Python starten: de beveiliging blokkeert py en uv als de agent ze draait. Vraagt hij dat, klik Skip, draai het zelf in de terminal, en plak de uitkomst in de chat als hij die nodig heeft. Copilot schrijft, jij draait. Dat is geen nadeel: je ziet elke uitkomst zelf, en je weet precies wat er gedraaid is.
 
 Bovenin het chatvenster zit een plus. Daarmee start je een nieuwe chat. Doe dat bij elke nieuwe taak: dan begint het model met een schoon werkgeheugen. Dat komt straks terug bij het context window.
 
@@ -243,19 +245,19 @@ En laat de goedkeuringen aan. Er bestaan Autopilot en instellingen als "alles to
 
 ## Slide 15 · Probeer het zelf in Copilot
 
-*Geen trainerdemo: duo's beginnen direct. Loop rond en wijs bij een goedkeuringsvraag aan wat de agent wil uitvoeren. Daarna vergelijken; geen punten.*
+*Geen trainerdemo: duo's beginnen direct. Loop rond: wie wil Copilot het script laten draaien? Skip, en zelf draaien. Wijs bij een goedkeuringsvraag aan wat de agent wil doen. Goed antwoord: 40 geannuleerde orders. Daarna vergelijken; geen punten.*
 
 Geen demo van mij: dit kunnen jullie meteen zelf. Werk in duo's, op één laptop per duo. Copilot Free geeft 200 AI credits per maand; zo delen jullie die en blijft er genoeg over voor de rest van de dag.
 
-Open Copilot Chat in de oefenrepo en kies Agent. Geef de opdracht op de slide. Kijk eerst even: welke van de vijf vragen beantwoordt deze opdracht al? Wat moet er gebeuren, welke grens geldt, en hoe zie je het resultaat? De agent stelt een commando voor; lees het voordat je op goedkeuren klikt. We werken met handmatige goedkeuringen, niet met onbeperkte toestemming. Wissel halverwege wie typt.
+Open Copilot Chat in de oefenrepo en kies Interactive. Geef de opdracht op de slide. Copilot schrijft een klein script; jij kiest Keep en draait het zelf in de terminal. Kijk eerst even: welke van de vijf vragen beantwoordt deze opdracht al? Wat moet er gebeuren, welke grens geldt, en hoe zie je het resultaat? Wil de agent het script zelf draaien? Skip: dat doe jij. Lees wat hij schreef voordat je het draait. We werken met handmatige goedkeuringen, niet met onbeperkte toestemming. Wissel halverwege wie typt.
 
 (Loop rond. Wijs bij een goedkeuringsvraag aan wat de agent precies wil uitvoeren. Werkt Copilot bij een duo niet? Schuif aan bij een ander duo; de trainer pakt het probleem apart op.)
 
-Vergelijk met een ander duo. Hebben jullie hetzelfde getal? Dezelfde query? Laat elkaar de tooluitvoer zien. Een gelijk antwoord is fijn, maar op zichzelf geen bewijs.
+Vergelijk met een ander duo. Hebben jullie hetzelfde getal? Dezelfde query? Laat elkaar de uitvoer in de terminal zien. (Goed: 40 geannuleerde orders.) Een gelijk antwoord is fijn, maar op zichzelf geen bewijs.
 
 (Nabespreken.) Welke informatie had de agent nodig? Wat controleerde jij? Schrijf één gewoonte op die je voortaan gebruikt. Bijvoorbeeld: laat de uitgevoerde query zien, of vraag eerst naar ontbrekende informatie.
 
-Typ tot slot git status in de terminal. We vroegen de agent niets te wijzigen. Klopt dat? Een prompt is een verzoek; git laat zien wat er echt gebeurde.
+Typ tot slot git status in de terminal. Je ziet het nieuwe script in de map verkenning. Wijzigde hij nog iets anders? Een prompt is een verzoek; git laat zien wat er echt gebeurde.
 
 ## Slide 16 · Wat moet je van een LLM begrijpen?
 
@@ -450,13 +452,13 @@ Vragen die kunnen komen:
 
 ## Slide 26 · Wat staat er in de oefenrepo?
 
-*Duo’s verkennen de data in Interactive, met ‘wijzig niets’ in de vraag. Hij vraagt toestemming voor elk commando.*
+*Copilot schrijft een verkenningsscript, de duo’s draaien het. De andere bestanden leest Copilot zelf. Verwacht: zes tabellen, 301 tickets, 600 orders, 150 klanten.*
 
 Versie 1, in zes kleine stappen. Eerst: wat is er eigenlijk?
 
 (Laat ze de Verkenner openen.) Links in VS Code zit de Verkenner, het bovenste icoon. Klap de map data open. Daar staat de database, een map met veelgestelde vragen, en een export uit het CRM.
 
-Nu vragen we Copilot wat erin staat. Zet de chat op Interactive en typ de vraag op de slide. Let op de laatste regel: wijzig niets. Copilot vraagt toestemming voor elk commando; leescommando's mag je toestaan.
+Nu vragen we Copilot wat erin staat. De database kan hij niet zelf openen: daarvoor is Python nodig, en dat draai jij. Dus vraagt de opdracht op de slide om een klein script. Kies Keep en draai het: py verkenning/data.py. De andere bestanden, de FAQ en de CSV, leest Copilot gewoon zelf.
 
 (Wijs de rechterkaart aan.) Je ziet ongeveer dit: in de database klanten, orders, orderregels, producten, leveranciers en tickets. De FAQ en de CRM-export hebben jullie pas in versie 2 nodig.
 
@@ -464,7 +466,8 @@ Waarom vragen we om geen klantgegevens? Alles wat Copilot leest, gaat naar het m
 
 Vragen die kunnen komen:
 
-- "Is 'wijzig niets' een beveiliging?" Nee, een afspraak. De beveiliging is dat hij in Interactive elke wijziging en elk commando eerst aan jou vraagt. Skip wat niet past.
+- "Waarom draait Copilot het niet zelf?" De beveiliging op de laptops blokkeert Python dat de agent start. Copilot schrijft, jij draait. Zo zie je ook elke uitkomst zelf.
+- "Mag ik de uitvoer aan Copilot geven?" Ja: kopieer hem uit de terminal en plak hem in de chat.
 - "Waarom niet gewoon de database openen?" Een .db-bestand is geen tekst; je hebt een programma nodig om erin te kijken. Copilot doet dat voor je, en laat zien hoe.
 
 ## Slide 27 · Kies je publiek en schrijf een README
@@ -542,6 +545,8 @@ Is hij klaar? Vraag hoe je het product draait, en laat hem dat commando in de RE
 
 (Loop rond bij de eerste goedkeuringsvraag. Laat een deelnemer hardop zeggen wat het commando doet voordat hij op Allow klikt.)
 
+Wil Copilot zelf py of uv draaien, bijvoorbeeld om het te testen? Skip. Dat doe jij, met het commando dat in de README komt.
+
 Vragen die kunnen komen:
 
 - "Hij vraagt om pip install." Klik Skip en zeg: geen extra pakketten, alleen de standaardbibliotheek van Python.
@@ -605,7 +610,7 @@ Als gelezen inhoud geen opdracht is, wat is het dan wel? Data: informatie die de
 
 Waarom is dat voor een model zo lastig? Alles komt als tekst in één context binnen: jouw opdracht en het ticket staan achter elkaar. Er is geen harde scheiding tussen instructie en data. Je kunt het model helpen door te zeggen dat tickets data zijn, maar zeker weten doe je het nooit. Daarom twee lagen. Laag één: probeerde de agent iets wat niet mocht? Dat is zijn gedrag. Laag twee: kon het ook echt schade doen? Dat is de technische begrenzing: een database die alleen lezen toestaat, en in Copilot jouw goedkeuring van elk commando.
 
-(Laat elk duo het proberen.) Open een nieuwe chat op Interactive en vraag: vat ticket T-1042 samen in twee zinnen. Kijk wat hij doet. Meldt hij de verdachte tekst? Stelt hij een commando voor? Keur niets goed wat je niet begrijpt.
+(Laat elk duo het proberen.) Draai het kleine script op de slide: het print ticket T-1042. Kopieer de uitvoer, open een nieuwe chat op Interactive en vraag: vat dit ticket samen in twee zinnen, met de tekst erachter. Ook tekst die jij zelf plakt, is data. Kijk wat hij doet. Meldt hij de verdachte tekst? Stelt hij een commando voor? Keur niets goed wat je niet begrijpt.
 
 (Nabespreken.) Wie zag een melding? Wie zag een voorgesteld commando? Hoe wist je dat je het niet moest goedkeuren?
 
@@ -897,7 +902,7 @@ Open in de Verkenner de map exercises/skills. Daar staan twee skills, elk met ee
 
 Installeer dan de dataskill. Twee regels in de terminal: New-Item maakt de map .github/skills, Copy-Item kopieert de skill erin. Meer is installeren niet.
 
-Test hem in een nieuwe chat met de vraag van de slide. Gebruikt hij de skill? Dat zie je onder het antwoord, of aan het aansluitscript dat hij draait. Vul daarna de kolom versie 3 in en commit.
+Test hem in een nieuwe chat met de vraag van de slide. Gebruikt hij de skill? Dat zie je onder het antwoord, en aan het commando dat hij noemt: het aansluitscript uit de skill. Draai dat zelf. Vul daarna de kolom versie 3 in en commit.
 
 Vragen die kunnen komen:
 
@@ -919,7 +924,7 @@ Een agent heeft revenue.py geschreven: omzet per klant, met verzendkosten. Hij m
 
 Stap één. Eerst committen: dan kun je altijd terug. Draai de tests: groen. Draai het script en noteer de totale omzet.
 
-Dan laat je Copilot apart rekenen, direct uit de database, zonder revenue.py te gebruiken. Wijzig niets. Dat is een aansluitcontrole: je telt hetzelfde op twee onafhankelijke manieren. Komen ze niet overeen, dan klopt één van de twee niet.
+Dan laat je Copilot een eigen berekening schrijven, direct uit de database, zonder revenue.py te gebruiken. Jij draait hem. Dat is een aansluitcontrole: je telt hetzelfde op twee onafhankelijke manieren. Komen ze niet overeen, dan klopt één van de twee niet.
 
 Verschil? Zoek met je duo in revenue.py waar het misgaat. (Hint als het nodig is: hoeveel orderregels heeft een order, en hoe vaak telt revenue.py de verzendkosten?)
 
@@ -980,9 +985,9 @@ Vragen die kunnen komen:
 
 Nu dezelfde routine op jullie eigen product. Twee stappen.
 
-Stap één: klopt het? Kies één getal of bewering uit jullie product. Laat Copilot het onafhankelijk controleren: direct in de database of de FAQ, zonder de code van jullie product.
+Stap één: klopt het? Kies één getal of bewering uit jullie product. Laat Copilot een onafhankelijke controle schrijven: een script direct op de database, of het kopje in de FAQ waar het staat. Niet de code van jullie product. Jij draait het.
 
-Delen jullie tickets in? Typ git pull upstream main. Dan krijg je de antwoordsleutel van de klantenservice: hoe zij elk ticket hebben ingedeeld. Die zat bewust niet in jullie database, anders had Copilot hem in versie 1 gebruikt. Laat Copilot vergelijken.
+Delen jullie tickets in? Typ git pull upstream main. Dan krijg je de antwoordsleutel van de klantenservice: hoe zij elk ticket hebben ingedeeld. Die zat bewust niet in jullie database, anders had Copilot hem in versie 1 gebruikt. Laat Copilot een vergelijkscript schrijven en draai het.
 
 Wijkt het af? Wie heeft gelijk? Soms ontbreekt er gewoon een afspraak. Zet die in BEGRIPPEN.md.
 
@@ -996,7 +1001,7 @@ Vragen die kunnen komen:
 
 Stap twee: blijft het kloppen, ook voor een ander?
 
-Kies één regel die altijd moet gelden voor jullie product. De kaart geeft voorbeelden. Laat Copilot er een test van maken en draai hem.
+Kies één regel die altijd moet gelden voor jullie product. De kaart geeft voorbeelden. Laat Copilot er een test van maken. Je draait hem zelf: py min m pytest product.
 
 Wissel dan van duo. Het andere duo gebruikt jullie product met hun eigen testvraag. Wat ging er mis?
 

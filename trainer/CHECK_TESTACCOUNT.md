@@ -15,7 +15,7 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] Git en Python met `--scope user` (geen beheerdersrechten); GitHub CLI en Node.js alleen machine-breed (MSI). Noteer of daar een UAC-prompt komt en of die lukt zonder IT.
 - [ ] Na `winget`: VS Code volledig afgesloten (*File → Exit*) en opnieuw geopend; anders zijn `gh` en `py` niet herkend. (Proefrun 1 december: zo opgelost.)
 - [ ] Geen virtuele omgeving: Windows blokkeert `.venv\Scripts\python.exe` op de Valcon-laptop (proefrun 2 december). `py` (officiële Python) werkt wel. Staat er een venv aan in de terminal, dan eerst `deactivate`.
-- [ ] Copilot voert `py check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt niets op GitHub aangemaakt; de trainer ziet de uitvoer.
+- [ ] Copilot leest `check_setup.py` en vat het samen. Probeert hij `py` te draaien: blokkeert de laptop dat? Zo ja, dan geldt de hele dag "Copilot schrijft, jij draait" (staat al op de slides).
 - [ ] Geen losse modelkeys gevraagd. Eventuele oude `.env`-keys zijn niet nodig en worden niet getoond of gecommit.
 - [ ] Werkende duo-laptop of goedgekeurde reserveomgeving getest, inclusief Copilot en Python. Codespaces alleen als de trainer die route heeft goedgekeurd en getest.
 
