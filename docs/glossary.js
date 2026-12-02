@@ -1,6 +1,26 @@
 // Begrippenlijst: tooltips in het deck + appendix-slides. Bewerk hier.
 window.WW_TERMS = [
 {
+"term": "Transformer",
+"re": "transformer",
+"def": "De bouw van bijna elk modern taalmodel (2017): tientallen lagen met attention en kleine neurale netwerken, alle tokens tegelijk verwerkt."
+},
+{
+"term": "Activatiefunctie",
+"re": "activatiefunctie",
+"def": "Kleine functie in elk neuron die de gewogen som buigt, bijvoorbeeld ReLU of sigmoid. Zonder die knik leert een netwerk alleen rechte lijnen."
+},
+{
+"term": "Backpropagation",
+"re": "backpropagation",
+"def": "Van achter naar voren terugrekenen hoeveel elk gewicht aan de fout bijdroeg, zodat je weet welke kant je het moet bijstellen."
+},
+{
+"term": "Attention",
+"re": "attention",
+"def": "Kern van de transformer: elk token bepaalt hoeveel aandacht het geeft aan alle andere tokens in de tekst."
+},
+{
 "term": "Grounding",
 "re": "grounding",
 "def": "Een antwoord laten steunen op een bron die je kunt controleren, zoals een document of een query, in plaats van op wat het model uit zijn training haalt."

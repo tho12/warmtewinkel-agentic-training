@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261201-terminal">
+<link rel="stylesheet" href="deck.css?v=20261202-nn">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-agentic-training/blob/main">
@@ -151,7 +151,12 @@ code .
 
 <section data-script-id="s11" class="slide dark"><div class="label">Blok 1 · basis</div><h2>Wat moet je van een LLM begrijpen?</h2><p class="sub">Een paar mijlpalen, en drie praktische gevolgen: tokens, context en onzekerheid.</p><aside class="notes">Doel benoemen.</aside></section>
 
-<section data-script-id="s12" class="slide"><div class="label">Hoofdlijnen</div><h2>Vier mijlpalen en hun betekenis</h2><table style="margin-top:20px"><tr><th>Mijlpaal</th><th>Waarom belangrijk voor ons?</th></tr><tr><td>2017 · Transformer</td><td>Een belangrijke basis voor moderne taalmodellen.</td></tr><tr><td>2021 · GitHub Copilot</td><td>AI helpt tijdens het programmeren in je editor.</td></tr><tr><td>2022 · ChatGPT</td><td>Opdrachten geven en doorvragen wordt toegankelijk via een gesprek.</td></tr><tr><td>2023–nu · Tools en agents</td><td>Een model kan acties voorstellen, resultaten ontvangen en verder werken.</td></tr></table><p>Welke stap veranderde jouw eigen manier van werken het meest?</p><aside class="notes">Alleen de kern en één voorbeeld; verdieping staat achteraan. Jaartallen zijn oriëntatie; laat deelnemers het gevolg benoemen.</aside></section>
+<section data-script-id="s12" class="slide"><div class="label">Hoofdlijnen</div><h2>Vier mijlpalen en hun betekenis</h2><table style="margin-top:20px"><tr><th>Mijlpaal</th><th>Waarom belangrijk voor ons?</th></tr><tr><td>2017 · Transformer</td><td>Een belangrijke basis voor moderne taalmodellen.</td></tr><tr><td>2021 · GitHub Copilot</td><td>AI helpt tijdens het programmeren in je editor.</td></tr><tr><td>2022 · ChatGPT</td><td>Opdrachten geven en doorvragen wordt toegankelijk via een gesprek.</td></tr><tr><td>2023–nu · Tools en agents</td><td>Een model kan acties voorstellen, resultaten ontvangen en verder werken.</td></tr></table><p>Welke stap veranderde jouw eigen manier van werken het meest?</p><aside class="notes">Alleen de kern en één voorbeeld; de transformer komt zo terug. Jaartallen zijn oriëntatie; laat deelnemers het gevolg benoemen.</aside></section>
+
+<section data-script-id="s12b" class="slide"><div class="label">Hoe een model leert · de techniek</div><h2>Zo werkt een neuraal netwerk</h2><div class="grid" style="grid-template-columns:1fr 1.05fr;gap:28px;margin-top:10px;align-items:start">
+<div><svg viewBox="0 0 440 285" style="width:100%;max-width:430px;display:block" role="img" aria-label="Netwerk met drie invoerneuronen, vier verborgen neuronen en één uitvoerneuron"><line x1="60" y1="60" x2="220" y2="40" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="60" x2="220" y2="105" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="60" x2="220" y2="170" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="60" x2="220" y2="235" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="135" x2="220" y2="40" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="135" x2="220" y2="105" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="135" x2="220" y2="170" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="135" x2="220" y2="235" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="210" x2="220" y2="40" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="210" x2="220" y2="105" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="210" x2="220" y2="170" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="60" y1="210" x2="220" y2="235" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="220" y1="40" x2="380" y2="137" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="220" y1="105" x2="380" y2="137" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="220" y1="170" x2="380" y2="137" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><line x1="220" y1="235" x2="380" y2="137" stroke="#026447" stroke-opacity=".45" stroke-width="1.6"/><circle cx="60" cy="60" r="15" fill="#FFFFFF" stroke="#063C2A" stroke-width="2"/><circle cx="60" cy="135" r="15" fill="#FFFFFF" stroke="#063C2A" stroke-width="2"/><circle cx="60" cy="210" r="15" fill="#FFFFFF" stroke="#063C2A" stroke-width="2"/><circle cx="220" cy="40" r="15" fill="#E5FFD0" stroke="#063C2A" stroke-width="2"/><circle cx="220" cy="105" r="15" fill="#E5FFD0" stroke="#063C2A" stroke-width="2"/><circle cx="220" cy="170" r="15" fill="#E5FFD0" stroke="#063C2A" stroke-width="2"/><circle cx="220" cy="235" r="15" fill="#E5FFD0" stroke="#063C2A" stroke-width="2"/><circle cx="380" cy="137" r="15" fill="#8CF458" stroke="#063C2A" stroke-width="2"/><text x="60" y="268" text-anchor="middle" font-size="14" fill="#3D5A4F">invoer</text><text x="220" y="275" text-anchor="middle" font-size="14" fill="#3D5A4F">verborgen laag</text><text x="380" y="190" text-anchor="middle" font-size="14" fill="#3D5A4F">uitvoer</text><text x="140" y="20" text-anchor="middle" font-size="13" fill="#026447">elke lijn = een gewicht</text></svg><div class="card" style="margin-top:8px;padding:12px 16px"><h3 style="font-size:18px;margin:0 0 4px">Eén neuron</h3><p style="font-family:var(--mono);font-size:15px;margin:0 0 6px">uitkomst = f(w<sub>1</sub>·x<sub>1</sub> + w<sub>2</sub>·x<sub>2</sub> + w<sub>3</sub>·x<sub>3</sub> + b)</p><p style="font-size:15px;margin:0">Elke invoer <b>x</b> keer zijn gewicht <b>w</b>, optellen, plus een vaste verschuiving <b>b</b> (bias). Dan de <b>activatiefunctie f</b>: die buigt de som, zodat het netwerk ook niet-rechtlijnige verbanden leert.</p></div></div>
+<div><h3 style="margin:0 0 8px">Trainen: vier stappen, miljoenen keren</h3><ol class="steps-nn"><li><b>Voorspel</b> met de huidige gewichten (forward pass)</li><li><b>Meet de fout</b>: hoe ver zat je ernaast? (loss)</li><li><b>Backpropagation</b>: reken van achter naar voren terug hoeveel elk gewicht aan die fout bijdroeg</li><li><b>Gradient descent</b>: schuif elk gewicht een klein stapje de kant op die de fout kleiner maakt</li></ol><p style="font-size:15.5px;margin-top:10px">Na training staan de gewichten vast. Gebruiken heet dan inferentie: alleen stap 1.</p></div></div>
+<p class="lead" style="margin-top:auto;padding-top:10px">Dit hoef je niet precies te kennen. Maar kijk wat er gebeurt als je het goed traint &rarr;</p><aside class="notes">Diagram eerst: lagen en gewichten. Dan één neuron met de formule. Dan de vier trainingsstappen; backpropagation alleen op idee-niveau. Sluit af met de overgang naar de demo.</aside></section>
 
 <section data-script-id="s13" class="slide" id="neuron">
   <div class="label">Hoe een model leert</div>
@@ -189,7 +194,16 @@ code .
       </table></div>
   </div>
 
-<aside class="notes">Alleen de kern en één voorbeeld; verdieping staat achteraan. Model, app, API en agent onderscheiden; geen hardware- of prijscollege.</aside></section>
+<aside class="notes">Alleen de kern en één voorbeeld. Model, app, API en agent onderscheiden; geen hardware- of prijscollege.</aside></section>
+
+<section data-script-id="s14b" class="slide"><div class="label">Hoe een model leert · GPT en transformer</div><h2>Waar staat GPT voor?</h2><div class="grid g3 princ" style="margin-top:14px;flex:none">
+<div class="card"><div class="num">G</div><h3>Generative</h3><p>Het maakt nieuwe tekst, token voor token.</p></div>
+<div class="card"><div class="num">P</div><h3>Pre-trained</h3><p>Eerst getraind op een enorme hoeveelheid tekst, voordat het een specifieke taak leert.</p></div>
+<div class="card dark"><div class="num">T</div><h3>Transformer</h3><p>De bouw van het netwerk, sinds 2017. Bijna elk modern taalmodel gebruikt hem, niet alleen dat van OpenAI.</p></div></div>
+<div class="grid" style="grid-template-columns:1.15fr 1fr;gap:24px;margin-top:22px;align-items:start;flex:none">
+<div class="card" style="padding:14px 18px"><h3 style="margin:0 0 6px">Attention: welke woorden horen bij elkaar?</h3><p class="attn">De monteur verving de <span class="a-tgt">ketel</span>, want <span class="a-src">hij</span> lekte.</p><p style="font-size:15px;margin:6px 0 0">Om &lsquo;hij&rsquo; te begrijpen, kijkt het model terug en geeft <span class="a-tgt">ketel</span> veel aandacht, &lsquo;monteur&rsquo; weinig. Elk token doet dit met alle andere tokens.</p></div>
+<div><ul style="margin:0;font-size:16px;line-height:1.5"><li>Tientallen lagen achter elkaar: attention, dan een klein neuraal netwerk</li><li>Alle tokens tegelijk verwerken: daardoor snel te trainen op GPU's</li><li>Dat maakte de enorme schaal mogelijk</li></ul></div></div>
+<aside class="notes">Leg GPT letter voor letter uit; benadruk dat de T bij bijna alle modellen hoort. Gebruik het ketelvoorbeeld voor attention. Geen wiskunde.</aside></section>
 
 <section data-script-id="s15" class="slide">
   <div class="label">Hoe een LLM ontstaat</div>
@@ -1047,8 +1061,8 @@ uv run claim.py bug-caught --evidence "uitleg of link"</pre><p><a href="scoreboa
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261201-terminal"></script>
-<script src="glossary.js?v=20261201-terminal"></script>
-<script src="deck.js?v=20261201-terminal"></script>
+<script src="faq.js?v=20261202-nn"></script>
+<script src="glossary.js?v=20261202-nn"></script>
+<script src="deck.js?v=20261202-nn"></script>
 </body>
 </html>

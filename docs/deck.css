@@ -202,3 +202,9 @@ ul.small li { font-size: 18px; margin-bottom: 6px; }
 .anat > div { background: var(--dark); border-radius: 12px; padding: 14px 20px; display: flex; flex-direction: column; gap: 6px; }
 .anat code { background: none; color: var(--lime); font-size: 26px; padding: 0; }
 .anat small { color: var(--cream); font-size: 15px; }
+.steps-nn { margin: 0; padding-left: 24px; font-size: 16.5px; line-height: 1.5; }
+.steps-nn li { margin-bottom: 8px; }
+.attn { font-size: 22px; font-family: var(--title); margin: 4px 0; }
+.attn .a-src { background: var(--lime); padding: 0 6px; border-radius: 6px; }
+.a-tgt { border-bottom: 3px solid var(--mid); font-weight: 700; }
+.attn .a-tgt { }
