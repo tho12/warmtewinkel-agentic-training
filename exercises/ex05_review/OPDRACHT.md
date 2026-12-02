@@ -37,7 +37,7 @@ Controleer de diff voordat je accepteert. Is je onafhankelijke test nu groen? En
 
 ## 4. Terugdraaien
 
-Draai na je herstelcommit `uv run trainer/simulate_bad_change.py`. Dit maakt bewust een foutieve wijziging en commit die. Bekijk `git show HEAD`. Wat is er stilletjes veranderd?
+Draai na je herstelcommit `uv run exercises/ex05_review/simulate_bad_change.py`. Dit maakt bewust een foutieve wijziging en commit die. Bekijk `git show HEAD`. Wat is er stilletjes veranderd?
 Draai het terug:
 
 ```bash

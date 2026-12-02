@@ -6,7 +6,10 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 
 ## Setup
 
-- [ ] Fork en clone via de README; `origin` en `upstream` correct. Git-naam en e-mail ingesteld.
+- [ ] Oefenrepo vers gepubliceerd (`uv run trainer/bouw_deelnemersrepo.py`).
+- [ ] Fork en clone van `tho12/warmtewinkel-oefenrepo` via de README; `origin` en `upstream` correct. Git-naam en e-mail ingesteld.
+- [ ] In de map staan geen `trainer/`, `solutions/` of `docs/`, en de database heeft geen tabel `ticket_labels`. De branch `oplossingen` is op GitHub te zien.
+- [ ] Na `--met-antwoordsleutel` haalt `git pull upstream main` het bestand `data/antwoordsleutel_ticket_labels.csv` op.
 - [ ] VS Code en Copilot ingelogd met het juiste account. Agent, handmatige goedkeuring en het gekozen model beschikbaar.
 - [ ] Node 18+, Git, uv en gh werken. `uv run check_setup.py` slaagt.
 - [ ] Na `winget`: VS Code volledig afgesloten (*File → Exit*) en opnieuw geopend; anders zijn `gh` en `uv` niet herkend. (Proefrun 1 december: zo opgelost.)

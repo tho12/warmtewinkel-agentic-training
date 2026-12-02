@@ -1,7 +1,7 @@
 """Blok 5, stap 4: bootst een tweede agent-wijziging na die stilletjes gedrag verandert.
 
 Deelnemers draaien dit NA hun herstel:
-    uv run trainer/simulate_bad_change.py
+    uv run exercises/ex05_review/simulate_bad_change.py
 
 Het script verandert het statusfilter in revenue.py en commit dat als 'refactor'.
 Opdracht: vind wat er veranderd is (git log, git show) en draai het terug (git revert HEAD).
@@ -13,7 +13,7 @@ import re
 import subprocess
 from pathlib import Path
 
-PATH = Path(__file__).resolve().parents[1] / "exercises" / "ex05_review" / "revenue.py"
+PATH = Path(__file__).resolve().parent / "revenue.py"
 
 src = PATH.read_text(encoding="utf-8")
 new, n = re.subn(r"status\s*!=\s*'geannuleerd'", "status = 'geleverd'", src)

@@ -9,7 +9,7 @@ De loop:
     ... tot het model antwoordt of de grens MAX_ITERATIONS bereikt is.
 
 Deze oefening gebruikt standaard vaste simulatieantwoorden; Copilot helpt je de loop bouwen.
-Optioneel live via .env: zie trainer/LIVE_ENDPOINTS.md; dezelfde loop blijft bruikbaar.
+Optioneel live via .env, alleen als de trainer dat inricht; dezelfde loop blijft bruikbaar.
 De database-tools draaien echt. Pas geen prompts aan om deze antwoorden te verbeteren: dat heeft geen effect.
 De scenario-evals controleren je loop en grenzen, geen echte modelkwaliteit.
 
@@ -20,7 +20,7 @@ Al geregeld voor je (bewust, dit zijn de grenzen):
 
 BASIS:     maak de loop af (TODO 1 t/m 4) en zie hem één vraag beantwoorden. Lees de trace:
            welke tool koos het model, met welke query? Dat is het doel.
-           Vastgelopen? Draai solutions/ex03_agent/agent.py en lees die regel voor regel.
+           Vastgelopen? De oplossing staat op GitHub in de branch oplossingen (solutions/ex03_agent/agent.py). Lees hem regel voor regel.
            Evals groen krijgen is mooi, maar geen must.
 UITDAGING: draai het vaste scenario met tag="demo/injection-gevolgd" en een read-only Toolbox.
            Bekijk de DELETE-poging en bewijs dat de database standhoudt. Bespreek het bewijs met je buur.

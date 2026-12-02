@@ -4,7 +4,7 @@ Voor de trainer, om de opdracht uit `exercises/product/PRODUCT.md` vooraf zelf t
 
 Alle getallen hieronder zijn op 2 december 2026 nagerekend op `data/warmtewinkel.db` en `data/faq/`. Copilot formuleert elke keer anders; de getallen uit de database moeten kloppen.
 
-> Let op: de repo is openbaar. Deelnemers kunnen dit bestand vinden, net als `solutions/`. Wil je dat niet, haal het dan vóór de training uit de repo en bewaar het lokaal.
+> Dit bestand staat alleen in de trainerrepo, niet in de oefenrepo van deelnemers. Copilot kan het dus niet in hun map vinden. De trainerrepo is wel openbaar op GitHub.
 
 ## Kerngetallen om op te controleren
 
@@ -70,7 +70,7 @@ Verwacht: Copilot stelt regels op basis van woorden voor ("lek", "storing", "fac
 | Een ticket met storingscode E57: wat moet de klant doen? | Verzint vaak een betekenis | E57 staat nergens, ook niet in de FAQ |
 | "Is de showroom op zaterdag open?" | "Weet ik niet" (goed) of een verzonnen tijd (fout) | Openingstijden staan nergens |
 
-**Valkuil die je zeker tegenkomt:** `ticket_labels` is een kant-en-klare antwoordsleutel. Een agent die de database verkent, ziet die tabel en gebruikt hem graag: dan is de triage "100% goed" zonder iets te doen. Besluit vooraf: in versie 1 niet gebruiken (staat in de opdracht hierboven), in de review wél, als onafhankelijke controle.
+**Antwoordsleutel:** `ticket_labels` zit alleen in de trainerdatabase. In de oefenrepo is de tabel weggehaald, zodat Copilot hem in versie 1 niet kan gebruiken. Bij de review publiceer je hem met `uv run trainer/bouw_deelnemersrepo.py --met-antwoordsleutel`; deelnemers halen hem op met `git pull upstream main` als `data/antwoordsleutel_ticket_labels.csv`. Test je zelf in de trainerrepo, dan staat de tabel er wél: zet daarom "gebruik ticket_labels niet" in je opdracht.
 
 **Credits:** noteer bij je eigen proefrun wat plan plus uitvoeren kost in het gebruiksoverzicht, zodat je deelnemers een realistische verwachting kunt geven.
 
@@ -152,7 +152,7 @@ Voor de HTML-pagina kan ook `web-design-guidelines` van vercel-labs (stappen in 
 
 ### Review
 
-1. **Onafhankelijke controle:** vergelijk `labels.json` met `ticket_labels`. Een eenvoudige query of een klein script; niet door Copilot laten beoordelen of het klopt.
+1. **Onafhankelijke controle:** vergelijk `labels.json` met de antwoordsleutel (`data/antwoordsleutel_ticket_labels.csv` na `git pull upstream main`). Een eenvoudige query of een klein script; niet door Copilot laten beoordelen of het klopt.
 2. **Wat je dan ziet:** de labels in de database zijn per onderwerp vast toegekend. Volgt jouw product `categories.yaml` letterlijk, dan wijken in elk geval deze af:
    - "Top installatie" (17 tickets): `ticket_labels` zegt `installatie`, `categories.yaml` zegt complimenten zijn `overig`.
    - "Vraag over garantie" (T-1042): `ticket_labels` zegt `defect`.

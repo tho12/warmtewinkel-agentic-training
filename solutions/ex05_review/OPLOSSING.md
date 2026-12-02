@@ -51,7 +51,7 @@ Ook goed: een extra unit-test met een order van **meerdere** regels.
 
 ## De "verbetering" in stap 4
 
-`trainer/simulate_bad_change.py` verandert het filter `status != 'geannuleerd'` in
+`exercises/ex05_review/simulate_bad_change.py` verandert het filter `status != 'geannuleerd'` in
 `status = 'geleverd'`, met als commitboodschap "refactor: leesbaarheid". Nu tellen orders die
 onderweg of retour zijn niet meer mee. Dat is een gedragswijziging verpakt als refactor.
 Met de aansluitcontrole hierboven wordt die meteen rood.

@@ -157,6 +157,10 @@ def build_cases() -> list[Case]:
 def load_agent(use_solution: bool):
     own = ROOT / "exercises" / "ex03_agent" / "agent.py"
     path = ROOT / "solutions" / "ex03_agent" / "agent.py" if use_solution else own
+    if use_solution and not path.exists():
+        raise SystemExit("De oplossing staat niet in je map. Bekijk hem op GitHub in de branch 'oplossingen' "
+                         "(solutions/ex03_agent/agent.py), of haal hem op met: "
+                         "git restore --source upstream/oplossingen solutions/")
     spec = importlib.util.spec_from_file_location("agent_under_test", path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = mod

@@ -7,7 +7,7 @@ Een kleine ontologie: wat bestaat er bij déze klant, wat betekent het, en hoe h
 - Een **klant** (`customers`) plaatst **orders** (`orders`).
 - Een order bevat **orderregels** (`order_lines`); elke regel is één **product** (`products`).
 - Een klant meldt **tickets** (`tickets`); een ticket gaat over één order.
-- Elk ticket heeft een **label** (`ticket_labels`): categorie, urgentie en sentiment. Dit is de antwoordsleutel van de klantenservice; gebruik hem alleen als controle, nooit als invoer.
+- De klantenservice heeft elk ticket een **label** gegeven: categorie, urgentie en sentiment. Die antwoordsleutel zit niet in jullie database; de trainer deelt hem bij de review (`data/antwoordsleutel_ticket_labels.csv`). Gebruik hem alleen als controle, nooit als invoer.
 - Een **account** (`data/crm_accounts.csv`) is een klantrelatie in het CRM. Een zakelijk account kan meerdere klantnummers hebben (vestigingen). Niet elke klant heeft een account, en een prospect heeft nog geen klantnummer.
 
 ## Soorten producten

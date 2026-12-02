@@ -23,7 +23,7 @@ Houd het klein: één document, één pagina of één script. Vier voorbeelden; 
 |---|---|---|
 | Klantenservice | Ticket-triage: elk ticket een categorie en urgentie, plus een telling per categorie | `tickets`, `exercises/ex04_opdrachtkaart/categories.yaml` |
 | Monteur | Storingsgids: per veelvoorkomende klacht wat je controleert en doet | `tickets` (onderwerpen), later `data/faq/foutcodes.md` en `geluid.md` |
-| Directie | Maandrapport: omzet per maand en de grootste klachtsoorten, als HTML of Markdown | `orders`, `order_lines`, `ticket_labels` |
+| Directie | Maandrapport: omzet per maand en de grootste klachtsoorten, als HTML of Markdown | `orders`, `order_lines`, `tickets` (klachtsoort zelf indelen) |
 | Klant | Antwoorden op de tien meest gestelde klantvragen | `tickets`, later `data/faq/` |
 
 ## Versie 1 · blok 2
@@ -65,7 +65,7 @@ Nu krijgt je product de documenten en de afspraken die het in versie 1 miste.
 
 Na de oefening met `revenue.py` pas je dezelfde routine toe op je eigen product.
 
-1. Kies één getal of bewering uit je product. Controleer het zelf tegen de bron: een eigen SQL-query of het FAQ-stuk.
+1. Kies één getal of bewering uit je product. Controleer het zelf tegen de bron: een eigen SQL-query of het FAQ-stuk. Delen jullie tickets in? Haal dan de antwoordsleutel van de klantenservice op met `git pull upstream main` en vergelijk: `data/antwoordsleutel_ticket_labels.csv`.
 2. Schrijf één controle die blijft draaien: een test, een aansluitcontrole of een vaste lijst met verwachte antwoorden.
 3. Laat een ander duo jullie product gebruiken met hun eigen testvraag. Wat ging mis?
 4. Weet je hoe je terug kunt naar versie 2? Kijk in `git log --oneline`.

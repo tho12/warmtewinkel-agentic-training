@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261202-skills">
+<link rel="stylesheet" href="deck.css?v=20261202-oefenrepo">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
-<body data-repo="https://github.com/tho12/warmtewinkel-agentic-training/blob/main">
+<body data-repo="https://github.com/tho12/warmtewinkel-oefenrepo/blob/main">
 <div id="stage"><div id="deck">
 
 <!-- ============================== 0. OPENING ============================== -->
@@ -49,7 +49,7 @@
   <div class="grid g3" style="margin-top:10px">
     <div class="card dark"><div class="label">Basis</div><h3>Draaien en begrijpen</h3><p>Elke oefening begint met een korte Basis: draai het, kijk wat er gebeurt en zoek uit waarom.</p></div>
     <div class="card"><div class="label">Uitdaging en Extra</div><h3>Alleen als je tijd over hebt</h3><p>Voor wie snel klaar is. Je hoeft er niet aan te beginnen, en je hoeft er niet aan te beginnen.</p></div>
-    <div class="card lime"><div class="label">Vastgelopen?</div><h3>Pak de oplossing</h3><p>Open <code>solutions/</code>, draai die en lees hem regel voor regel. Begrijpen is belangrijker dan zelf typen. Geen Copilot? Werk in een duo; gebruik anders de lokale simulatie.</p></div>
+    <div class="card lime"><div class="label">Vastgelopen?</div><h3>Pak de oplossing</h3><p>De oplossingen staan op GitHub in de branch <a href="https://github.com/tho12/warmtewinkel-oefenrepo/tree/oplossingen/solutions" target="_blank">oplossingen</a>, niet in je map. Lees ze regel voor regel. Begrijpen is belangrijker dan zelf typen. Geen Copilot? Werk in een duo; gebruik anders de lokale simulatie.</p></div>
   </div>
 
 <aside class="notes">Rustige oefenafspraken; geen punten of scores. Normaliseer vragen, oplossingen lezen en samenwerken.</aside></section>
@@ -80,10 +80,10 @@ winget install -e --id OpenJS.NodeJS.LTS</pre><p style="font-size:15.5px;margin-
 <pre style="font-size:15.5px">gh auth login
   <span class="k"># kies: GitHub.com → HTTPS → Login with a web browser</span>
 
-gh repo fork tho12/warmtewinkel-agentic-training --clone
+gh repo fork tho12/warmtewinkel-oefenrepo --clone
   <span class="k"># eigen kopie op GitHub (fork) + naar je laptop (clone)</span>
 
-cd warmtewinkel-agentic-training
+cd warmtewinkel-oefenrepo
   <span class="k"># ga de map in</span>
 
 git config user.name "Voornaam Achternaam"
@@ -461,7 +461,7 @@ de bron als [bestand#kopje].</pre></div></div>
         <li><b>Vind de fout</b> in <a data-repo="exercises/ex05_review/OPDRACHT.md" target="_blank">revenue.py</a>, en leg uit waarom de tests hem niet zien.</li>
         <li><b>Schrijf een onafhankelijke test</b>: een aansluitcontrole tegen de brontabellen.</li>
         <li><b>Laat de agent herstellen</b>, met een opdrachtkaart. Lees de diff en commit de werkende reparatie.</li>
-        <li><b>Draai terug</b>: <code>uv run trainer/simulate_bad_change.py</code>, vind wat er stilletjes veranderde, <code>git revert</code>.</li>
+        <li><b>Draai terug</b>: <code>uv run exercises/ex05_review/simulate_bad_change.py</code>, vind wat er stilletjes veranderde, <code>git revert</code>.</li>
       </ol>
     </div>
     <div class="card dark"><h3>Je beoordelingsroutine</h3><ol style="padding-left:22px"><li>Klopt het getal met een onafhankelijke bron?</li><li>Wat raakt de diff, en klopt dat met de vraag?</li><li>Wat controleren de tests eigenlijk?</li><li>Kan ik het terugdraaien?</li></ol></div>
@@ -477,8 +477,8 @@ de bron als [bestand#kopje].</pre></div></div>
 <div class="card"><div class="num">2</div><h3>Blijft het kloppen?</h3><p style="font-size:16px">Schrijf één controle die blijft draaien: een test, een aansluitcontrole of verwachte antwoorden.</p></div>
 <div class="card"><div class="num">3</div><h3>Werkt het voor een ander?</h3><p style="font-size:16px">Een ander duo gebruikt je product met hun eigen testvraag. Wat ging mis?</p></div>
 <div class="card dark"><div class="num">4</div><h3>Kun je terug?</h3><p style="font-size:16px"><code>git log --oneline</code>: welke commit is versie 2?</p></div></div>
-<p class="src">Noteer wat je vond onder Review in <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a>.</p>
-<aside class="notes">Na revenue.py: dezelfde vier vragen op het eigen product. Laat duo&rsquo;s wisselen voor stap 3.</aside></section>
+<p class="src">Delen jullie tickets in? <code>git pull upstream main</code> haalt de antwoordsleutel van de klantenservice op. Noteer wat je vond in <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a>.</p>
+<aside class="notes">Vóór deze slide: publiceer de antwoordsleutel naar de oefenrepo (trainer/bouw_deelnemersrepo.py --met-antwoordsleutel). Na revenue.py: dezelfde vier vragen op het eigen product. Laat duo&rsquo;s wisselen voor stap 3.</aside></section>
 
 <section data-script-id="s69" class="slide"><h2>Kies één kleine taak</h2><p class="sub">Kies, bouw, controleer, en bereid een korte demo voor</p><table><tr><th>Track</th><th>Wat lever je op?</th><th>Bewijs</th></tr><tr class="hl"><td>Product (standaard)</td><td>Jullie product af voor je publiek</td><td>Testvragen van versie 1 tot nu, plus één onafhankelijke controle</td></tr><tr><td>Data</td><td>Een kleine SQL- of Python-pipeline</td><td>Aansluitcontrole en inhoudelijke steekproef</td></tr><tr><td>Skills</td><td>Een bestaande skill gebruiken of aanpassen</td><td>Collega bevestigt een bevinding en beperking</td></tr><tr><td>Shipper</td><td>Een lokale HTML-rapportage</td><td>Werkende pagina en gecontroleerde review</td></tr></table><p>Extra: MCP, RAG of Red team. Kies één kleine uitbreiding.</p><p>Werk op een eigen branch: <code>git switch -c sprint-jouwnaam</code>. Wissel halverwege van rol. <a data-repo="exercises/ex06_sprint/TRACKS.md">Opdrachten en spelregels</a></p><aside class="notes">Kiezen, bouwen, controleren en demo voorbereiden; Copilot, geen extra API.</aside></section>
 
@@ -1174,8 +1174,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261202-skills"></script>
-<script src="glossary.js?v=20261202-skills"></script>
-<script src="deck.js?v=20261202-skills"></script>
+<script src="faq.js?v=20261202-oefenrepo"></script>
+<script src="glossary.js?v=20261202-oefenrepo"></script>
+<script src="deck.js?v=20261202-oefenrepo"></script>
 </body>
 </html>

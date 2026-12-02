@@ -92,7 +92,7 @@ We nemen pauzes wanneer het uitkomt. Komen we niet alles door, dan pakken we de 
 
 *Rustige oefenafspraken; geen punten of scores. Normaliseer vragen, oplossingen lezen en samenwerken.*
 
-Elke oefening heeft een kleine basis. Uitdagingen zijn voor wie tijd over heeft. Zit je vast? Vraag hulp of open de oplossing en leg aan je buur uit wat die doet. Begrijpen is belangrijker dan zelf typen. Vanochtend zijn er geen scores en vergelijken we geen deelnemers. Fouten zijn materiaal om van te leren.
+Elke oefening heeft een kleine basis. Uitdagingen zijn voor wie tijd over heeft. Zit je vast? Vraag hulp of open de oplossing en leg aan je buur uit wat die doet. De oplossingen staan op GitHub in de branch oplossingen, niet in je map. Dat is bewust: zo vindt Copilot ze niet vanzelf als hij door je map zoekt. Begrijpen is belangrijker dan zelf typen. Vanochtend zijn er geen scores en vergelijken we geen deelnemers. Fouten zijn materiaal om van te leren.
 
 We zetten eerst samen de omgeving klaar. Je hoeft nog niets geïnstalleerd te hebben. Tijdens oefeningen mag je in een duo werken; wissel wie Copilot bedient en wie de uitkomst controleert. In het deck geeft N de sprekersnotities; de opdrachten zelf staan in de repo.
 
@@ -148,7 +148,7 @@ Nu halen we de oefenrepo op. Typ de commando's op de slide; de groene regels zij
 
 gh auth login koppelt de terminal aan je GitHub-account. Kies GitHub.com, dan HTTPS, dan inloggen met een webbrowser. Je krijgt een code; die plak je in de browser.
 
-Dan gh repo fork met --clone. Dat doet twee dingen. Fork: GitHub maakt een kopie van mijn trainingsrepo onder jouw account. Daarin mag je alles doen zonder dat het mijn versie raakt. Clone: die kopie komt naar je laptop, inclusief de oefendata.
+Dan gh repo fork met --clone. Dat doet twee dingen. Fork: GitHub maakt een kopie van de oefenrepo onder jouw account. Daarin mag je alles doen zonder dat het mijn versie raakt. Clone: die kopie komt naar je laptop, inclusief de oefendata.
 
 Min min clone is een optie van gh repo fork: haal de fork meteen ook naar je laptop.
 
@@ -719,7 +719,7 @@ En denk terug aan de bedrijfsdefinities van vanochtend: "verzendkosten horen bij
 
 ## Slide 44 · Dezelfde routine, nu op jullie product
 
-*Na revenue.py: dezelfde vier vragen op het eigen product. Laat duo’s wisselen voor stap 3.*
+*Vóór deze slide: publiceer de antwoordsleutel naar de oefenrepo (trainer/bouw_deelnemersrepo.py --met-antwoordsleutel). Na revenue.py: dezelfde vier vragen op het eigen product. Laat duo’s wisselen voor stap 3.*
 
 Jullie vonden net een fout in code die door alle tests kwam. Nu dezelfde vier vragen, maar op jullie eigen product.
 
@@ -730,6 +730,8 @@ Twee: blijft het kloppen? Schrijf één controle die blijft draaien. Een test, e
 Drie: werkt het voor een ander? Geef je product aan een ander duo. Zij stellen hun eigen testvraag. Wat ging er mis?
 
 Vier: kun je terug? Kijk in git log welke commit versie 2 was. Als de sprint misgaat, weet je waar je naartoe kunt.
+
+Delen jullie tickets in? Typ dan git pull upstream main. Dan krijg je de antwoordsleutel van de klantenservice: hoe zij elk ticket hebben ingedeeld. Die zat bewust niet in jullie database, anders had Copilot hem in versie 1 gebruikt. Vergelijk jullie indeling ermee. Let op: ook de antwoordsleutel kan afwijken van categories.yaml. Wie heeft dan gelijk?
 
 Noteer wat je vond in het werkblad. Dit is het bewijs dat je straks in de show & tell laat zien.
 
@@ -799,7 +801,7 @@ Hoe weet het model welke tools er zijn? Je geeft een beschrijving mee. (Wijs naa
 
 Kijk naar de description: "Alleen SELECT is toegestaan." Dat is een instructie, geen beveiliging. Een model dat een slechte instructie volgt, leest daar zo overheen. Wat wél beschermt: dat de database read-only is geopend in de code. Die zit al in de basiscode, net als een maximum van acht stappen zonder netwerkcalls in de simulatie.
 
-Wat jullie bouwen, is de loop zelf. Open agent.py en vul TODO 1 tot en met 4 in. De Basis, het doel: zie je agent één vraag beantwoorden, en lees de trace. Welke tool koos het model, met welke query? Dat is genoeg. Vastgelopen? Draai de oplossing uit solutions en lees hem regel voor regel.
+Wat jullie bouwen, is de loop zelf. Open agent.py en vul TODO 1 tot en met 4 in. De Basis, het doel: zie je agent één vraag beantwoorden, en lees de trace. Welke tool koos het model, met welke query? Dat is genoeg. Vastgelopen? Bekijk de oplossing in de branch oplossingen op GitHub en lees hem regel voor regel.
 
 (Loop rond. Als de meesten een antwoord hebben:) Wie heeft zijn agent een vraag zien beantwoorden? Wie wil laten zien welke query hij koos?
 

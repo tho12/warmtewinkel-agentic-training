@@ -59,4 +59,4 @@ Deelnemers lezen eerst. Toon daarna kort één installatieroute. Volg SKILLS_BEO
 
 ## Review
 
-Na het geteste herstel en de commit draaien deelnemers `uv run trainer/simulate_bad_change.py`, lezen `git show HEAD`, draaien de onafhankelijke test en doen `git revert HEAD`.
+Na het geteste herstel en de commit draaien deelnemers `uv run exercises/ex05_review/simulate_bad_change.py`, lezen `git show HEAD`, draaien de onafhankelijke test en doen `git revert HEAD`.

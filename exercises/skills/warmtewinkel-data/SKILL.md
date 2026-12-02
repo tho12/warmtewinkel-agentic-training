@@ -11,7 +11,7 @@ Een vaste werkwijze voor data-vragen bij WarmteWinkel. De begrippen staan in `ex
 
 1. Open de database alleen-lezen: `sqlite3.connect("file:data/warmtewinkel.db?mode=ro", uri=True)`.
 2. Lees alleen de tabellen en kolommen die de vraag nodig heeft. Gebruik geen namen als de vraag ze niet nodig heeft.
-3. Gebruik de tabel `ticket_labels` nooit als invoer voor een classificatie. Het is een antwoordsleutel, alleen voor controle.
+3. Gebruik de antwoordsleutel `data/antwoordsleutel_ticket_labels.csv` (als die er is) nooit als invoer voor een classificatie. Hij is alleen voor controle.
 4. Toon elke query die je uitvoert, met het resultaat.
 5. Vraag het na als een begrip in de vraag meerdere betekenissen heeft. Bijvoorbeeld "maart" (2025 of 2026), "actieve klant" (CRM-status of recente order) en of `retour` meetelt in de omzet.
 6. Sluit elk getal aan op een tweede berekening. Draai `uv run exercises/skills/warmtewinkel-data/scripts/aansluiting.py` en vergelijk.
