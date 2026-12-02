@@ -1,6 +1,6 @@
 # Uitwerking van de productopdracht
 
-Voor de trainer, om de opdracht uit `exercises/product/PRODUCT.md` vooraf zelf te doen. Eerst een uitgewerkt voorbeeld (ticket-triage voor de klantenservice), stap voor stap met opdrachten voor Copilot, verwachte uitkomsten en controles. Daarna wat je in de data tegenkomt, en de kerngetallen voor de drie andere producten.
+Voor de trainer, om de productopdracht vooraf zelf te doen, precies zoals deelnemers hem van de slides afnemen: slide 24 "Jullie bouwen iets voor een echt publiek" en slide 25 "Versie 1: alleen de database", daarna slide 35 "Versie 2: de FAQ en de begrippen erbij", slide 41 "Versie 3: opdrachtkaart, projectregel en skill" (met slide 40 "Een skill kiezen, lezen en pas dan installeren"), slide 44 "Dezelfde routine, nu op jullie product", en de sprint en show & tell. Deelnemers gebruiken daarnaast alleen het werkblad `exercises/product/MIJN_PRODUCT.md` en `exercises/product/BEGRIPPEN.md`. Eerst een uitgewerkt voorbeeld (ticket-triage voor de klantenservice), stap voor stap met opdrachten voor Copilot, verwachte uitkomsten en controles. Daarna wat je in de data tegenkomt, en de kerngetallen voor de drie andere producten.
 
 Alle getallen hieronder zijn op 2 december 2026 nagerekend op `data/warmtewinkel.db` en `data/faq/`. Copilot formuleert elke keer anders; de getallen uit de database moeten kloppen.
 
@@ -30,6 +30,8 @@ Omzet = som van `quantity × unit_price` per order, plus `shipping_cost` één k
 Publiek: de klantenservice. Product: een script `product/triage.py` dat elk ticket een categorie en urgentie geeft, een telling per categorie maakt, en (vanaf versie 2) per ticket een voorgesteld antwoord met bron.
 
 ### Versie 1 · alleen de database
+
+Van de slide: slide 25 "Versie 1: alleen de database".
 
 **Werkblad invullen.** Publiek: klantenservice. Wat moeten ze kunnen: "elke ochtend zien welke tickets eerst moeten, en hoeveel er per categorie zijn." Data: alleen `ticket_id`, `subject`, `body` en `created_at` uit `tickets`. Bewust níet: de tabel `customers` (namen) en `ticket_labels` (zie hieronder).
 
@@ -76,6 +78,8 @@ Verwacht: Copilot stelt regels op basis van woorden voor ("lek", "storing", "fac
 
 ### Versie 2 · FAQ en begrippen
 
+Van de slide: slide 35 "Versie 2: de FAQ en de begrippen erbij".
+
 **Uitbreiding:** per ticket een voorgesteld antwoord met bron, alleen uit de FAQ.
 
 **Route A, de agent zoekt zelf:**
@@ -121,6 +125,8 @@ uv run exercises/ex07_rag/rag.py "Wat betekent foutcode E37?"
 
 ### Versie 3 · opdrachtkaart, projectregel en skill
 
+Van de slides: slide 41 "Versie 3: opdrachtkaart, projectregel en skill" en slide 40 "Een skill kiezen, lezen en pas dan installeren".
+
 **Uitbreiding:** een HTML-pagina `product/overzicht.html` met per categorie het aantal open tickets, de hoog-urgente tickets bovenaan.
 
 **Opdrachtkaart (ingevuld):**
@@ -151,6 +157,8 @@ Test: nieuwe chat, "Wat moet de klant van ticket T-1042 doen?", zonder het publi
 Voor de HTML-pagina kan ook `web-design-guidelines` van vercel-labs (stappen in `SKILLS_BEOORDELEN.md`). Opdracht: "Gebruik web-design-guidelines voor product/overzicht.html. Wijzig niets. Geef maximaal drie bevindingen met richtlijn en locatie." Controleer één bevinding zelf.
 
 ### Review
+
+Van de slide: slide 44 "Dezelfde routine, nu op jullie product".
 
 1. **Onafhankelijke controle:** vergelijk `labels.json` met de antwoordsleutel (`data/antwoordsleutel_ticket_labels.csv` na `git pull upstream main`). Een eenvoudige query of een klein script; niet door Copilot laten beoordelen of het klopt.
 2. **Wat je dan ziet:** de labels in de database zijn per onderwerp vast toegekend. Volgt jouw product `categories.yaml` letterlijk, dan wijken in elk geval deze af:

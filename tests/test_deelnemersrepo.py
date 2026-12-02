@@ -19,7 +19,7 @@ def test_main_bevat_geen_antwoorden(tmp_path):
     tabellen = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
     assert "ticket_labels" not in tabellen
     assert con.execute("SELECT COUNT(*) FROM tickets").fetchone()[0] == 301
-    for nodig in ("exercises/product/PRODUCT.md", "exercises/skills/warmtewinkel-data/SKILL.md",
+    for nodig in ("exercises/product/MIJN_PRODUCT.md", "exercises/skills/warmtewinkel-data/SKILL.md",
                   "exercises/ex05_review/simulate_bad_change.py", "data/crm_accounts.csv", "check_setup.py"):
         assert (tmp_path / nodig).exists(), nodig
 

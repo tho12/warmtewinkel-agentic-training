@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261202-oefenrepo">
+<link rel="stylesheet" href="deck.css?v=20261202-slides">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-oefenrepo/blob/main">
@@ -231,11 +231,11 @@ code .
 <p class="lead">In een duo, met Copilot. Elk blok komt er iets bij, en je test steeds dezelfde drie vragen.</p>
 <div class="flow-row" style="margin-top:6px"><div class="step hl">Blok 2 · versie 1: alleen de database</div><i>&rarr;</i><div class="step">Blok 3 · versie 2: + FAQ en begrippen</div><i>&rarr;</i><div class="step">Blok 4 · versie 3: + opdrachtkaart en regel</div><i>&rarr;</i><div class="step">Blok 5 · review</div><i>&rarr;</i><div class="step">Sprint en show &amp; tell</div></div>
 <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px">
-<div class="card"><div class="label">Klantenservice</div><h3>Ticket-triage</h3><p style="font-size:16px">Elk ticket een categorie en urgentie, plus een telling per categorie.</p></div>
-<div class="card"><div class="label">Monteur</div><h3>Storingsgids</h3><p style="font-size:16px">Per veelvoorkomende klacht: wat controleer je, en wat doe je?</p></div>
-<div class="card"><div class="label">Directie</div><h3>Maandrapport</h3><p style="font-size:16px">Omzet per maand en de grootste klachtsoorten, op één pagina.</p></div>
-<div class="card"><div class="label">Klant</div><h3>Antwoorden</h3><p style="font-size:16px">De tien meest gestelde klantvragen, helder beantwoord.</p></div></div>
-<p class="src">Een eigen idee mag ook. Houd het klein: één document, één pagina of één script. Alle stappen: <a data-repo="exercises/product/PRODUCT.md">PRODUCT.md</a></p>
+<div class="card"><div class="label">Klantenservice</div><h3>Ticket-triage</h3><p style="font-size:16px">Elk ticket een categorie en urgentie, plus een telling per categorie.</p><p style="font-size:13.5px;margin:6px 0 0;opacity:.75">Data: <code>tickets</code>, <code>categories.yaml</code></p></div>
+<div class="card"><div class="label">Monteur</div><h3>Storingsgids</h3><p style="font-size:16px">Per veelvoorkomende klacht: wat controleer je, en wat doe je?</p><p style="font-size:13.5px;margin:6px 0 0;opacity:.75">Data: <code>tickets</code>; later de FAQ</p></div>
+<div class="card"><div class="label">Directie</div><h3>Maandrapport</h3><p style="font-size:16px">Omzet per maand en de grootste klachtsoorten, op één pagina.</p><p style="font-size:13.5px;margin:6px 0 0;opacity:.75">Data: <code>orders</code>, <code>order_lines</code>, <code>tickets</code></p></div>
+<div class="card"><div class="label">Klant</div><h3>Antwoorden</h3><p style="font-size:16px">De tien meest gestelde klantvragen, helder beantwoord.</p><p style="font-size:13.5px;margin:6px 0 0;opacity:.75">Data: <code>tickets</code>; later de FAQ</p></div></div>
+<p class="src">Een eigen idee mag ook. Houd het klein: één document, één pagina of één script. Code en uitvoer in een nieuwe map <code>product/</code>; aantekeningen in het werkblad <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a>.</p>
 <aside class="notes">Leg de rode draad uit: één product, elk blok een versie erbij, steeds dezelfde drie testvragen. Laat elk duo binnen een paar minuten een publiek en product kiezen; een eigen idee mag.</aside></section>
 
 <section data-script-id="prod2" class="slide"><div class="label">Product · versie 1 · in duo's</div><h2>Versie 1: alleen de database</h2>
@@ -251,7 +251,7 @@ code .
 <div class="card" style="padding:14px 18px"><h3 style="margin:0 0 6px">Testvragen die versie 1 vaak mist</h3><ul style="margin:0;font-size:15.5px;line-height:1.45"><li>Wat betekent foutcode E37?</li><li>Mijn warmtepomp maakt lawaai, is dat erg?</li><li>Tellen geannuleerde orders mee in de omzet?</li></ul></div>
 <div class="card lime" style="padding:14px 18px"><h3 style="margin:0 0 6px">Wijs aan in de chat</h3><p style="font-size:15.5px;margin:0">Welke tooluitvoer ging naar het model? Twaalf maandtotalen, of honderdvijftig klantregels?</p></div></div></div>
 <pre style="margin-top:14px;font-size:14px;flex:none">uv run exercises/ex02_context/validate_json.py ticket-label.json</pre>
-<p class="src" style="margin-top:6px">Stappen: <a data-repo="exercises/product/PRODUCT.md">PRODUCT.md</a> · Werkblad: <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a></p>
+<p class="src" style="margin-top:6px">Werkblad: <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a> · Committen: <code>git add -A</code>, dan <code>git commit -m "versie 1"</code></p>
 <p class="flags"><code>validate_json.py ticket-label.json</code> controleert of velden en waarden in het bestand toegestaan zijn; niet of de inhoud klopt</p>
 <aside class="notes">Duo&rsquo;s bouwen versie 1. Loop rond en vraag bij elk duo: welke data ging naar het model? Bewaak de regel dat de FAQ nog dicht blijft; die is voor versie 2.</aside></section>
 
@@ -387,8 +387,8 @@ code .
 <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:26px;margin-top:12px;align-items:start;flex:none">
 <ol style="padding-left:24px;font-size:17px;line-height:1.45;margin:0">
 <li><b>De FAQ erbij</b>, kies één route:<br><b>A</b> &middot; de agent zoekt zelf in <code>data/faq/</code> en noemt elke bron als <code>[bestand#kopje]</code>.<br><b>B</b> &middot; jullie zoekstap: vul <code>build_prompt()</code> in <code>rag.py</code> in en geef de prompt aan Copilot.</li>
-<li><b>De begrippen erbij.</b> Vul <code>BEGRIPPEN.md</code> aan met twee afspraken die jullie product nodig heeft, en geef hem mee.</li>
-<li><b>Dezelfde drie testvragen.</b> Vul de kolom voor versie 2 in.</li></ol>
+<li><b>De begrippen erbij.</b> Vul <code>BEGRIPPEN.md</code> aan met twee afspraken voor jullie product en geef hem mee. Klanten? Ook <code>crm_accounts.csv</code>.</li>
+<li><b>Dezelfde drie testvragen.</b> Vul de kolom voor versie 2 in en commit.</li></ol>
 <div class="grid" style="gap:12px">
 <div class="card" style="padding:14px 18px"><h3 style="margin:0 0 6px">Nog steeds fout?</h3><p style="font-size:15.5px;margin:0">Kijk wat er gevonden werd. Was het juiste stuk er niet bij, dan ligt het aan het zoeken. Was het er wel, dan aan het antwoord.</p></div>
 <div class="card lime" style="padding:14px 18px"><h3 style="margin:0 0 6px">Wat werd beter, en waardoor?</h3><p style="font-size:15.5px;margin:0">Door de FAQ, door de begrippen, of door allebei?</p></div></div></div>
@@ -441,7 +441,7 @@ Gebruik de afspraken in
 exercises/product/BEGRIPPEN.md.
 Noem bij elk antwoord uit de FAQ
 de bron als [bestand#kopje].</pre></div></div>
-<p class="src">Stappen: <a data-repo="exercises/product/PRODUCT.md">PRODUCT.md</a> · Skill toevoegen: <a data-repo="exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md">SKILLS_BEOORDELEN.md</a></p>
+<p class="src">Skill toevoegen, stap voor stap: <a data-repo="exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md">SKILLS_BEOORDELEN.md</a></p>
 <div class="deeplinks"><a class="deeplink" data-go="s61" href="#">Verdieping: welk deel laat je aan de agent? &rarr;</a></div>
 <aside class="notes">Duo&rsquo;s bouwen versie 3. Wijs aan dat de projectregel het herhalen overneemt. Nabespreken: wat veranderde er zonder dat je het publiek noemde?</aside></section>
 
@@ -455,21 +455,26 @@ de bron als [bestand#kopje].</pre></div></div>
 <section data-script-id="s66" class="slide">
   <div class="label">Oefening · duo's</div>
   <h2>Werkende maar foute code</h2>
-  <div class="grid g2" style="margin-top:16px">
+  <div class="grid g2" style="margin-top:10px;flex:none;align-items:start">
     <div>
-      <ol style="padding-left:24px">
-        <li><b>Vind de fout</b> in <a data-repo="exercises/ex05_review/OPDRACHT.md" target="_blank">revenue.py</a>, en leg uit waarom de tests hem niet zien.</li>
-        <li><b>Schrijf een onafhankelijke test</b>: een aansluitcontrole tegen de brontabellen.</li>
+      <ol style="padding-left:24px;font-size:17px;line-height:1.4;margin:0">
+        <li><b>Commit eerst</b> en draai de tests. Groen.</li>
+        <li><b>Vind de fout</b> in <code>revenue.py</code>, en leg uit waarom de tests hem niet zien.</li>
+        <li><b>Schrijf een onafhankelijke test</b>: totale omzet = alle orderregels + verzendkosten per order, direct uit de database. Hij moet eerst rood zijn.</li>
         <li><b>Laat de agent herstellen</b>, met een opdrachtkaart. Lees de diff en commit de werkende reparatie.</li>
-        <li><b>Draai terug</b>: <code>uv run exercises/ex05_review/simulate_bad_change.py</code>, vind wat er stilletjes veranderde, <code>git revert</code>.</li>
+        <li><b>Draai terug</b>: draai het tweede commando rechts, bekijk <code>git show HEAD</code> en <code>git revert</code> die commit.</li>
       </ol>
     </div>
-    <div class="card dark"><h3>Je beoordelingsroutine</h3><ol style="padding-left:22px"><li>Klopt het getal met een onafhankelijke bron?</li><li>Wat raakt de diff, en klopt dat met de vraag?</li><li>Wat controleren de tests eigenlijk?</li><li>Kan ik het terugdraaien?</li></ol></div>
+    <div><div class="card dark"><h3>Je beoordelingsroutine</h3><ol style="padding-left:22px"><li>Klopt het getal met een onafhankelijke bron?</li><li>Wat raakt de diff, en klopt dat met de vraag?</li><li>Wat controleren de tests eigenlijk?</li><li>Kan ik het terugdraaien?</li></ol></div>
+<pre style="margin-top:14px;font-size:13.5px;flex:none">uv run pytest exercises/ex05_review -q
+uv run exercises/ex05_review/simulate_bad_change.py</pre>
+<p class="src" style="margin-top:4px">Vast? Hints in <a data-repo="exercises/ex05_review/OPDRACHT.md">OPDRACHT.md</a></p>
+</div>
   </div>
-  <div class="danger-banner"><b>⚠ Les</b><span>Groene tests geven alleen zekerheid over wat ze daadwerkelijk controleren. Tests van dezelfde agent kunnen dezelfde verkeerde aanname bevatten.</span></div>
+  <div class="danger-banner" style="margin-top:10px"><b>⚠ Les</b><span>Groene tests geven alleen zekerheid over wat ze controleren. Tests van dezelfde agent kunnen dezelfde verkeerde aanname bevatten.</span></div>
 
 <div class="deeplinks"><a class="deeplink" data-go="s67" href="#">Praktijk: groen, toch fout &rarr;</a></div>
-<aside class="notes">Volg OPDRACHT.md; herstel committen vóór de gesimuleerde fout.</aside></section>
+<aside class="notes">Herstel committen vóór de gesimuleerde fout. Hint bij stap 2: vergelijk het totaal met een losse berekening, en kijk hoeveel orderregels elke order in de testdata heeft.</aside></section>
 
 <section data-script-id="prod5" class="slide"><div class="label">Product · review · in duo's</div><h2>Dezelfde routine, nu op jullie product</h2>
 <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px">
@@ -480,7 +485,7 @@ de bron als [bestand#kopje].</pre></div></div>
 <p class="src">Delen jullie tickets in? <code>git pull upstream main</code> haalt de antwoordsleutel van de klantenservice op. Noteer wat je vond in <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a>.</p>
 <aside class="notes">Vóór deze slide: publiceer de antwoordsleutel naar de oefenrepo (trainer/bouw_deelnemersrepo.py --met-antwoordsleutel). Na revenue.py: dezelfde vier vragen op het eigen product. Laat duo&rsquo;s wisselen voor stap 3.</aside></section>
 
-<section data-script-id="s69" class="slide"><h2>Kies één kleine taak</h2><p class="sub">Kies, bouw, controleer, en bereid een korte demo voor</p><table><tr><th>Track</th><th>Wat lever je op?</th><th>Bewijs</th></tr><tr class="hl"><td>Product (standaard)</td><td>Jullie product af voor je publiek</td><td>Testvragen van versie 1 tot nu, plus één onafhankelijke controle</td></tr><tr><td>Data</td><td>Een kleine SQL- of Python-pipeline</td><td>Aansluitcontrole en inhoudelijke steekproef</td></tr><tr><td>Skills</td><td>Een bestaande skill gebruiken of aanpassen</td><td>Collega bevestigt een bevinding en beperking</td></tr><tr><td>Shipper</td><td>Een lokale HTML-rapportage</td><td>Werkende pagina en gecontroleerde review</td></tr></table><p>Extra: MCP, RAG of Red team. Kies één kleine uitbreiding.</p><p>Werk op een eigen branch: <code>git switch -c sprint-jouwnaam</code>. Wissel halverwege van rol. <a data-repo="exercises/ex06_sprint/TRACKS.md">Opdrachten en spelregels</a></p><aside class="notes">Kiezen, bouwen, controleren en demo voorbereiden; Copilot, geen extra API.</aside></section>
+<section data-script-id="s69" class="slide"><h2>Kies één kleine taak</h2><p class="sub">Kies, bouw, controleer, en bereid een korte demo voor</p><table><tr><th>Track</th><th>Wat lever je op?</th><th>Bewijs</th></tr><tr class="hl"><td>Product (standaard)</td><td>Jullie product af voor je publiek</td><td>Testvragen van versie 1 tot nu, plus één onafhankelijke controle</td></tr><tr><td>Data</td><td>Een kleine SQL- of Python-pipeline</td><td>Aansluitcontrole en inhoudelijke steekproef</td></tr><tr><td>Skills</td><td>Een bestaande skill gebruiken of aanpassen</td><td>Collega bevestigt een bevinding en beperking</td></tr><tr><td>Shipper</td><td>Een lokale HTML-rapportage</td><td>Werkende pagina en gecontroleerde review</td></tr></table><p>Extra: MCP, RAG of Red team. Kies één kleine uitbreiding.</p><p>Werk op een eigen branch: <code>git switch -c sprint-jouwnaam</code>. Wissel halverwege van rol. <a data-repo="exercises/ex06_sprint/TRACKS.md">Meer ideeën per track</a></p><aside class="notes">Kiezen, bouwen, controleren en demo voorbereiden; Copilot, geen extra API.</aside></section>
 
 <section data-script-id="s70" class="slide dark">
   <div class="label">Blok 7 · show & tell</div>
@@ -1174,8 +1179,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261202-oefenrepo"></script>
-<script src="glossary.js?v=20261202-oefenrepo"></script>
-<script src="deck.js?v=20261202-oefenrepo"></script>
+<script src="faq.js?v=20261202-slides"></script>
+<script src="glossary.js?v=20261202-slides"></script>
+<script src="deck.js?v=20261202-slides"></script>
 </body>
 </html>

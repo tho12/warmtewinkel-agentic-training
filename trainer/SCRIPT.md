@@ -432,7 +432,7 @@ Vragen die kunnen komen:
 
 *Duo’s bouwen versie 1. Loop rond en vraag bij elk duo: welke data ging naar het model? Bewaak de regel dat de FAQ nog dicht blijft; die is voor versie 2.*
 
-Versie 1. Zes stappen; ze staan ook in PRODUCT.md.
+Versie 1. Zes stappen; alles wat jullie nodig hebben staat op deze slide.
 
 Eén: kies publiek en product en vul het werkblad in. Twee: kies de data. Een agent stuurt alles wat hij leest naar het model. Laat hem dus alleen ophalen wat het product nodig heeft: tellingen en totalen, geen namen of e-mailadressen als je publiek die niet nodig heeft.
 
@@ -699,7 +699,7 @@ De agent meldt dat alle tests slagen. Dat klopt. Toch is de omzet fout. Dit blok
 
 ## Slide 43 · Werkende maar foute code
 
-*Volg OPDRACHT.md; herstel committen vóór de gesimuleerde fout.*
+*Herstel committen vóór de gesimuleerde fout. Hint bij stap 2: vergelijk het totaal met een losse berekening, en kijk hoeveel orderregels elke order in de testdata heeft.*
 
 Een diff laat zien welke regels veranderden, een commit bewaart een gekozen wijziging in Git en revert maakt een nieuwe commit die een eerdere commit terugdraait. Bij WarmteWinkel lees je de diff van de omzetfilter, commit je het geteste herstel en draai je daarna de gesimuleerde fout terug. Een aansluitcontrole vergelijkt het resultaat met een onafhankelijke bron of totaal: sluit de gerapporteerde omzet aan op de oorspronkelijke geldige orders? Een geslaagde technische test bewijst dat niet automatisch.
 
