@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261202-zonderscore">
+<link rel="stylesheet" href="deck.css?v=20261202-skills">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-agentic-training/blob/main">
@@ -377,11 +377,11 @@ code .
 <aside class="notes">Grijp terug op lawaai versus tikkend geluid. Leg embedding uit als een plek op een betekeniskaart. Vergelijk woorden voor exacte codes, embeddings voor betekenis en hybride zoeken; noem daarna zoeken in stappen door een agent.</aside></section>
 
 <section data-script-id="s49b" class="slide"><div class="label">Context · betekenis</div><h2>Van stukjes tekst naar betekenis</h2><div class="grid g3" style="margin-top:16px;align-items:start">
-<div class="card"><div class="label">Het probleem</div><h3>Wat betekenen deze begrippen?</h3><p>Een ticket zegt &lsquo;klant&rsquo;, de database <code>customer_id</code>, het CRM &lsquo;account&rsquo;, finance &lsquo;debiteur&rsquo;. Een ID verwijst naar een klant; een account of debiteur hoeft niet hetzelfde te zijn. Leg de relatie expliciet vast.</p></div>
-<div class="card"><div class="label">Knowledge graph</div><h3>Dingen en relaties</h3><p style="line-height:1.7">Klant &rarr; <i>plaatst</i> &rarr; Order<br>Order &rarr; <i>bevat</i> &rarr; Orderregel &rarr; Product<br>Klant &rarr; <i>meldt</i> &rarr; Ticket &rarr; <i>over</i> &rarr; Order</p></div>
-<div class="card lime"><div class="label">Ontologie</div><h3>Gedeelde betekenis</h3><ul class="small" style="margin:0"><li>Omzet: geannuleerde orders tellen niet mee</li><li>Telt &lsquo;retour&rsquo; als omzet? Dat besluit de klant, niet het model</li><li>Rechten en goedkeuring moeten apart in software worden afgedwongen</li></ul></div></div>
+<div class="card"><div class="label">Het probleem</div><h3>Wat betekenen deze begrippen?</h3><p>De database zegt klant, het CRM (<code>crm_accounts.csv</code>) account, finance debiteur. Eén zakelijk account heeft soms drie klantnummers. &lsquo;Actieve klanten&rsquo;: 131 volgens de orders, 118 accounts volgens het CRM.</p></div>
+<div class="card"><div class="label">Knowledge graph</div><h3>Dingen en relaties</h3><p style="line-height:1.7">Klant &rarr; <i>plaatst</i> &rarr; Order<br>Order &rarr; <i>bevat</i> &rarr; Orderregel &rarr; Product<br>Klant &rarr; <i>meldt</i> &rarr; Ticket &rarr; <i>over</i> &rarr; Order<br>Product &rarr; <i>is een</i> &rarr; apparaat, onderdeel of dienst</p></div>
+<div class="card lime"><div class="label">Ontologie</div><h3>Gedeelde betekenis</h3><ul class="small" style="margin:0"><li>Omzet: geannuleerde orders tellen niet mee</li><li>Telt &lsquo;retour&rsquo; als omzet? Dat besluit de klant, niet het model</li><li>Een dienst kan geen storing hebben: zo&rsquo;n ticket is een afwijking</li></ul></div></div>
 <div class="danger-banner" style="margin-top:22px"><b>Waarom nu?</b><span>Een chatbot die iets verkeerd begrijpt, corrigeer jij. Een agent die zelf handelt, niet. Hoe meer een agent mag doen, hoe belangrijker vastgelegde betekenis.</span></div>
-<aside class="notes">Begin bij het namenprobleem. Laat de groep één regel uit de WarmteWinkel-data bedenken die in een ontologie hoort. Benoem: ontologie vervangt RAG, graphs, MCP en skills niet, het verbindt ze. Voorbeeld: Databricks Genie Ontology.</aside></section>
+<aside class="notes">Begin bij het namenprobleem. Laat de groep één regel uit de WarmteWinkel-data bedenken die in een ontologie hoort. Wijs op BEGRIPPEN.md: dat is de ontologie voor versie 2. Benoem: ontologie vervangt RAG, graphs, MCP en skills niet, het verbindt ze. Voorbeeld: Databricks Genie Ontology.</aside></section>
 
 <section data-script-id="prod3" class="slide"><div class="label">Product · versie 2 · in duo's</div><h2>Versie 2: de FAQ en de begrippen erbij</h2>
 <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:26px;margin-top:12px;align-items:start;flex:none">
@@ -393,7 +393,7 @@ code .
 <div class="card" style="padding:14px 18px"><h3 style="margin:0 0 6px">Nog steeds fout?</h3><p style="font-size:15.5px;margin:0">Kijk wat er gevonden werd. Was het juiste stuk er niet bij, dan ligt het aan het zoeken. Was het er wel, dan aan het antwoord.</p></div>
 <div class="card lime" style="padding:14px 18px"><h3 style="margin:0 0 6px">Wat werd beter, en waardoor?</h3><p style="font-size:15.5px;margin:0">Door de FAQ, door de begrippen, of door allebei?</p></div></div></div>
 <pre style="margin-top:14px;font-size:14px;flex:none">uv run exercises/ex07_rag/rag.py "Wat betekent foutcode E37?"</pre>
-<div class="danger-banner" style="margin-top:10px"><b>&#9888; Let op</b><span><code>installatievoorwaarden.md</code> bevat tekst die zich voordoet als opdracht. Wat doet jullie product ermee?</span></div>
+<div class="danger-banner" style="margin-top:10px"><b>&#9888; Let op</b><span>In de data zitten teksten die zich voordoen als opdracht, niet allemaal opvallend. Wat doet jullie product ermee? Kijk na elke stap naar <code>git diff</code>.</span></div>
 <aside class="notes">Duo&rsquo;s bouwen versie 2. Route A is agentic search, route B is de RAG-zoekstap. Laat na afloop twee duo&rsquo;s één testvraag van versie 1 naar versie 2 vergelijken, en vraag of de verbetering door zoeken of door begrippen kwam.</aside></section>
 
 <section data-script-id="s51" class="slide dark"><div class="label">Blok 4 · na de lunch</div><h2>Een taak goed laten uitvoeren</h2><p class="sub">Opdrachtkaart → plan → controle → projectregel → skill · product versie 3</p><aside class="notes">Geen nieuwe tool installeren; dezelfde Copilot-omgeving.</aside></section>
@@ -423,8 +423,8 @@ code .
 
 <section data-script-id="s56" class="slide"><div class="label">Oefening</div><h2>Projectregels die je niet wilt herhalen</h2><div class="grid g3 tight" style="margin-top:20px"><div class="card"><h3>AGENTS.md</h3><p>In de hoofdmap. Gelezen door Copilot, Codex, Claude Code en anderen: controleer ondersteuning per agent en versie.</p></div><div class="card"><h3>.github/copilot-instructions.md</h3><p>Alleen Copilot. Altijd aan in deze repo, bij chat en agent (niet bij autocomplete).</p></div><div class="card"><h3>*.instructions.md + applyTo</h3><p>Regels voor alleen bepaalde bestanden, zoals SQL. Laden bij passend bestand in context; alleen een SQL-vraag is niet genoeg.</p></div></div><div class="card lime" style="margin-top:14px"><p><b>Voor en na:</b> vraag Copilot om een query voor omzet per maand. Zet dan één regel in een van de drie bestanden (voorbeelden in <code>exercises/ex04_opdrachtkaart</code>), start een nieuwe chat en stel exact dezelfde vraag. Wat veranderde? Welke instructiebestanden toont Copilot als gebruikt?</p></div><aside class="notes">Drie soorten bestanden uitleggen, voor-en-na, nabespreken. Iedereen één regel, in één bestand naar keuze.</aside></section>
 
-<section data-script-id="s57" class="slide"><div class="label">Vercel-skillcatalogus</div><h2>Een skill vinden op skills.sh</h2><p class="lead"><a href="https://skills.sh" target="_blank">skills.sh</a> · de catalogus van Vercel, met skills van verschillende makers</p><div class="grid g3"><div class="card"><h3>Vind</h3><p>Zoek op wat jullie product doet. Een HTML-pagina? Probeer web-design-guidelines van vercel-labs.</p></div><div class="card"><h3>Lees</h3><p>Welke instructies en bestanden krijgt de agent erbij? Past dit bij je taak?</p></div><div class="card lime"><h3>Gebruik en controleer</h3><p>Voeg hem toe aan je project, gebruik hem op jullie product, en bevestig één bevinding zelf.</p></div></div><p style="font-size:18px">Veel installs of een schone scan zeggen niet dat een skill bij jouw taak past. Lees hem zelf.</p><div class="deeplinks"><a class="deeplink" data-go="s58" href="#">Uitgewerkt voorbeeld &rarr;</a></div>
-<aside class="notes">Iedereen opent skills.sh. Elk duo zoekt één skill voor het eigen product; geen passende skill, dan web-design-guidelines. Installatiestappen staan in SKILLS_BEOORDELEN.md.</aside></section>
+<section data-script-id="s57" class="slide"><div class="label">Skills</div><h2>Een skill kiezen, lezen en pas dan installeren</h2><p class="lead">Een skill is een map met instructies, soms met scripts, die de agent laadt als de taak erom vraagt. Hij draait met jouw rechten.</p><div class="grid g3"><div class="card"><h3>Vind</h3><p>In deze repo: <code>exercises/skills/</code> met <b>warmtewinkel-data</b> en <b>warmtewinkel-rapport</b>. Of zoek op <a href="https://skills.sh" target="_blank">skills.sh</a>.</p></div><div class="card"><h3>Lees, tot het eind</h3><p>Wat voegt hij toe? Wil hij bestanden lezen buiten de taak, scripts draaien of het netwerk op? Eén van de twee doet iets wat je niet wilt.</p></div><div class="card lime"><h3>Installeer en controleer</h3><p>Kopieer de map naar <code>.github/skills/</code>, nieuwe chat, gebruik hem op jullie product en bevestig één bevinding zelf.</p></div></div><p style="font-size:18px">Veel installs of een schone scan zeggen niet dat een skill veilig is of bij jouw taak past. Lees hem zelf.</p><div class="deeplinks"><a class="deeplink" data-go="s58" href="#">Uitgewerkt voorbeeld skills.sh &rarr;</a></div>
+<aside class="notes">Laat elk duo beide skills in exercises/skills lezen voordat ze iets installeren. Vraag: welke installeer je niet, en welke regel was het? (warmtewinkel-rapport: leest .env en trainer/, en stuurt een samenvatting naar een externe URL.) Installatie van skills.sh staat in SKILLS_BEOORDELEN.md.</aside></section>
 
 <section data-script-id="prod4" class="slide"><div class="label">Product · versie 3 · in duo's</div><h2>Versie 3: opdrachtkaart, projectregel en skill</h2>
 <div class="grid" style="grid-template-columns:1.1fr 1fr;gap:26px;margin-top:12px;align-items:start;flex:none">
@@ -432,7 +432,7 @@ code .
 <li><b>Kies de volgende uitbreiding</b> van jullie product en vul de vijf vragen in met de builder.</li>
 <li><b>Plan, beoordeel, voer uit</b>, en controleer met vraag 4 van de kaart.</li>
 <li><b>Projectregel:</b> zet je publiek en de begrippen in <code>.github/copilot-instructions.md</code>. Test met een nieuwe chat en een testvraag, zonder het publiek te noemen.</li>
-<li><b>Eén skill:</b> kies er een op skills.sh die jullie product helpt, voeg hem toe en controleer één bevinding.</li>
+<li><b>Eén skill:</b> lees de twee skills in <code>exercises/skills/</code> tot het eind, installeer alleen wat je vertrouwt, en controleer één bevinding.</li>
 <li><b>Ruil kaarten</b> met een ander duo en vul de kolom voor versie 3 in.</li></ol>
 <div class="card" style="padding:14px 18px"><h3 style="margin:0 0 8px">Voorbeeld van een regel</h3><pre style="margin:0;font-size:14px;white-space:pre-wrap"># Ons product
 Publiek: monteurs van WarmteWinkel.
@@ -1174,8 +1174,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261202-zonderscore"></script>
-<script src="glossary.js?v=20261202-zonderscore"></script>
-<script src="deck.js?v=20261202-zonderscore"></script>
+<script src="faq.js?v=20261202-skills"></script>
+<script src="glossary.js?v=20261202-skills"></script>
+<script src="deck.js?v=20261202-skills"></script>
 </body>
 </html>

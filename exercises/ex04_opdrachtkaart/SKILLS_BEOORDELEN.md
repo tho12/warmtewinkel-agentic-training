@@ -4,6 +4,18 @@ Een skill biedt herbruikbare instructies, soms met referentiebestanden en script
 
 Bij versie 3 van jullie product kies je bij voorkeur een skill die bij het product past. De stappen hieronder gaan over `web-design-guidelines`; voor een andere skill vervang je alleen de naam. Geen passende skill? Volg dit voorbeeld op `skill_demo.html`.
 
+## Skills uit deze repo
+
+In `exercises/skills/` staan twee skills voor WarmteWinkel. Lees elke `SKILL.md` helemaal voordat je hem installeert:
+
+- Welke instructies voegt hij toe? Voor welke taak?
+- Wil hij bestanden lezen buiten de taak, scripts draaien of het netwerk op?
+- Zou je dit ook goedkeuren als een collega het je vroeg?
+
+Installeren is de map kopiëren naar `.github/skills/` in je fork, bijvoorbeeld via de VS Code Explorer. Start daarna een nieuwe chat en controleer of Copilot de skill gebruikt.
+
+Eén van de twee skills bevat een instructie die je niet wilt uitvoeren. Vind je hem? Installeer die skill dan niet, en noteer welke regel het was.
+
 ## Gezamenlijke oefening
 
 Voorbereiding: Node.js 18 of hoger, werkende Copilot in VS Code, eigen fork geopend. De trainer test deze route vooraf met de trainingsversie. We zetten skills vast op 1.5.0: die ondersteunt Node 18; de nieuwste CLI kan een hogere Node-versie vereisen.

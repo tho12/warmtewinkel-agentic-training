@@ -90,6 +90,8 @@ Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is alleen nodig v
 | `exercises/ex00_start/` | Git-opfrisser (`GIT_OPFRISSER.md`) en eerste opdracht met Copilot | 0 |
 | `llm.py`, `fixtures/` | Standaard simulatie; optionele live modelverbinding via `.env` | 3 |
 | `exercises/product/` | Eén product voor een publiek, elk blok uitgebreid (`PRODUCT.md`, werkblad, begrippen) | 2 t/m 7 |
+| `exercises/skills/` | Twee WarmteWinkel-skills om te lezen en te beoordelen vóór je installeert | 4 |
+| `data/crm_accounts.csv` | CRM-export met accounts: andere begrippen dan de database (ontologie) | 3 |
 | `exercises/ex02_context/` | Bouwstenen: CSV-datastroom en JSON controleren | 2 |
 | `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | aan het eind, als er tijd is |
 | `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | aan het eind, als er tijd is |

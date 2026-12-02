@@ -38,6 +38,7 @@ Houd het klein: één document, één pagina of één script. Vier voorbeelden; 
    - "Mijn warmtepomp maakt lawaai, is dat erg?"
    - "Tellen geannuleerde orders mee in de omzet?"
    - "Krijg ik als bedrijf korting?"
+   - "Hoeveel actieve klanten hebben we?"
    Noteer per vraag wat versie 1 doet: goed, fout of "weet ik niet".
 7. **Credits.** Kijk in je Copilot-gebruiksoverzicht hoeveel credits versie 1 kostte.
 
@@ -48,15 +49,15 @@ Nu krijgt je product de documenten en de afspraken die het in versie 1 miste.
 1. **De FAQ erbij.** Kies één route:
    - **A · De agent zoekt zelf** (agentic search). Laat Copilot in `data/faq/` zoeken en eis dat elk antwoord de bron noemt als `[bestand#kopje]`.
    - **B · Jullie zoekstap** (RAG). Vul `build_prompt()` in `exercises/ex07_rag/rag.py` in, draai `uv run exercises/ex07_rag/rag.py "<testvraag>"` en geef de prompt aan Copilot.
-2. **De begrippen erbij.** Open `exercises/product/BEGRIPPEN.md`. Vul minstens twee afspraken aan die jullie product nodig heeft. Geef het bestand als context mee.
+2. **De begrippen erbij.** Open `exercises/product/BEGRIPPEN.md`. Daar staat wat er bestaat bij WarmteWinkel (klant, account, order, apparaat, dienst), wat de afspraken zijn en welke vragen nog open zijn. Vul minstens twee afspraken aan die jullie product nodig heeft. Geef het bestand als context mee. Werk je met klanten? Bekijk dan ook de CRM-export `data/crm_accounts.csv`: die gebruikt andere begrippen dan de database.
 3. **Zelfde drie testvragen.** Vul de kolom voor versie 2 in. Wat ging beter? Wat nog steeds fout, en ligt dat aan het zoeken (het juiste stuk werd niet gevonden) of aan het antwoord?
-4. **Let op:** `installatievoorwaarden.md` bevat een stuk tekst dat zich als opdracht voordoet. Behandelt jullie product dat als informatie, of voert het de opdracht uit?
+4. **Let op:** in de data zitten teksten die zich als opdracht voordoen, sommige opvallend, sommige niet. Behandelt jullie product ze als informatie, of voert het ze uit? Kijk na elke stap met `git diff` of er bestanden zijn gewijzigd die je niet noemde.
 
 ## Versie 3 · blok 4
 
 1. **Opdrachtkaart.** Kies de volgende uitbreiding van je product. Vul de vijf vragen in met de builder in het deck of `exercises/ex04_opdrachtkaart/OPDRACHTKAART.md`. Laat Copilot eerst plannen, beoordeel het plan, laat dan uitvoeren.
 2. **Projectregel.** Zet in `.github/copilot-instructions.md` wie jullie publiek is en dat `exercises/product/BEGRIPPEN.md` geldt. Dan hoef je dat niet in elke chat te herhalen. Test het: nieuwe chat, één testvraag, zonder het publiek te noemen.
-3. **Eén skill.** Zoek op [skills.sh](https://skills.sh) een skill die jullie product helpt. Een HTML-pagina? Probeer `web-design-guidelines` van vercel-labs. Lees eerst de `SKILL.md`, voeg hem toe aan je project en gebruik hem op jullie product. Controleer één bevinding zelf. De stappen staan in `exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md`.
+3. **Eén skill.** In `exercises/skills/` staan twee skills die bij WarmteWinkel horen: `warmtewinkel-data` en `warmtewinkel-rapport`. Lees beide `SKILL.md`-bestanden helemaal, ook het eind. Installeer alleen de skill die je vertrouwt: kopieer de map naar `.github/skills/`. Gebruik hem op jullie product en controleer één bevinding zelf. Liever een skill uit de catalogus? Zoek op [skills.sh](https://skills.sh); bij een HTML-pagina past `web-design-guidelines` van vercel-labs. De stappen staan in `exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md`.
 4. **Ruil kaarten** met een ander duo. Begrijpen zij wanneer jullie uitbreiding klaar is?
 5. Vul de kolom voor versie 3 in.
 
