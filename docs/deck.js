@@ -32,7 +32,8 @@ document.getElementById("stage").addEventListener("click", (e) => {
 window.addEventListener("resize", fit);
 document.querySelectorAll("a[data-repo]").forEach((a) => { a.href = location.protocol === "file:" ? `../${a.dataset.repo}` : `${REPO_URL}/${a.dataset.repo}`; });
 fit();
-show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+{ const h0 = location.hash.slice(1), byId = slides.findIndex((s) => h0 && (s.dataset.scriptId === h0 || s.id === h0));
+  show(byId >= 0 ? byId : (parseInt(h0, 10) || 1) - 1); }
 
 // ---------- Next-token + temperature ----------
 (function () {

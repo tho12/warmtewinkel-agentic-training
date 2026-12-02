@@ -31,10 +31,10 @@ Kies voor deze eerste vergelijking bij voorkeur de brede `.github/copilot-instru
 3. Nieuwe chat, exact dezelfde vraag. Wat veranderde?
 4. Bekijk waar mogelijk welke instructiebestanden Copilot als gebruikt toont. Gedrag alleen bewijst niet dat het bestand geladen is.
 
-## 3 Iedereen gebruikt een skill
+## 3 Verdieping: een skill gebruiken
 
 Volg `SKILLS_BEOORDELEN.md`. We gebruiken gezamenlijk Vercels catalogus **skills.sh**, voegen één skill toe voor GitHub Copilot en passen die toe op `skill_demo.html`.
-Deze stap is verplicht; zelf een skill schrijven of een skill voor je eigen rol zoeken is verdieping in de sprint.
+Deze stap is verdieping: doe hem als jullie product klaar is voor versie 3, of in de sprint.
 
 ## 4 Nabespreking
 
