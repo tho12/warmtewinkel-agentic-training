@@ -7,6 +7,7 @@ WarmteWinkel B.V. bestaat niet.
 - **Trainerscript:** [trainer/SCRIPT.md](trainer/SCRIPT.md), in dezelfde volgorde als het deck
 - **Word-script:** [Trainerscript Agentic Programming.docx](trainer/Trainerscript%20Agentic%20Programming.docx)
 - **Dagplanning:** [trainer/DAGPLANNING.md](trainer/DAGPLANNING.md)
+- **Uitwerking productopdracht (trainer):** [trainer/UITWERKING_PRODUCT.md](trainer/UITWERKING_PRODUCT.md)
 - **Demoscript:** [trainer/DEMOSCRIPT.md](trainer/DEMOSCRIPT.md), alle live demo's met vangnet
 - **Proefrun met een deelnemersaccount:** [trainer/CHECK_TESTACCOUNT.md](trainer/CHECK_TESTACCOUNT.md)
 - **Standaard:** GitHub Copilot in **Visual Studio Code (VS Code)**; niet de aparte Visual Studio IDE
