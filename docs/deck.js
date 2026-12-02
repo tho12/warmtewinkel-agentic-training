@@ -408,3 +408,57 @@ show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   });
   renderBack();
 })();
+
+// ---------- Attention: klik op een woord, zie waar het naar kijkt (illustratieve gewichten) ----------
+(function () {
+  const el = document.getElementById("attention"); if (!el) return;
+  const svg = el.querySelector(".att-svg"), bars = el.querySelector(".att-bars");
+  const toks = ["De", "monteur", "verving", "de", "ketel", "want", "hij", "lekte"];
+  const W = [
+    {0: 1},
+    {0: .35, 1: .65},
+    {0: .1, 1: .55, 2: .35},
+    {1: .2, 2: .5, 3: .3},
+    {1: .1, 2: .45, 3: .25, 4: .2},
+    {1: .2, 2: .25, 4: .3, 5: .25},
+    {1: .18, 2: .05, 4: .62, 5: .08, 6: .07},
+    {2: .08, 4: .48, 6: .32, 7: .12},
+  ];
+  const ns = "http://www.w3.org/2000/svg", y = 200, gap = 14;
+  const widths = toks.map((t) => 26 + t.length * 15);
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (toks.length - 1);
+  let x = (1100 - total) / 2; const xs = widths.map((w) => { const c = x + w / 2; x += w + gap; return c; });
+  let sel = 6;
+  function render() {
+    svg.innerHTML = "";
+    Object.entries(W[sel]).forEach(([j, w]) => {
+      j = +j; if (j === sel) return;
+      const x1 = xs[sel], x2 = xs[j], hgt = 40 + Math.abs(x1 - x2) * 0.32;
+      const p = document.createElementNS(ns, "path");
+      p.setAttribute("d", `M${x1},${y - 22} C${x1},${y - 22 - hgt} ${x2},${y - 22 - hgt} ${x2},${y - 22}`);
+      p.setAttribute("fill", "none"); p.setAttribute("stroke", "#026447");
+      p.setAttribute("stroke-width", (2 + w * 26).toFixed(1)); p.setAttribute("stroke-opacity", (0.25 + w).toFixed(2));
+      p.setAttribute("stroke-linecap", "round"); svg.appendChild(p);
+    });
+    toks.forEach((t, i) => {
+      const g = document.createElementNS(ns, "g"); g.style.cursor = "pointer";
+      const r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", xs[i] - widths[i] / 2); r.setAttribute("y", y - 22); r.setAttribute("width", widths[i]); r.setAttribute("height", 44); r.setAttribute("rx", 10);
+      const on = i === sel, w = W[sel][i];
+      r.setAttribute("fill", on ? "#8CF458" : i > sel ? "#F0EFEB" : "#FFFFFF");
+      r.setAttribute("stroke", "#063C2A"); r.setAttribute("stroke-width", on ? 2.5 : 1.4);
+      const tx = document.createElementNS(ns, "text");
+      tx.setAttribute("x", xs[i]); tx.setAttribute("y", y + 7); tx.setAttribute("text-anchor", "middle");
+      tx.setAttribute("font-size", 22); tx.setAttribute("fill", i > sel ? "#9aa59f" : "#063C2A"); tx.setAttribute("font-weight", on ? 700 : 400);
+      tx.textContent = t;
+      g.append(r, tx);
+      if (w && !on) { const pc = document.createElementNS(ns, "text"); pc.setAttribute("x", xs[i]); pc.setAttribute("y", y + 44); pc.setAttribute("text-anchor", "middle"); pc.setAttribute("font-size", 15); pc.setAttribute("fill", "#026447"); pc.textContent = `${Math.round(w * 100)}%`; g.append(pc); }
+      g.addEventListener("click", () => { sel = i; render(); });
+      svg.appendChild(g);
+    });
+    const list = Object.entries(W[sel]).sort((a, b) => b[1] - a[1]);
+    bars.innerHTML = `<p style="margin:0 0 6px"><b>&lsquo;${toks[sel]}&rsquo;</b> geeft aandacht aan:</p>` + list.map(([j, w]) =>
+      `<div class="att-row"><span>${toks[j]}${+j === sel ? " (zichzelf)" : ""}</span><div class="att-bar" style="width:${Math.round(w * 100) * 3}px"></div><span>${Math.round(w * 100)}%</span></div>`).join("");
+  }
+  render();
+})();
