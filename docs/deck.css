@@ -205,6 +205,6 @@ ul.small li { font-size: 18px; margin-bottom: 6px; }
 .steps-nn { margin: 0; padding-left: 24px; font-size: 16.5px; line-height: 1.5; }
 .steps-nn li { margin-bottom: 8px; }
 .attn { font-size: 22px; font-family: var(--title); margin: 4px 0; }
-.attn .a-src { background: var(--lime); padding: 0 6px; border-radius: 6px; }
+.a-src { background: var(--lime); padding: 0 6px; border-radius: 6px; }
 .a-tgt { border-bottom: 3px solid var(--mid); font-weight: 700; }
 .attn .a-tgt { }
