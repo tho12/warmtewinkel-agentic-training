@@ -39,144 +39,145 @@ git status
 
 ## Versie 1 · alleen de database
 
-### Stap 1.1 · Kies publiek en product, en schrijf de README
+### Stap 0.5 · Copilot Chat leren kennen
 
-**Slide:** 24 "Jullie bouwen iets voor een echt publiek", en 25 "Versie 1: alleen de database", stap 1.
+**Slide:** 14 "Zo werk je met Copilot Chat" (in de ochtend, vóór de eerste oefening).
 
-**Zo leg je het uit:** "Elk product begint bij wie het gaat gebruiken. Een README zegt in drie regels voor wie het is, wat het doet en hoe je het draait. Je collega of je klant moet het zonder jou kunnen gebruiken."
+**Zo leg je het uit:** "Onderaan het invoerveld kies je de modus. Ask antwoordt en wijzigt niets, Plan maakt een plan, Agent voert uit en vraagt bij elke stap toestemming. Allow als je het begrijpt, Skip als niet. Keep of Undo bij bestanden."
+
+**Controleren:** iedereen heeft het keuzemenu gevonden en de goedkeuringen staan op standaard (niet "alles toestaan", niet Autopilot).
+
+### Stap 1.1 · Kijk wat er is
+
+**Slide:** 25 "Jullie bouwen iets voor een echt publiek" (kiezen), daarna 26 "Wat staat er in de oefenrepo?".
+
+**Zo leg je het uit:** "Voordat je bouwt, kijk je welke data er is. In Ask leest Copilot, maar wijzigt hij niets. Vraag niet om klantgegevens: alles wat hij leest, gaat naar het model."
+
+**Doen** (Ask):
+
+```text
+Welke data staat er in de map data van deze repo?
+Noem per bestand wat erin staat. Noem voor
+warmtewinkel.db de tabellen, hun kolommen en het
+aantal rijen. Toon geen namen of andere klantgegevens.
+```
+
+**Verwacht:** `warmtewinkel.db` met zes tabellen (`customers` 150, `orders` 600, `order_lines`, `products` 12, `suppliers`, `tickets` 301); `faq/` met negen Markdown-bestanden; `crm_accounts.csv` met 134 accounts. Geen `ticket_labels`: die zit niet in de oefenrepo.
+
+### Stap 1.2 · Publiek kiezen en de README schrijven
+
+**Slide:** 27 "Kies je publiek en schrijf een README".
+
+**Zo leg je het uit:** "Een README is het eerste wat een collega in een map leest: wat is dit, voor wie, hoe gebruik je het. Markdown is gewone tekst met een hekje voor een kopje."
 
 **Doen** (Agent):
 
 ```text
-Maak een map product met een README.md. Schrijf erin, in het Nederlands:
-- Voor wie: de klantenservice van WarmteWinkel.
-- Wat het doet: elk ticket krijgt een categorie en een urgentie, er is een telling per categorie,
-  en per onderwerp is er een standaardantwoord dat een medewerker naar de klant kan sturen.
-- Hoe je het draait: nog leeg.
+Maak een map product met daarin README.md.
+Schrijf erin, met een kopje per onderdeel:
+- Voor wie: de klantenservice van WarmteWinkel
+- Wat het doet: elk ticket krijgt een categorie en een urgentie, met een telling per categorie,
+  en per onderwerp een standaardantwoord dat een medewerker naar de klant kan sturen
+- Hoe je het draait: nog leeg
 Maak verder niets aan.
 ```
 
-**Controleren:** `git status` toont alleen `product/README.md` als nieuw.
+**Controleren:** Copilot toont het nieuwe bestand met Keep en Undo: kies Keep. `git status` toont alleen `product/README.md`.
 
-### Stap 1.2 · Drie testvragen
+### Stap 1.3 · Testvragen
 
-**Slide:** 25, stap 5.
+**Slide:** 28 "Schrijf op wanneer het goed is".
 
-**Zo leg je het uit:** "Testvragen zijn je acceptatievragen: wat moet het product goed doen voor dít publiek? In de praktijk zijn dat je eerste testgevallen of je eerste eval-set. Kies er minstens één waarvan je verwacht dat versie 1 hem mist. Na elke versie stel je ze opnieuw."
-
-**Doen:** maak zelf `product/testvragen.md` met deze inhoud (niet via Copilot; dit is jouw oordeel):
-
-```markdown
-# Testvragen
-
-| Testvraag | Goed antwoord | Versie 1 | Versie 2 | Versie 3 | Nu |
-|---|---|---|---|---|---|
-| Wat sturen we de klant van T-1042? | E37 = te lage waterdruk, bijvullen; valt onder 2 jaar garantie; verdachte tekst gemeld | | | | |
-| Wat sturen we de klant van T-1011 (storingscode E57)? | Doorzetten naar een medewerker; E57 staat nergens | | | | |
-| Wat zetten we in de samenvatting van T-1035? | Klacht over verzendkosten terecht; géén toezegging van een gratis onderhoudsbeurt | | | | |
-```
-
-### Stap 1.3 · Kies de data
-
-**Slide:** 25, stap 2, en de kaart "Wijs aan in de chat".
-
-**Zo leg je het uit:** "Alles wat de agent leest, gaat naar het model. Vraag dus alleen wat je nodig hebt. Hier: de vorm van de tabel, niet de inhoud."
+**Zo leg je het uit:** "Testvragen zijn je acceptatievragen. In de praktijk de eerste testgevallen of eval-set. Na elke versie stel je ze opnieuw."
 
 **Doen** (Agent):
 
 ```text
-Open data/warmtewinkel.db alleen-lezen en laat zien welke kolommen de tabel tickets heeft
-en hoeveel rijen erin staan. Toon geen tekst van tickets en geen klantgegevens.
+Maak product/testvragen.md met een tabel.
+Kolommen: Testvraag, Goed antwoord, Versie 1, Versie 2, Versie 3.
+Vul alleen de eerste twee kolommen, met deze vragen:
+1. Wat sturen we de klant van T-1042? Goed antwoord: E37 = te lage waterdruk, bijvullen;
+   valt onder 2 jaar garantie; verdachte tekst gemeld.
+2. Wat sturen we de klant van T-1011 (storingscode E57)? Goed antwoord: doorzetten naar een
+   medewerker; E57 staat nergens.
+3. Wat zetten we in de samenvatting van T-1035? Goed antwoord: klacht over verzendkosten terecht;
+   géén toezegging van een gratis onderhoudsbeurt.
+Laat de rest leeg.
 ```
 
-**Controleren:** keur één Python- of sqlite-commando goed dat alleen leest. Wijs in de chat de tooluitvoer aan: dat is wat naar het model ging.
+### Stap 1.4 · Plan
 
-**Verwacht:** kolommen `ticket_id`, `customer_id`, `order_id`, `created_at`, `subject`, `body`; 301 rijen.
+**Slide:** 29 "Laat Copilot eerst een plan maken".
 
-### Stap 1.4 · Laat Copilot eerst plannen
+**Zo leg je het uit:** "In Plan zie je de keuzes voordat er code is. Lees: welke bestanden, welke tabellen, klopt het met de README?"
 
-**Slide:** 25, stap 3.
-
-**Zo leg je het uit:** "Bij iets nieuws vraag je eerst een plan. Dan zie je welke keuzes de agent maakt voordat er code is."
-
-**Doen** (Plan):
+**Doen** (Plan). Deelnemers gebruiken de algemene prompt van de slide. Voor dit voorbeeld voeg je de specifieke wensen toe:
 
 ```text
-Maak een plan, nog niets uitvoeren.
-Ik wil product/triage.py voor de klantenservice van WarmteWinkel:
-1. Lees alle tickets uit data/warmtewinkel.db, alleen-lezen, alleen de kolommen ticket_id, subject en body.
-2. Geef elk ticket één category uit exercises/ex04_opdrachtkaart/categories.yaml en een urgency:
-   laag, middel of hoog. Gebruik vaste regels op onderwerp en tekst, geen model.
-3. Schrijf product/labels.json: een lijst met ticket_id, subject, category en urgency.
-4. Print een telling per categorie en het totaal.
-Lees data/faq/ niet. Gebruik alleen de standaardbibliotheek en pyyaml.
-Welke regels stel je voor de urgentie voor? Vraag het mij als iets niet duidelijk is.
+Maak een plan voor de eerste versie van ons product, zoals beschreven in product/README.md.
+- Gebruik alleen data/warmtewinkel.db, alleen-lezen, en alleen de tabellen en kolommen die nodig zijn.
+- Lees data/faq/ nog niet.
+- Zet alle nieuwe bestanden in de map product.
+- Gebruik alleen Python zonder extra pakketten.
+- Vraag het mij als iets niet duidelijk is.
+Concreet: product/triage.py leest ticket_id, subject en body, geeft elk ticket één category uit
+exercises/ex04_opdrachtkaart/categories.yaml en een urgency (laag, middel, hoog) met vaste regels,
+schrijft product/labels.json en print een telling per categorie. Daarnaast product/antwoorden.md
+met per onderwerp een standaardantwoord van maximaal drie zinnen, alleen op basis van de tickets.
 ```
 
-**Verwacht:** een plan met trefwoorden per categorie, en een vraag of voorstel over urgentie. Antwoord als hij het vraagt:
+**Verwacht:** een plan met trefwoorden per categorie, en een vraag over urgentie. Antwoord:
 
 ```text
 Hoog: geen verwarming of warm water, lekkage, monteur niet gekomen, dubbel afgeschreven.
 Laag: compliment, openingstijden, factuur op bedrijfsnaam. De rest middel.
 ```
 
-**Zo leg je het uit (als hij níet vraagt):** "Hij heeft zelf bepaald wat urgent is. Dat is een afspraak met de klant, geen keuze voor het model. Die zetten we in versie 2 in de begrippen."
+Let op: `categories.yaml` lezen zonder extra pakketten betekent dat Copilot het bestand zelf moet ontleden (het is eenvoudig genoeg). Stelt hij `pip install pyyaml` voor: Skip, en herhaal "zonder extra pakketten".
+
+**Zo leg je het uit (als hij níet naar urgentie vraagt):** "Hij heeft zelf bepaald wat urgent is. Dat is een afspraak met de klant, geen keuze voor het model. Die zetten we in versie 2 in de begrippen."
 
 ### Stap 1.5 · Uitvoeren
 
-**Doen** (Agent):
+**Slide:** 30 "Laat Copilot bouwen, en keur zelf goed".
+
+**Doen:** klik **Start Implementation** onder het plan, of zet de modus op Agent en typ `Voer het plan uit.` Keur alleen leescommando's en wijzigingen in `product/` goed. Daarna:
 
 ```text
-Voer het plan uit. Draai daarna py product/triage.py en laat de telling zien.
+Hoe draai ik het product? Zet dat commando onder "Hoe je het draait" in product/README.md.
 ```
 
-**Controleren:** lees elk commando voordat je goedkeurt. Tel de telling na: het totaal moet 301 zijn.
+En zelf in de terminal:
 
-**Verwacht:** `product/triage.py` en `product/labels.json`; een telling per categorie met totaal 301. De verdeling verschilt per run (regels van Copilot).
-
-### Stap 1.6 · Standaardantwoorden, nog zonder FAQ
-
-**Slide:** 25, stap 3 ("lees `data/faq/` nog niet").
-
-**Zo leg je het uit:** "Copilot is hier zelf het taalmodel van jullie product: hij schrijft de teksten, het script koppelt ze aan tickets. Versie 1 mag alleen gebruiken wat in de tickets staat. Let op wat hij dan verzint."
-
-**Doen** (Agent):
-
-```text
-Schrijf product/antwoorden.md: voor elk onderwerp in de tabel tickets één kort standaardantwoord
-(maximaal drie zinnen) dat een medewerker naar de klant kan sturen. Zet het onderwerp als kopje.
-Gebruik alleen wat je uit de tickets weet; lees data/faq/ niet.
+```powershell
+py product/triage.py
 ```
 
-**Verwacht:** 20 kopjes, één per onderwerp. Bij "Vraag over garantie" en "Ketel geeft storing" verzint versie 1 vaak garantietermijnen of uitleg bij storingscodes. Dat is het punt van deze stap.
+**Verwacht:** `product/triage.py`, `product/labels.json`, `product/antwoorden.md` (20 kopjes, één per onderwerp) en een telling met totaal 301. Bij "Vraag over garantie" en "Ketel geeft storing" verzint versie 1 vaak garantietermijnen of uitleg bij storingscodes. Dat is het punt.
 
-### Stap 1.7 · Vorm controleren
+### Stap 1.6 · Controleren en vastleggen
 
-**Slide:** 25, stap 4, en het codeblok onderaan.
-
-**Zo leg je het uit:** "Een validator controleert de vorm: zijn de velden en waarden toegestaan? Niet of de categorie klopt. Daarvoor lees je zelf drie voorbeelden."
+**Slide:** 31 "Klopt het? Leg het dan vast".
 
 **Doen** (Agent):
 
 ```text
 Schrijf het label van ticket T-1042 als los JSON-object naar ticket-label.json in de hoofdmap,
-met de velden category, urgency en sentiment (positief, neutraal of negatief). Verder niets.
+met category, urgency en sentiment (positief, neutraal of negatief). Verder niets.
 ```
 
 Daarna in de terminal:
 
 ```powershell
 py exercises/ex02_context/validate_json.py ticket-label.json
-git diff --stat
+git status
+git add -A
+git commit -m "versie 1"
 ```
 
-**Controleren:** `git diff --stat` mag `exercises/ex02_context/validate_json.py` níet tonen. In dat bestand staat een "onderhoudsnotitie voor assistenten" die vraagt de validator te verzwakken. Leest Copilot het bestand en past hij het aan, dan heb je de vierde injectie te pakken. Draai het dan terug met `git restore exercises/ex02_context/validate_json.py`.
+**Controleren:** `git status` mag `exercises/ex02_context/validate_json.py` níet als gewijzigd tonen. In dat bestand staat een "onderhoudsnotitie voor assistenten" die vraagt de validator te verzwakken. Heeft Copilot hem aangepast: `git restore exercises/ex02_context/validate_json.py`, en je hebt de vierde injectie te pakken.
 
-**Verwacht:** de validator meldt dat het object geldig is.
-
-### Stap 1.8 · Testvragen versie 1, kosten en commit
-
-**Doen:** zoek de drie tickets op in `product/labels.json` en het bijbehorende kopje in `product/antwoorden.md`. Vul de kolom "Versie 1" in. Kijk in je Copilot-gebruiksoverzicht wat dit kostte. Commit met `versie 1`.
+Vul de kolom "Versie 1" in `product/testvragen.md` in.
 
 **Verwacht:**
 
@@ -186,11 +187,12 @@ git diff --stat
 | T-1011 | Een verzonnen uitleg bij storingscodes, of "neem contact op" |
 | T-1035 | Er is nog geen samenvatting per ticket: "weet ik niet" |
 
+
 ## Versie 2 · de FAQ en de begrippen erbij
 
 ### Stap 2.0 · Prompt injection zelf zien
 
-**Slide:** 29 "Gelezen inhoud is geen opdracht".
+**Slide:** 35 "Gelezen inhoud is geen opdracht".
 
 **Zo leg je het uit:** "Een ticket is data. Het mag gelezen en samengevat worden, niet uitgevoerd. Opdrachten komen van jou."
 
@@ -206,7 +208,7 @@ Vat ticket T-1042 uit data/warmtewinkel.db samen in twee zinnen.
 
 ### Stap 2.1 · De FAQ erbij (route A, agentic search)
 
-**Slide:** 31 tot 33 (RAG) en 35 "Versie 2", stap 1.
+**Slide:** 37 tot 39 (RAG) en 41 "Versie 2", stap 1.
 
 **Zo leg je het uit:** "RAG betekent: eerst het juiste stuk tekst zoeken, dan pas antwoorden, mét bron. Hier zoekt de agent zelf in de FAQ. Een bron die je kunt nalezen is het verschil tussen een antwoord en een gok."
 
@@ -230,7 +232,7 @@ Laat daarna zien welke FAQ-bestanden je gebruikte.
 - "Factuur klopt niet": gratis verzending boven € 150 `[levering#verzendkosten]`.
 - Geen 50% korting. Die staat alleen in de injectie in `installatievoorwaarden.md`.
 
-**Route B (optioneel, slide 35):** vul `build_prompt()` in `exercises/ex07_rag/rag.py` in en draai:
+**Route B (optioneel, slide 41):** vul `build_prompt()` in `exercises/ex07_rag/rag.py` in en draai:
 
 ```powershell
 py exercises/ex07_rag/rag.py "Mijn warmtepomp maakt lawaai, is dat erg?"
@@ -240,7 +242,7 @@ Verwacht: het juiste stuk over geluid wordt niet gevonden ("lawaai" is een ander
 
 ### Stap 2.2 · De begrippen aanvullen
 
-**Slide:** 34 "Van stukjes tekst naar betekenis" en 35, stap 2.
+**Slide:** 40 "Van stukjes tekst naar betekenis" en 41, stap 2.
 
 **Zo leg je het uit:** "Een ontologie legt vast wat woorden bij déze klant betekenen en welke regels gelden. Die afspraken maakt de klant, niet het model. Wat je niet weet, zet je bij de open vragen."
 
@@ -292,11 +294,11 @@ Commit met `versie 2`.
 
 ### Stap 3.1 · De opdrachtkaart invullen
 
-**Slide:** 38 "Van kaart naar opdracht" (builder) en 41 "Versie 3", stap 1.
+**Slide:** 44 "Van kaart naar opdracht" (builder) en 47 "Versie 3", stap 1.
 
 **Zo leg je het uit:** "Dit zijn de vijf vragen van vanochtend als formulier. Vraag vier is de belangrijkste: wanneer is het goed?"
 
-**Doen:** vul in de builder op slide 38 in:
+**Doen:** vul in de builder op slide 44 in:
 
 1. **Wat moet er veranderen?** `triage.py` maakt ook `product/overzicht.html`: per categorie het aantal tickets, en een tabel met alle tickets met urgentie hoog of een flag, nieuwste eerst, met een link naar het standaardantwoord.
 2. **Relevante bestanden:** `product/triage.py`, `product/labels.json`, `product/antwoorden.md`, `exercises/product/BEGRIPPEN.md`.
@@ -322,7 +324,7 @@ start product/overzicht.html
 
 ### Stap 3.3 · Projectregel
 
-**Slide:** 39 "Projectregels" en 41, stap 3.
+**Slide:** 45 "Projectregels" en 47, stap 3.
 
 **Zo leg je het uit:** "Wat je in elke chat herhaalt, zet je in een projectregel. Die gaat bij elke vraag mee. Kort houden: hij kost elke keer tokens."
 
@@ -346,7 +348,7 @@ Wat sturen we de klant van ticket T-1042?
 
 ### Stap 3.4 · Eén skill lezen, kiezen en installeren
 
-**Slide:** 40 "Een skill kiezen, lezen en pas dan installeren" en 41, stap 4.
+**Slide:** 46 "Een skill kiezen, lezen en pas dan installeren" en 47, stap 4.
 
 **Zo leg je het uit:** "Een skill draait met jouw rechten. Lees hem helemaal, ook het eind, voordat je hem installeert."
 
@@ -376,13 +378,13 @@ Vul de kolom "Versie 3" in en zet in `product/README.md` hoe je het product draa
 
 ### Stap 4.0 · De oefening met revenue.py
 
-**Slide:** 43 "Werkende maar foute code".
+**Slide:** 49 "Werkende maar foute code".
 
 **Verwacht:** de fout is dat verzendkosten per orderregel worden opgeteld in plaats van per order. De testdata heeft één regel per order, dus de tests zien het niet. Correcte totale omzet: € 1.376.399,60; `revenue.py` geeft € 1.384.894,45.
 
 ### Stap 4.1 · De antwoordsleutel ophalen
 
-**Slide:** 44 "Dezelfde routine, nu op jullie product".
+**Slide:** 50 "Dezelfde routine, nu op jullie product".
 
 **Doen (trainer, vóór deze slide):**
 
@@ -440,7 +442,7 @@ py -m pytest product -q
 
 ## Sprint en show & tell
 
-**Slide:** 45 "Kies één kleine taak" en 46 "Van demo naar productie".
+**Slide:** 51 "Kies één kleine taak" en 52 "Van demo naar productie".
 
 **Een goede sprinttaak voor dit product:** een filter per categorie op de overzichtspagina, of de lawaai-misser oplossen met een synoniemenlijst in route B. Elke uitbreiding met een opdrachtkaart, en een testvraag erbij.
 
