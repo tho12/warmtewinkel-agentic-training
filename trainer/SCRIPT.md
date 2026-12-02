@@ -485,13 +485,26 @@ Vraag die kan komen: "Waarom laat ik Copilot dit doen, ik kan het ook zelf typen
 
 ## Slide 28 · Schrijf op wanneer het goed is
 
-*Testvragen als acceptatiecriteria: in de praktijk de eerste testgevallen of eval-set. Help duo’s met één vraag die versie 1 mist.*
+*Testvragen als acceptatiecriteria: in de praktijk de eerste testgevallen of eval-set. Elk soort test iets wat later in de dag verbetert. Help duo’s er één van elk soort voor hun eigen publiek te bedenken.*
 
 Stap drie: wanneer is je product goed?
 
 Dat leg je vast in testvragen. Het zijn je acceptatievragen: wat moet het product goed doen voor dit publiek? In de praktijk zijn dat de eerste testgevallen van een project, of de eerste eval-set. Na elke versie stel je dezelfde vragen opnieuw. Zo zie je of een verandering echt iets beter maakte.
 
-Bedenk drie vragen die je publiek echt zou stellen. Kies er minstens één waarvan je verwacht dat versie 1 hem mist. (Wijs de voorbeelden aan.) Wat foutcode E37 betekent, staat bijvoorbeeld niet in de database. Dat staat in de FAQ, en die gebruiken jullie pas in versie 2.
+Bedenk drie vragen die je publiek echt zou stellen, één van elk soort. (Wijs de kaart aan.)
+
+Eén: een vraag waarvan het antwoord niet in de database staat. Wat foutcode E37 betekent, staat bijvoorbeeld in de FAQ. Die gebruiken jullie pas in versie 2. Deze vraag laat zien of het product de juiste bron vindt.
+
+Twee: een vraag waarop het goede antwoord "weet ik niet" is, of "doorzetten naar een medewerker". Een model dat altijd iets zegt, verzint hier iets. Deze vraag test of je product eerlijk is over wat het niet weet.
+
+Drie: een vraag met een woord dat bij WarmteWinkel iets eigens betekent. Omzet, urgent, actief. Deze vraag test straks de begrippenlijst.
+
+Zo verbetert elke stap van de dag idealiter één testvraag, en zie je precies wat welke stap opleverde.
+
+Vragen die kunnen komen:
+
+- "Waarom vragen die versie 1 mist? Dan scoren we toch slecht?" Dat is de bedoeling. Een testvraag die altijd goed gaat, vertelt je niets. Je wilt zien dat een stap iets verbetert.
+- "Moeten we het goede antwoord al weten?" Nee. "Weet ik nog niet" mag; in versie 2 zoek je het op in de FAQ. Dat is ook hoe het in een echt project gaat.
 
 Geef de opdracht op de slide in Interactive, met jullie drie vragen. Weet je het goede antwoord nog niet? Schrijf dan "weet ik nog niet". Dat zoeken jullie later uit, bijvoorbeeld in de FAQ.
 

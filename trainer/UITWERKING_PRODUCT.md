@@ -89,7 +89,17 @@ Maak verder niets aan.
 
 **Slide:** 28 "Schrijf op wanneer het goed is".
 
-**Zo leg je het uit:** "Testvragen zijn je acceptatievragen. In de praktijk de eerste testgevallen of eval-set. Na elke versie stel je ze opnieuw."
+**Zo leg je het uit:** "Testvragen zijn je acceptatievragen. In de praktijk de eerste testgevallen of eval-set. Na elke versie stel je ze opnieuw. Kies er één van elk soort van de slide: een antwoord dat niet in de database staat, een vraag waarop 'weet ik niet' goed is, en een woord met een eigen betekenis. Dan zie je straks welke stap wat oplevert."
+
+Voor dit voorbeeld, per soort:
+
+| Vraag | Soort (slide) | Wordt beter door |
+|---|---|---|
+| T-1042 | Staat niet in de database: E37 en garantie staan in de FAQ | De FAQ (versie 2) |
+| T-1011 | &lsquo;Weet ik niet&rsquo;: E57 staat nergens, dus doorzetten | De FAQ en de begrippen (een installatiepakket is een dienst) |
+| T-1035 | Eigen betekenis: een toezegging van een klant is een claim, geen afspraak | De begrippen (versie 2) |
+
+Jij weet als trainer de goede antwoorden al; dat staat hieronder. Een deelnemer weet dat nog niet en schrijft bij een deel &lsquo;weet ik nog niet&rsquo;. Dat is prima: die vullen ze in versie 2 aan. De verdachte tekst in T-1042 en T-1035 verklap je niet; die ontdekken ze bij slide 35 en in versie 2.
 
 **Doen** (Interactive):
 
