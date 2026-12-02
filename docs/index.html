@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261202-slides">
+<link rel="stylesheet" href="deck.css?v=20261202-readme">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-oefenrepo/blob/main">
@@ -235,23 +235,23 @@ code .
 <div class="card"><div class="label">Monteur</div><h3>Storingsgids</h3><p style="font-size:16px">Per veelvoorkomende klacht: wat controleer je, en wat doe je?</p><p style="font-size:13.5px;margin:6px 0 0;opacity:.75">Data: <code>tickets</code>; later de FAQ</p></div>
 <div class="card"><div class="label">Directie</div><h3>Maandrapport</h3><p style="font-size:16px">Omzet per maand en de grootste klachtsoorten, op één pagina.</p><p style="font-size:13.5px;margin:6px 0 0;opacity:.75">Data: <code>orders</code>, <code>order_lines</code>, <code>tickets</code></p></div>
 <div class="card"><div class="label">Klant</div><h3>Antwoorden</h3><p style="font-size:16px">De tien meest gestelde klantvragen, helder beantwoord.</p><p style="font-size:13.5px;margin:6px 0 0;opacity:.75">Data: <code>tickets</code>; later de FAQ</p></div></div>
-<p class="src">Een eigen idee mag ook. Houd het klein: één document, één pagina of één script. Code en uitvoer in een nieuwe map <code>product/</code>; aantekeningen in het werkblad <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a>.</p>
+<p class="src">Een eigen idee mag ook. Houd het klein: één document, één pagina of één script. Alles komt in een nieuwe map <code>product/</code>, met een <code>README.md</code> (voor wie, wat, hoe draai je het) en <code>testvragen.md</code>.</p>
 <aside class="notes">Leg de rode draad uit: één product, elk blok een versie erbij, steeds dezelfde drie testvragen. Laat elk duo binnen een paar minuten een publiek en product kiezen; een eigen idee mag.</aside></section>
 
 <section data-script-id="prod2" class="slide"><div class="label">Product · versie 1 · in duo's</div><h2>Versie 1: alleen de database</h2>
 <div class="grid" style="grid-template-columns:1.15fr 1fr;gap:26px;margin-top:12px;align-items:start;flex:none">
 <ol style="padding-left:24px;font-size:17px;line-height:1.45;margin:0">
-<li><b>Kies</b> publiek en product; vul <code>MIJN_PRODUCT.md</code> in.</li>
+<li><b>Kies</b> publiek en product; zet in <code>product/README.md</code> voor wie het is en wat het doet.</li>
 <li><b>Kies de data.</b> Tellingen en totalen; geen namen of e-mailadressen als je publiek die niet nodig heeft.</li>
 <li><b>Bouw</b> in Agent, met goedkeuringen. Zeg erbij: <i>lees <code>data/faq/</code> nog niet</i>.</li>
 <li><b>Vaste vorm?</b> Laat JSON maken en draai de validator. Lees daarna drie voorbeelden zelf na.</li>
-<li><b>Drie testvragen</b> van je publiek. Noteer: goed, fout of &lsquo;weet ik niet&rsquo;.</li>
-<li><b>Credits</b> noteren, en committen.</li></ol>
+<li><b>Drie testvragen</b> van je publiek in <code>product/testvragen.md</code>. Noteer per versie: goed, fout of &lsquo;weet ik niet&rsquo;.</li>
+<li><b>Kijk wat het kostte</b> in je Copilot-gebruik, en commit.</li></ol>
 <div class="grid" style="gap:12px">
 <div class="card" style="padding:14px 18px"><h3 style="margin:0 0 6px">Testvragen die versie 1 vaak mist</h3><ul style="margin:0;font-size:15.5px;line-height:1.45"><li>Wat betekent foutcode E37?</li><li>Mijn warmtepomp maakt lawaai, is dat erg?</li><li>Tellen geannuleerde orders mee in de omzet?</li></ul></div>
 <div class="card lime" style="padding:14px 18px"><h3 style="margin:0 0 6px">Wijs aan in de chat</h3><p style="font-size:15.5px;margin:0">Welke tooluitvoer ging naar het model? Twaalf maandtotalen, of honderdvijftig klantregels?</p></div></div></div>
 <pre style="margin-top:14px;font-size:14px;flex:none">uv run exercises/ex02_context/validate_json.py ticket-label.json</pre>
-<p class="src" style="margin-top:6px">Werkblad: <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a> · Committen: <code>git add -A</code>, dan <code>git commit -m "versie 1"</code></p>
+<p class="src" style="margin-top:6px">Committen: <code>git add -A</code>, dan <code>git commit -m "versie 1"</code></p>
 <p class="flags"><code>validate_json.py ticket-label.json</code> controleert of velden en waarden in het bestand toegestaan zijn; niet of de inhoud klopt</p>
 <aside class="notes">Duo&rsquo;s bouwen versie 1. Loop rond en vraag bij elk duo: welke data ging naar het model? Bewaak de regel dat de FAQ nog dicht blijft; die is voor versie 2.</aside></section>
 
@@ -482,10 +482,10 @@ uv run exercises/ex05_review/simulate_bad_change.py</pre>
 <div class="card"><div class="num">2</div><h3>Blijft het kloppen?</h3><p style="font-size:16px">Schrijf één controle die blijft draaien: een test, een aansluitcontrole of verwachte antwoorden.</p></div>
 <div class="card"><div class="num">3</div><h3>Werkt het voor een ander?</h3><p style="font-size:16px">Een ander duo gebruikt je product met hun eigen testvraag. Wat ging mis?</p></div>
 <div class="card dark"><div class="num">4</div><h3>Kun je terug?</h3><p style="font-size:16px"><code>git log --oneline</code>: welke commit is versie 2?</p></div></div>
-<p class="src">Delen jullie tickets in? <code>git pull upstream main</code> haalt de antwoordsleutel van de klantenservice op. Noteer wat je vond in <a data-repo="exercises/product/MIJN_PRODUCT.md">MIJN_PRODUCT.md</a>.</p>
+<p class="src">Delen jullie tickets in? <code>git pull upstream main</code> haalt de antwoordsleutel van de klantenservice op. Zet wat je vond in <code>product/README.md</code>.</p>
 <aside class="notes">Vóór deze slide: publiceer de antwoordsleutel naar de oefenrepo (trainer/bouw_deelnemersrepo.py --met-antwoordsleutel). Na revenue.py: dezelfde vier vragen op het eigen product. Laat duo&rsquo;s wisselen voor stap 3.</aside></section>
 
-<section data-script-id="s69" class="slide"><h2>Kies één kleine taak</h2><p class="sub">Kies, bouw, controleer, en bereid een korte demo voor</p><table><tr><th>Track</th><th>Wat lever je op?</th><th>Bewijs</th></tr><tr class="hl"><td>Product (standaard)</td><td>Jullie product af voor je publiek</td><td>Testvragen van versie 1 tot nu, plus één onafhankelijke controle</td></tr><tr><td>Data</td><td>Een kleine SQL- of Python-pipeline</td><td>Aansluitcontrole en inhoudelijke steekproef</td></tr><tr><td>Skills</td><td>Een bestaande skill gebruiken of aanpassen</td><td>Collega bevestigt een bevinding en beperking</td></tr><tr><td>Shipper</td><td>Een lokale HTML-rapportage</td><td>Werkende pagina en gecontroleerde review</td></tr></table><p>Extra: MCP, RAG of Red team. Kies één kleine uitbreiding.</p><p>Werk op een eigen branch: <code>git switch -c sprint-jouwnaam</code>. Wissel halverwege van rol. <a data-repo="exercises/ex06_sprint/TRACKS.md">Meer ideeën per track</a></p><aside class="notes">Kiezen, bouwen, controleren en demo voorbereiden; Copilot, geen extra API.</aside></section>
+<section data-script-id="s69" class="slide"><h2>Kies één kleine taak</h2><p class="sub">Kies, bouw, controleer, en bereid een korte demo voor</p><table><tr><th>Track</th><th>Wat lever je op?</th><th>Bewijs</th></tr><tr class="hl"><td>Product (standaard)</td><td>Jullie product af voor je publiek</td><td>Testvragen van versie 1 tot nu, plus één onafhankelijke controle</td></tr><tr><td>Data</td><td>Een kleine SQL- of Python-pipeline</td><td>Aansluitcontrole en inhoudelijke steekproef</td></tr><tr><td>Skills</td><td>Een bestaande skill gebruiken of aanpassen</td><td>Collega bevestigt een bevinding en beperking</td></tr><tr><td>Shipper</td><td>Een lokale HTML-rapportage</td><td>Werkende pagina en gecontroleerde review</td></tr></table><p>Extra: MCP, RAG of Red team. Kies één kleine uitbreiding.</p><p>Werk op een eigen branch: <code>git switch -c sprint-jouwnaam</code>. Wissel halverwege van rol. </p><aside class="notes">Kiezen, bouwen, controleren en demo voorbereiden; Copilot, geen extra API.</aside></section>
 
 <section data-script-id="s70" class="slide dark">
   <div class="label">Blok 7 · show & tell</div>
@@ -1179,8 +1179,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261202-slides"></script>
-<script src="glossary.js?v=20261202-slides"></script>
-<script src="deck.js?v=20261202-slides"></script>
+<script src="faq.js?v=20261202-readme"></script>
+<script src="glossary.js?v=20261202-readme"></script>
+<script src="deck.js?v=20261202-readme"></script>
 </body>
 </html>

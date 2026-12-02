@@ -434,7 +434,7 @@ Vragen die kunnen komen:
 
 Versie 1. Zes stappen; alles wat jullie nodig hebben staat op deze slide.
 
-Eén: kies publiek en product en vul het werkblad in. Twee: kies de data. Een agent stuurt alles wat hij leest naar het model. Laat hem dus alleen ophalen wat het product nodig heeft: tellingen en totalen, geen namen of e-mailadressen als je publiek die niet nodig heeft.
+Eén: kies publiek en product, en maak een map product met een README.md: voor wie is het, wat doet het, hoe draai je het. Zo begint elk echt project; je collega of je klant moet het zonder jou kunnen gebruiken. Twee: kies de data. Een agent stuurt alles wat hij leest naar het model. Laat hem dus alleen ophalen wat het product nodig heeft: tellingen en totalen, geen namen of e-mailadressen als je publiek die niet nodig heeft.
 
 Drie: bouw in Agent, met goedkeuringen. En één regel voor versie 1: zeg tegen Copilot dat hij de FAQ-map nog niet mag lezen. Die komt in versie 2; zo zien jullie straks wat hij oplevert.
 
@@ -450,7 +450,8 @@ Vragen die kunnen komen:
 
 - "Copilot zegt dat hij het niet weet. Is dat fout?" Nee, dat is het beste antwoord dat versie 1 kan geven op een vraag zonder bron. Noteer het als "weet ik niet". Erger is een verzonnen antwoord dat overtuigend klinkt.
 - "Copilot las de FAQ toch." Noteer dat. Een instructie in je opdracht is een verzoek, geen technische grens. Dat komt terug bij prompt injection in blok 3.
-- "Waar zet ik het product?" In een nieuwe map product in de hoofdmap van je fork. Het werkblad blijft in exercises/product.
+- "Waar zet ik het product?" In een nieuwe map product in de hoofdmap van je fork, met README.md en testvragen.md erin.
+- "Waarom een apart bestand met testvragen?" Dat zijn je acceptatievragen: wat moet het product goed doen voor dit publiek? In de praktijk zijn dat de eerste testgevallen of de eerste eval-set. Na elke versie stel je ze opnieuw; zo zie je of een verandering echt iets beter maakte.
 
 ## Slide 26 · Als de agent vastloopt
 
@@ -678,7 +679,7 @@ Eén: kies de volgende uitbreiding van jullie product. Iets kleins: een extra ca
 
 Twee: een projectregel. Tot nu toe moesten jullie in elke chat zeggen voor wie het product is en dat de begrippen gelden. (Wijs het voorbeeld aan.) Zet dat in copilot-instructions. Test het: open een nieuwe chat, stel een testvraag, en noem het publiek niet. Schrijft hij toch voor monteurs?
 
-Drie: één skill. Lees de twee skills in exercises/skills tot het eind, installeer alleen wat je vertrouwt, en laat Copilot hem gebruiken op jullie product. Controleer één bevinding zelf, en schrijf in het werkblad welke.
+Drie: één skill. Lees de twee skills in exercises/skills tot het eind, installeer alleen wat je vertrouwt, en laat Copilot hem gebruiken op jullie product. Controleer één bevinding zelf, en zet in de README welke skill je gebruikt en waarom.
 
 Ruil daarna je kaart met een ander duo. Snappen zij wanneer jullie uitbreiding klaar is? Zo niet, dan is vraag vier nog niet scherp genoeg.
 
@@ -733,7 +734,7 @@ Vier: kun je terug? Kijk in git log welke commit versie 2 was. Als de sprint mis
 
 Delen jullie tickets in? Typ dan git pull upstream main. Dan krijg je de antwoordsleutel van de klantenservice: hoe zij elk ticket hebben ingedeeld. Die zat bewust niet in jullie database, anders had Copilot hem in versie 1 gebruikt. Vergelijk jullie indeling ermee. Let op: ook de antwoordsleutel kan afwijken van categories.yaml. Wie heeft dan gelijk?
 
-Noteer wat je vond in het werkblad. Dit is het bewijs dat je straks in de show & tell laat zien.
+Zet wat je vond in de README van je product. Dit is het bewijs dat je straks in de show & tell laat zien.
 
 ## Slide 45 · Kies één kleine taak
 
