@@ -9,9 +9,9 @@ repo zonder trainermateriaal, oplossingen en antwoordsleutel:
   data/antwoordsleutel_ticket_labels.csv in 'main' (bij blok 5); deelnemers doen git pull upstream main.
 
 Draai:
-    uv run trainer/bouw_deelnemersrepo.py                         # bouwen en publiceren
-    uv run trainer/bouw_deelnemersrepo.py --alleen-bouwen         # alleen lokaal bouwen
-    uv run trainer/bouw_deelnemersrepo.py --met-antwoordsleutel   # bij blok 5
+    py trainer/bouw_deelnemersrepo.py                         # bouwen en publiceren
+    py trainer/bouw_deelnemersrepo.py --alleen-bouwen         # alleen lokaal bouwen
+    py trainer/bouw_deelnemersrepo.py --met-antwoordsleutel   # bij blok 5
 """
 from __future__ import annotations
 

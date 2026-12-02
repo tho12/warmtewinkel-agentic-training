@@ -6,15 +6,15 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 
 ## Setup
 
-- [ ] Oefenrepo vers gepubliceerd (`uv run trainer/bouw_deelnemersrepo.py`).
+- [ ] Oefenrepo vers gepubliceerd (`py trainer/bouw_deelnemersrepo.py`).
 - [ ] Fork en clone van `tho12/warmtewinkel-oefenrepo` via de README; `origin` en `upstream` correct. Git-naam en e-mail ingesteld.
 - [ ] In de map staan geen `trainer/`, `solutions/` of `docs/`, en de database heeft geen tabel `ticket_labels`. De branch `oplossingen` is op GitHub te zien.
 - [ ] Na `--met-antwoordsleutel` haalt `git pull upstream main` het bestand `data/antwoordsleutel_ticket_labels.csv` op.
 - [ ] VS Code en Copilot ingelogd met het juiste account. Agent, handmatige goedkeuring en het gekozen model beschikbaar.
-- [ ] Node 18+, Git, uv en gh werken. `uv run check_setup.py` slaagt.
-- [ ] Na `winget`: VS Code volledig afgesloten (*File → Exit*) en opnieuw geopend; anders zijn `gh` en `uv` niet herkend. (Proefrun 1 december: zo opgelost.)
-- [ ] Eerste `uv run`: Windows blokkeert `.venv\Scripts\python.exe` (*This content is blocked*). Eenmalig als beheerder goedkeuren werkt (proefrun 1 december). Test of de melding terugkomt na `Remove-Item -Recurse -Force .venv`.
-- [ ] Copilot voert `uv run check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt niets op GitHub aangemaakt; de trainer ziet de uitvoer.
+- [ ] Node 18+, Git, Python (`py --version`) en gh werken. `py check_setup.py` slaagt. `py -m pip install --user pytest` werkt.
+- [ ] Na `winget`: VS Code volledig afgesloten (*File → Exit*) en opnieuw geopend; anders zijn `gh` en `py` niet herkend. (Proefrun 1 december: zo opgelost.)
+- [ ] Geen virtuele omgeving: Windows blokkeert `.venv\Scripts\python.exe` op de Valcon-laptop (proefrun 2 december). `py` (officiële Python) werkt wel. Staat er een venv aan in de terminal, dan eerst `deactivate`.
+- [ ] Copilot voert `py check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt niets op GitHub aangemaakt; de trainer ziet de uitvoer.
 - [ ] Geen losse modelkeys gevraagd. Eventuele oude `.env`-keys zijn niet nodig en worden niet getoond of gecommit.
 - [ ] Werkende duo-laptop of goedgekeurde reserveomgeving getest, inclusief Copilot en Python. Codespaces alleen als de trainer die route heeft goedgekeurd en getest.
 

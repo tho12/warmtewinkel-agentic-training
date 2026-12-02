@@ -3,7 +3,7 @@
 Alles is verzonnen. Er zitten geen echte klant- of bedrijfsgegevens in.
 Deterministisch: dezelfde seed geeft altijd dezelfde database.
 
-    uv run data/generate_data.py
+    py data/generate_data.py
 """
 
 from __future__ import annotations

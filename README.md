@@ -18,9 +18,9 @@ Deelnemers forken de oefenrepo. Copilot leest in Agent-modus zonder te vragen al
 Wijzig altijd deze repo; de oefenrepo is een afgeleide.
 
 ```powershell
-uv run trainer/bouw_deelnemersrepo.py                         # bouwen en publiceren
-uv run trainer/bouw_deelnemersrepo.py --alleen-bouwen         # alleen lokaal bouwen, niets pushen
-uv run trainer/bouw_deelnemersrepo.py --met-antwoordsleutel   # bij blok 5: antwoordsleutel erbij
+py trainer/bouw_deelnemersrepo.py                         # bouwen en publiceren
+py trainer/bouw_deelnemersrepo.py --alleen-bouwen         # alleen lokaal bouwen, niets pushen
+py trainer/bouw_deelnemersrepo.py --met-antwoordsleutel   # bij blok 5: antwoordsleutel erbij
 ```
 
 De README voor deelnemers staat in [deelnemers/README.md](deelnemers/README.md) en wordt de README van de oefenrepo.
@@ -38,9 +38,17 @@ De README voor deelnemers staat in [deelnemers/README.md](deelnemers/README.md) 
 
 ## Ontwikkelen
 
+Zonder virtuele omgeving: op de Valcon-laptop blokkeert Windows de `python.exe` in een `.venv`. Gebruik de officiële Python (`winget install -e --id Python.Python.3.12`) en start alles met `py`. Eenmalig:
+
 ```powershell
-uv run --python 3.12 pytest -q          # tests
-uv run data/generate_data.py            # database opnieuw genereren (deterministisch)
-uv run data/generate_crm.py             # CRM-export opnieuw genereren
-uv run --with python-docx python trainer/export_script.py   # Word-versie van het script
+py -m pip install --user pytest python-docx
 ```
+
+```powershell
+py -m pytest -q                     # tests
+py data/generate_data.py            # database opnieuw genereren (deterministisch)
+py data/generate_crm.py             # CRM-export opnieuw genereren
+py trainer/export_script.py         # Word-versie van het script
+```
+
+Staat er in de terminal een venv aan (een naam tussen haakjes vooraan de regel)? Typ eerst `deactivate`.

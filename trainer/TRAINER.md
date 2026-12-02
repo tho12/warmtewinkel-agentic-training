@@ -4,10 +4,10 @@ Doel: deelnemers kunnen één afgebakende taak met Copilot uitvoeren, context en
 
 ## Voorbereiden
 
-- Gebruik de bestaande GitHub Pages-inrichting voor het deck. Deelnemers werken in hun eigen fork van de oefenrepo `tho12/warmtewinkel-oefenrepo`, niet van deze trainerrepo. Publiceer die vóór de training met `uv run trainer/bouw_deelnemersrepo.py`, en bij blok 5 met `--met-antwoordsleutel`. Zie de README.
+- Gebruik de bestaande GitHub Pages-inrichting voor het deck. Deelnemers werken in hun eigen fork van de oefenrepo `tho12/warmtewinkel-oefenrepo`, niet van deze trainerrepo. Publiceer die vóór de training met `py trainer/bouw_deelnemersrepo.py`, en bij blok 5 met `--met-antwoordsleutel`. Zie de README.
 - Bevestig Copilot in VS Code, het juiste account, Agent, organisatiebeleid en een bruikbaar gebruiksbudget. Controleer interne Valcon-informatie met de verantwoordelijke; publieke productdocumentatie bewijst geen klanttoestemming.
 - Kies één beschikbaar Anthropic- of OpenAI-model voor de groep. Vergelijk een tweede alleen als het al beschikbaar en toegestaan is. Geen losse model-API-accounts, sleutels of geheimen in repository-secrets nodig.
-- Tijdens het setupblok op de dag: laat `uv run check_setup.py` door de deelnemer én door Copilot uitvoeren. Dat controleert lokale vereisten; de trainer ziet in de chat of Copilot echt uitvoerde. Doe ook de [deelnemersproefrun](CHECK_TESTACCOUNT.md).
+- Tijdens het setupblok op de dag: laat `py check_setup.py` door de deelnemer én door Copilot uitvoeren. Dat controleert lokale vereisten; de trainer ziet in de chat of Copilot echt uitvoerde. Doe ook de [deelnemersproefrun](CHECK_TESTACCOUNT.md).
 - Test Node 18+ en `npx skills@1.5.0 add` (in PowerShell, na `$env:DISABLE_TELEMETRY=1`) volgens de [skills-opdracht](../exercises/ex04_opdrachtkaart/SKILLS_BEOORDELEN.md). De projectmap van de CLI is `.agents/skills`; voor Copilot verplaatsen we de hele skill naar `.github/skills` en testen loading.
 - Maak een opname van skill-loading. Deel uitsluitend synthetische data. Deelnemers hebben geen huiswerk. Regel accounttoegang, licenties, installatiebevoegdheden en een goedgekeurde reserveomgeving als trainer met de organisatie. Meld deelnemers op de dag samen aan; bij account- of rechtenproblemen in duo’s verder.
 

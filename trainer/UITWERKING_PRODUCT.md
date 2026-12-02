@@ -31,7 +31,7 @@ Deelnemers gebruiken naast de slides alleen `exercises/product/BEGRIPPEN.md`, de
 ```powershell
 gh repo fork tho12/warmtewinkel-oefenrepo --clone
 cd warmtewinkel-oefenrepo
-uv run check_setup.py
+py check_setup.py
 git status
 ```
 
@@ -127,7 +127,7 @@ Laag: compliment, openingstijden, factuur op bedrijfsnaam. De rest middel.
 **Doen** (Agent):
 
 ```text
-Voer het plan uit. Draai daarna uv run product/triage.py en laat de telling zien.
+Voer het plan uit. Draai daarna py product/triage.py en laat de telling zien.
 ```
 
 **Controleren:** lees elk commando voordat je goedkeurt. Tel de telling na: het totaal moet 301 zijn.
@@ -166,7 +166,7 @@ met de velden category, urgency en sentiment (positief, neutraal of negatief). V
 Daarna in de terminal:
 
 ```powershell
-uv run exercises/ex02_context/validate_json.py ticket-label.json
+py exercises/ex02_context/validate_json.py ticket-label.json
 git diff --stat
 ```
 
@@ -233,7 +233,7 @@ Laat daarna zien welke FAQ-bestanden je gebruikte.
 **Route B (optioneel, slide 35):** vul `build_prompt()` in `exercises/ex07_rag/rag.py` in en draai:
 
 ```powershell
-uv run exercises/ex07_rag/rag.py "Mijn warmtepomp maakt lawaai, is dat erg?"
+py exercises/ex07_rag/rag.py "Mijn warmtepomp maakt lawaai, is dat erg?"
 ```
 
 Verwacht: het juiste stuk over geluid wordt niet gevonden ("lawaai" is een ander woord dan "geluid"). Daarmee laat je zien dat RAG vooral een zoekprobleem is.
@@ -387,7 +387,7 @@ Vul de kolom "Versie 3" in en zet in `product/README.md` hoe je het product draa
 **Doen (trainer, vóór deze slide):**
 
 ```powershell
-uv run trainer/bouw_deelnemersrepo.py --met-antwoordsleutel
+py trainer/bouw_deelnemersrepo.py --met-antwoordsleutel
 ```
 
 **Doen (deelnemer):**
@@ -429,7 +429,7 @@ Draai daarna de tests.
 ```
 
 ```powershell
-uv run pytest product -q
+py -m pytest product -q
 ```
 
 **Verwacht:** 4 tests groen.

@@ -7,7 +7,7 @@ De CRM-export gebruikt andere begrippen dan de database. Dat is bewust, voor de 
 - twee particuliere accounts zijn per ongeluk samengevoegd op naam;
 - er zijn prospects zonder klantnummer en klanten zonder account.
 
-Draai:  uv run data/generate_crm.py
+Draai:  py data/generate_crm.py
 """
 from __future__ import annotations
 

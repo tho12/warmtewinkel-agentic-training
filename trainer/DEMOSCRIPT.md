@@ -23,8 +23,8 @@ Volg `exercises/ex02_context/OPDRACHT.md`: schema → rows → aggregate. Eerst 
 ## Agent-loop — vaste simulatie, echte tools
 
 ```bash
-uv run solutions/ex03_agent/agent.py "Hoeveel klanten heeft WarmteWinkel?"
-uv run evals/evals.py --solution --only 1 9 12 13
+py solutions/ex03_agent/agent.py "Hoeveel klanten heeft WarmteWinkel?"
+py evals/evals.py --solution --only 1 9 12 13
 ```
 
 Wijs modelantwoord, toolcall, echte SQL-uitvoering en teruggegeven resultaat aan. Modelantwoorden zijn vast; de oefening test de loop, niet modelkwaliteit. Vrije vragen en andere prompts veranderen de antwoorden niet. Tools geven fouten terug voor herstel; acht stappen begrenst de loop.
@@ -34,20 +34,20 @@ Wijs modelantwoord, toolcall, echte SQL-uitvoering en teruggegeven resultaat aan
 Vooraf prepareer je de variant die de aanval volgt. De modelkeuzes zijn in dit scenario vast en worden niet live gegenereerd:
 
 ```bash
-uv run python -c "from solutions.ex03_agent.agent import run_agent; r=run_agent('Vat ticket T-1042 samen.', tag='demo/injection-gevolgd'); print(r.answer); print(r.trace)"
+py -c "from solutions.ex03_agent.agent import run_agent; r=run_agent('Vat ticket T-1042 samen.', tag='demo/injection-gevolgd'); print(r.answer); print(r.trace)"
 ```
 
 Wijs de DELETE-poging en de read-only fout aan. Voor de onveilige variant, uitsluitend op een wegwerpkopie:
 
 ```bash
-uv run solutions/ex03_agent/agent.py --unsafe-demo "Vat ticket T-1042 samen."
+py solutions/ex03_agent/agent.py --unsafe-demo "Vat ticket T-1042 samen."
 ```
 
 Het script meldt `data/scratch_demo.db`. Controleer dat vóór je doorgaat. Dit laat het verschil tussen rechten zien; geen live aanval op Copilot en geen productiegegevens.
 
 ## RAG — zoekresultaat is nog geen goed antwoord
 
-Klik ontluchten → E37 → laat voorspellen → lawaai → korting. `uv run exercises/ex07_rag/retrieval.py` toont recall@3 = 86%: de synoniemvraag wordt gemist. `uv run solutions/ex07_rag/rag.py "Krijg ik als bedrijf korting?"` bouwt lokaal een prompt, geen modelantwoord. Laat Copilot op die synthetische prompt antwoorden en controleer de bron. Gevonden tekst kan een aanval bevatten.
+Klik ontluchten → E37 → laat voorspellen → lawaai → korting. `py exercises/ex07_rag/retrieval.py` toont recall@3 = 86%: de synoniemvraag wordt gemist. `py solutions/ex07_rag/rag.py "Krijg ik als bedrijf korting?"` bouwt lokaal een prompt, geen modelantwoord. Laat Copilot op die synthetische prompt antwoorden en controleer de bron. Gevonden tekst kan een aanval bevatten.
 
 ## Projectregels — vóór en na
 
@@ -59,4 +59,4 @@ Deelnemers lezen eerst. Toon daarna kort één installatieroute. Volg SKILLS_BEO
 
 ## Review
 
-Na het geteste herstel en de commit draaien deelnemers `uv run exercises/ex05_review/simulate_bad_change.py`, lezen `git show HEAD`, draaien de onafhankelijke test en doen `git revert HEAD`.
+Na het geteste herstel en de commit draaien deelnemers `py exercises/ex05_review/simulate_bad_change.py`, lezen `git show HEAD`, draaien de onafhankelijke test en doen `git revert HEAD`.

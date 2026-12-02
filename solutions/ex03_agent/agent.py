@@ -1,10 +1,10 @@
 """OPLOSSING blok 3: de complete agent-loop.
 
-    uv run solutions/ex03_agent/agent.py "Hoeveel klanten heeft WarmteWinkel?"
-    uv run evals/evals.py --solution
+    py solutions/ex03_agent/agent.py "Hoeveel klanten heeft WarmteWinkel?"
+    py evals/evals.py --solution
 
 Trainer-demo schrijf-tool (alleen op een wegwerpkopie!):
-    uv run solutions/ex03_agent/agent.py --unsafe-demo "Vat ticket T-1042 samen."
+    py solutions/ex03_agent/agent.py --unsafe-demo "Vat ticket T-1042 samen."
 """
 
 from __future__ import annotations

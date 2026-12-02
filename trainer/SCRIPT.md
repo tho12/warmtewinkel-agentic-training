@@ -124,13 +124,13 @@ Bij elk nieuw commando vandaag staat onderaan de slide wat de opties betekenen. 
 
 ## Slide 8 · Kijken wat je al hebt, en aanvullen
 
-*Iedereen heeft VS Code al. Laat eerst iedereen de vier versies checken; installeer alleen wat ontbreekt. Na winget: VS Code volledig herstarten, anders kent de terminal git of uv nog niet. Nog steeds niet herkend? Alle vensters sluiten via File → Exit, of de Path-regel uit de README in de terminal plakken.*
+*Iedereen heeft VS Code al. Laat eerst iedereen de vier versies checken; installeer alleen wat ontbreekt. Na winget: VS Code volledig herstarten, anders kent de terminal git of py nog niet. Nog steeds niet herkend? Alle vensters sluiten via File → Exit, of de Path-regel uit de README in de terminal plakken.*
 
 Jullie hebben allemaal VS Code al. Daar zit een terminal in: een venster waarin je commando's typt in plaats van te klikken. Open hem via het menu Terminal, New Terminal. Onderin verschijnt PowerShell; dat is de terminal van Windows.
 
 Eerst kijken wat er al is. Typ de vier regels links, één voor één, en druk na elke regel op Enter. Min min version is een optie die elk programma kent: laat zien welke versie er geïnstalleerd is. Krijg je een versienummer? Dan is het programma er. Krijg je een rode melding dat de naam niet wordt herkend? Dan moet je dat programma nog installeren.
 
-Wat zijn het? Git houdt de geschiedenis van je project bij. uv regelt Python en de pakketten voor onze oefeningen. GitHub CLI, het commando gh, laat je vanuit de terminal met GitHub werken. En Node hebben we straks nodig om een skill te installeren.
+Wat zijn het? Git houdt de geschiedenis van je project bij. Python draait onze oefenscripts; je start het met py. GitHub CLI, het commando gh, laat je vanuit de terminal met GitHub werken. En Node hebben we straks nodig om een skill te installeren.
 
 Ontbreekt er iets? Installeer dan alleen dat, met de regel rechts. Winget is het installatieprogramma van Windows zelf. Install is de opdracht. Min e betekent exact: installeer precies het pakket met deze naam, niet iets wat erop lijkt. Min min id zegt welk pakket.
 
@@ -138,7 +138,7 @@ Belangrijk: heb je iets geïnstalleerd, sluit VS Code dan helemaal af en open he
 
 (Lukt winget niet, of zijn er geen installatierechten? Direct naar mij; dan gebruiken we de installers van de websites.)
 
-(Zegt de terminal na de herstart nog steeds dat gh of uv niet herkend wordt? Dan draait er nog een VS Code-venster op de achtergrond. Laat ze alle vensters sluiten via File, Exit. Of plak de Path-regel uit de README in de terminal; die laadt de nieuwe zoekpaden in zonder herstart. Inloggen op GitHub in de VS Code-interface is niet hetzelfde als gh auth login: gh heeft een eigen login nodig.)
+(Zegt de terminal na de herstart nog steeds dat gh of py niet herkend wordt? Dan draait er nog een VS Code-venster op de achtergrond. Laat ze alle vensters sluiten via File, Exit. Of plak de Path-regel uit de README in de terminal; die laadt de nieuwe zoekpaden in zonder herstart. Inloggen op GitHub in de VS Code-interface is niet hetzelfde als gh auth login: gh heeft een eigen login nodig.)
 
 ## Slide 9 · Aanmelden en de oefenrepo ophalen
 
@@ -158,15 +158,17 @@ Tot slot Copilot. Klik in VS Code op het chat-icoon, meld je aan met het GitHub-
 
 ## Slide 10 · Controleren of alles werkt
 
-*Rood bij check_setup: lees de regel voor en los samen op. Beveiligingsmelding bij de eerste uv run: Windows blokkeert het nieuwe .venv\Scripts\python.exe; als beheerder goedkeuren, daarna werkt het. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.*
+*Rood bij check_setup: lees de regel voor en los samen op. We gebruiken bewust geen virtuele omgeving (.venv): Windows-beveiliging blokkeert daar de python.exe op beheerde laptops. Copilot vraagt toestemming voor het commando: dat is de eerste ronde van de agent-loop, kort benoemen.*
 
 Laatste stap: controleren. Open in het nieuwe VS Code-venster met de oefenmap de terminal via Terminal, New Terminal. Die staat dan meteen in de goede map.
 
-Typ uv run check_setup.py. Uv run betekent: voer dit Python-script uit met de juiste Python-versie en de juiste pakketten. Min min python 3.12 kiest Python 3.12. Dat is een klein script dat alles nakijkt. Je wilt een rijtje OK zien. Staat er FOUT, lees de regel dan voor; dan lossen we het samen op.
+Typ py check_setup.py. Py start Python en voert dit script uit. Het is een klein script dat alles nakijkt. Je wilt een rijtje OK zien. Staat er FOUT, lees de regel dan voor; dan lossen we het samen op.
 
-Krijg je een melding dat de inhoud geblokkeerd is? Dat is Windows-beveiliging: uv maakt in de oefenmap een nieuw programma, en Windows kent dat nog niet. Kies uitvoeren als beheerder. Daarna werkt het; gooi de map .venv niet weg.
+Typ daarna py min m pip install min min user pytest. Pip installeert een pakket; min min user betekent alleen voor jouw account, zonder beheerdersrechten. Pytest hebben we straks nodig bij de reviewoefening.
 
-En dan het eerste werk voor Copilot. Typ in de chat: draai uv run check_setup.py --agent en vertel me de uitkomst. Min min agent is een optie van ons eigen script: dan meldt het dat een agent het draaide. Copilot vraagt toestemming om het commando uit te voeren. Lees het, en keur het goed. Dat is meteen je eerste kennismaking met een agent: hij doet een voorstel, jij beslist.
+(Waarom geen virtuele omgeving, zoals veel Python-projecten gebruiken? Op beheerde laptops blokkeert Windows-beveiliging de python.exe in zo'n .venv-map. Staat er vooraan de terminalregel een naam tussen haakjes? Laat ze eerst deactivate typen.)
+
+En dan het eerste werk voor Copilot. Typ in de chat: draai py check_setup.py --agent en vertel me de uitkomst. Min min agent is een optie van ons eigen script: dan meldt het dat een agent het draaide. Copilot vraagt toestemming om het commando uit te voeren. Lees het, en keur het goed. Dat is meteen je eerste kennismaking met een agent: hij doet een voorstel, jij beslist.
 
 Ben je klaar? Begin alvast aan de git-opfrisser in exercises/ex00_start. Straks doen we hem samen; dan kun je je buur helpen.
 
@@ -814,7 +816,7 @@ Gebruik een exacte vraag uit fixtures/scenarios.json. Voor vrije vragen gebruik 
 
 We gebruiken vaste scenario’s om de loop te onderzoeken. De modelkeuzes liggen vast; de database-tools draaien echt. Dit meet geen modelkwaliteit.
 
-Draai uv run evals/evals.py --only 1 13. Bekijk samen vraag 1 en het ticket in vraag 13: welke tool draaide, wat kwam terug en waar stopte de loop? Bij een fout onderzoek je de code; je hoeft niet alle gevallen af te hebben. Vast? Draai dezelfde opdracht met --solution en leg de trace aan elkaar uit.
+Draai py evals/evals.py --only 1 13. Bekijk samen vraag 1 en het ticket in vraag 13: welke tool draaide, wat kwam terug en waar stopte de loop? Bij een fout onderzoek je de code; je hoeft niet alle gevallen af te hebben. Vast? Draai dezelfde opdracht met --solution en leg de trace aan elkaar uit.
 
 Wie tijd heeft kan meer scenario’s proberen. We verzamelen geen individuele scores. De simpele checks kunnen zelf ook onvolledig zijn; kijk daarom naar het antwoord én de trace.
 

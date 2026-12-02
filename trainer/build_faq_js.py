@@ -1,6 +1,6 @@
 """Schrijft docs/faq.js uit data/faq, zodat de RAG-slide dezelfde stukken toont als de oefening.
 
-Draai na elke wijziging in data/faq:  uv run trainer/build_faq_js.py
+Draai na elke wijziging in data/faq:  py trainer/build_faq_js.py
 """
 
 import json

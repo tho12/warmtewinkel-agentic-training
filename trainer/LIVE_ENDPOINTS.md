@@ -25,7 +25,7 @@ Een profiel gebruikt uitsluitend de eigen instellingen; een ontbrekende key word
 ## Trainerdemo: één API-call
 
 ```bash
-uv run llm.py --prompt 'Geef alleen JSON met category=levering, urgency=laag en sentiment=neutraal.' --json
+py llm.py --prompt 'Geef alleen JSON met category=levering, urgency=laag en sentiment=neutraal.' --json
 ```
 
 De CLI toont het bericht zonder credentials en het genormaliseerde antwoord, inclusief `model`, `tool_calls` en `usage`. Wijs het JSON-formaat en `prompt_tokens`, `completion_tokens` en `total_tokens` aan wanneer het endpoint die teruggeeft. Ontbrekende usage is onbekend, geen nulverbruik; de adapter berekent geen prijs.
@@ -33,20 +33,20 @@ De CLI toont het bericht zonder credentials en het genormaliseerde antwoord, inc
 Als het gekozen model temperature ondersteunt, vergelijk twee runs met dezelfde synthetische prompt:
 
 ```bash
-uv run llm.py --prompt 'Noem één korte slogan voor een verwarmingswinkel.' --temperature 0.2
-uv run llm.py --prompt 'Noem één korte slogan voor een verwarmingswinkel.' --temperature 1
+py llm.py --prompt 'Noem één korte slogan voor een verwarmingswinkel.' --temperature 0.2
+py llm.py --prompt 'Noem één korte slogan voor een verwarmingswinkel.' --temperature 1
 ```
 
-Twee runs zijn illustratief, geen bewijs voor een kwaliteitsverschil. Toon de request/response of vooraf gemaakte opname als de dienst niet beschikbaar is; noem een opname expliciet. `uv run llm.py` zonder prompt doet ook in live modus geen API-call.
+Twee runs zijn illustratief, geen bewijs voor een kwaliteitsverschil. Toon de request/response of vooraf gemaakte opname als de dienst niet beschikbaar is; noem een opname expliciet. `py llm.py` zonder prompt doet ook in live modus geen API-call.
 
 ## Agent, evals en injection
 
 ```bash
-uv run solutions/ex03_agent/agent.py 'Hoeveel klanten heeft WarmteWinkel?'
-uv run evals/evals.py --solution --only 1 9 12 13
+py solutions/ex03_agent/agent.py 'Hoeveel klanten heeft WarmteWinkel?'
+py evals/evals.py --solution --only 1 9 12 13
 # Na het invullen van de oefening, dezelfde interface:
-uv run exercises/ex03_agent/agent.py 'Hoeveel klanten heeft WarmteWinkel?'
-uv run evals/evals.py
+py exercises/ex03_agent/agent.py 'Hoeveel klanten heeft WarmteWinkel?'
+py evals/evals.py
 ```
 
 De live route accepteert vrije vragen en stuurt modelantwoord, toolcall en tooluitvoer terug in de volgende ronde. Het veld `tag` wordt live niet als fixture gebruikt. Antwoorden en injectiongedrag kunnen variëren. Inspecteer de trace en het antwoord; onze eenvoudige evalchecks zijn geen volledig kwaliteitsoordeel. Scenario-evals zijn lokale oefenfeedback.
@@ -54,8 +54,8 @@ De live route accepteert vrije vragen en stuurt modelantwoord, toolcall en toolu
 Gebruik read-only tools en synthetische data. `--unsafe-demo` is uitsluitend beschikbaar in simulatiemodus. Voor de vaste demo’s, ongeacht `.env`:
 
 ```bash
-LLM_MODE=simulation uv run solutions/ex03_agent/agent.py 'Hoeveel klanten heeft WarmteWinkel?'
-LLM_MODE=simulation uv run solutions/ex03_agent/agent.py --unsafe-demo 'Vat ticket T-1042 samen.'
+LLM_MODE=simulation py solutions/ex03_agent/agent.py 'Hoeveel klanten heeft WarmteWinkel?'
+LLM_MODE=simulation py solutions/ex03_agent/agent.py --unsafe-demo 'Vat ticket T-1042 samen.'
 ```
 
 De live route verstuurt de prompt, het schema en de opgehaalde toolresultaten naar het gekozen endpoint. Keys, databeleid, quota en kosten zijn jouw configuratiekeuze. Een Copilot-licentie is geen generieke API-key; deze adapter omzeilt geen licenties. Er is geen gratis externe route beloofd of nodig voor de dag. Een later beschikbare gratis of zakelijke dienst kan werken als die het beschreven API-contract ondersteunt.
