@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck.css?v=20261202-py">
+<link rel="stylesheet" href="deck.css?v=20261202-scope">
 </head>
 <!-- Zet hieronder de URL van jouw publieke repo, dan wijzen alle oefeninglinks de goede kant op. -->
 <body data-repo="https://github.com/tho12/warmtewinkel-oefenrepo/blob/main">
@@ -70,11 +70,11 @@
 py --version
 gh --version
 node --version</pre><p style="font-size:15.5px;margin-top:10px">Een versienummer: aanwezig. Een rode melding <i>&lsquo;wordt niet herkend&rsquo;</i>: nog installeren.</p></div>
-<div><h3 style="margin:0 0 8px">2 · Installeer alleen wat ontbreekt</h3><pre style="font-size:15px">winget install -e --id Git.Git
-winget install -e --id Python.Python.3.12
+<div><h3 style="margin:0 0 8px">2 · Installeer alleen wat ontbreekt</h3><pre style="font-size:15px">winget install -e --id Git.Git --scope user
+winget install -e --id Python.Python.3.12 --scope user
 winget install -e --id GitHub.cli
 winget install -e --id OpenJS.NodeJS.LTS</pre><p style="font-size:15.5px;margin-top:10px">Geen installatierechten of werkt <code>winget</code> niet? De trainer helpt.</p></div></div>
-<p class="src" style="margin-top:14px">Iets geïnstalleerd? <b>Sluit VS Code helemaal af en open het opnieuw.</b> Pas dan kent de terminal de nieuwe programma's. Draai daarna stap 1 nog een keer.</p><p class="flags"><code>--version</code> toon welke versie er is · <code>install</code> installeer · <code>-e</code> precies deze naam · <code>--id</code> welk pakket</p><aside class="notes">Iedereen heeft VS Code al. Laat eerst iedereen de vier versies checken; installeer alleen wat ontbreekt. Na winget: VS Code volledig herstarten, anders kent de terminal git of py nog niet. Nog steeds niet herkend? Alle vensters sluiten via File → Exit, of de Path-regel uit de README in de terminal plakken.</aside></section>
+<p class="src" style="margin-top:14px">Iets geïnstalleerd? <b>Sluit VS Code helemaal af en open het opnieuw.</b> Pas dan kent de terminal de nieuwe programma's. Draai daarna stap 1 nog een keer.</p><p class="flags"><code>--version</code> toon welke versie er is · <code>install</code> installeer · <code>-e</code> precies deze naam · <code>--id</code> welk pakket · <code>--scope user</code> alleen voor jou, geen beheerdersrechten nodig</p><aside class="notes">Iedereen heeft VS Code al. Laat eerst iedereen de vier versies checken; installeer alleen wat ontbreekt. Na winget: VS Code volledig herstarten, anders kent de terminal git of py nog niet. Nog steeds niet herkend? Alle vensters sluiten via File → Exit, of de Path-regel uit de README in de terminal plakken.</aside></section>
 
 <section data-script-id="setup2" class="slide"><div class="label">Setup · stap 2 van 3</div><h2>Aanmelden en de oefenrepo ophalen</h2><div class="grid" style="margin-top:14px;align-items:start;grid-template-columns:1.35fr 1fr">
 <pre style="font-size:15.5px">gh auth login
@@ -1179,8 +1179,8 @@ tool_call: run_sql({"query": "SELECT COUNT(*) FROM orders"})</pre>
 </div></div>
 <div id="progress"></div><div id="counter"></div><div id="help">← → · N = notities</div>
 <div id="notes"></div>
-<script src="faq.js?v=20261202-py"></script>
-<script src="glossary.js?v=20261202-py"></script>
-<script src="deck.js?v=20261202-py"></script>
+<script src="faq.js?v=20261202-scope"></script>
+<script src="glossary.js?v=20261202-scope"></script>
+<script src="deck.js?v=20261202-scope"></script>
 </body>
 </html>

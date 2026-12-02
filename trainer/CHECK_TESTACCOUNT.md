@@ -12,6 +12,7 @@ Gebruik dezelfde accountsoort, Copilot-licentie en hetzelfde organisatiebeleid a
 - [ ] Na `--met-antwoordsleutel` haalt `git pull upstream main` het bestand `data/antwoordsleutel_ticket_labels.csv` op.
 - [ ] VS Code en Copilot ingelogd met het juiste account. Agent, handmatige goedkeuring en het gekozen model beschikbaar.
 - [ ] Node 18+, Git, Python (`py --version`) en gh werken. `py check_setup.py` slaagt. `py -m pip install --user pytest` werkt.
+- [ ] Git en Python met `--scope user` (geen beheerdersrechten); GitHub CLI en Node.js alleen machine-breed (MSI). Noteer of daar een UAC-prompt komt en of die lukt zonder IT.
 - [ ] Na `winget`: VS Code volledig afgesloten (*File → Exit*) en opnieuw geopend; anders zijn `gh` en `py` niet herkend. (Proefrun 1 december: zo opgelost.)
 - [ ] Geen virtuele omgeving: Windows blokkeert `.venv\Scripts\python.exe` op de Valcon-laptop (proefrun 2 december). `py` (officiële Python) werkt wel. Staat er een venv aan in de terminal, dan eerst `deactivate`.
 - [ ] Copilot voert `py check_setup.py --agent` werkelijk uit en toont uitvoer. Er wordt niets op GitHub aangemaakt; de trainer ziet de uitvoer.

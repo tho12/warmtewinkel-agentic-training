@@ -132,7 +132,7 @@ Eerst kijken wat er al is. Typ de vier regels links, één voor één, en druk n
 
 Wat zijn het? Git houdt de geschiedenis van je project bij. Python draait onze oefenscripts; je start het met py. GitHub CLI, het commando gh, laat je vanuit de terminal met GitHub werken. En Node hebben we straks nodig om een skill te installeren.
 
-Ontbreekt er iets? Installeer dan alleen dat, met de regel rechts. Winget is het installatieprogramma van Windows zelf. Install is de opdracht. Min e betekent exact: installeer precies het pakket met deze naam, niet iets wat erop lijkt. Min min id zegt welk pakket.
+Ontbreekt er iets? Installeer dan alleen dat, met de regel rechts. Winget is het installatieprogramma van Windows zelf. Install is de opdracht. Min e betekent exact: installeer precies het pakket met deze naam, niet iets wat erop lijkt. Min min id zegt welk pakket. En min min scope user bij Git en Python: alleen voor jouw account, zonder beheerdersrechten. GitHub CLI en Node.js kennen die optie niet; daar kan Windows om toestemming vragen.
 
 Belangrijk: heb je iets geïnstalleerd, sluit VS Code dan helemaal af en open het opnieuw. Een terminal in een VS Code dat al openstond, kent de nieuwe programma's nog niet. Draai daarna de vier versiecommando's nog een keer.
 
