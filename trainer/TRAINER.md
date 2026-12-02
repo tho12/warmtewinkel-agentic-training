@@ -37,18 +37,18 @@ Er is geen vaste klok. Neem pauzes wanneer het uitkomt; komen we niet alles door
 
 1. Rondvraag, doel en oefenafspraken
 2. Samen installeren, aanmelden en setup controleren
-3. Git-basis, pull requests, git-opfrisser en eerste Copilot-opdracht in duo's
+3. Git-basis, pull requests, vaag vs. specifiek, vijf vragen en eerste Copilot-opdracht in duo's
 4. Blok 1 · Modellen, tokens en context
-5. Blok 2 · Copilot Fusion, kosten, data delen en JSON
-6. Blok 3 · Agent-loop, evals, RAG en ontologie
-7. Blok 4 · Vrijwillige competitie, opdrachtkaart en skills
-8. Blok 5 · Reviewen en herstellen
-9. Blok 6 · Sprint
+5. Blok 2 · Copilot Fusion, kosten en data · product versie 1
+6. Blok 3 · Agent-loop, evals, RAG en ontologie · product versie 2
+7. Blok 4 · Vrijwillige competitie, opdrachtkaart en skills · product versie 3
+8. Blok 5 · Reviewen en herstellen · review van het product
+9. Blok 6 · Sprint · product afmaken
 10. Blok 7 · Show & tell
 11. Blok 8 · Productie-review en eindcheck
-12. Blok 9 · Toekomstgesprek en terugblik
+12. Blok 9 · Terugblik (toekomstgesprek staat in de verdieping)
 
-Show & tell: twee duo’s en één trio kunnen alle zeven deelnemers omvatten. De skill-demo hoort bij de skill-oefening. Loopt het uit, sla dan eerder praktijkvoorbeelden over dan oefeningen; wat niet lukt, gaat naar een extra dag.
+Show & tell: twee duo’s en één trio kunnen alle zeven deelnemers omvatten. De skill-demo hoort bij de skill-oefening. Praktijkvoorbeelden, kosten besparen en de techniek van neurale netwerken staan in de verdieping achteraan; spring er alleen naartoe bij een vraag. Loopt het uit, sla dan eerder verdieping over dan productversies; wat niet lukt, gaat naar een extra dag.
 
 ## Broncontrole
 

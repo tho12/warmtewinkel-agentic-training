@@ -6,6 +6,7 @@ Eerst afbakenen, dan bouwen, en tot slot controleren en de demo voorbereiden. Be
 
 | Basis | Opdracht | Bewijs |
 | --- | --- | --- |
+| Product (standaard) | Maak jullie product uit [`exercises/product/PRODUCT.md`](../product/PRODUCT.md) af voor je publiek. Eén uitbreiding per keer, met een opdrachtkaart. | Testvragen-tabel van versie 1 tot nu, plus één onafhankelijke controle. |
 | Data | Laat Copilot een kleine SQL- of Python-pipeline schrijven die orders per maand aggregeert of datakwaliteit controleert. Gebruik gewone code en de bestaande oefendata; geen extra model-API. | Sluit aantallen of bedragen aan op de bron, rekening houdend met filters en groepering; controleer een steekproef. |
 | Skills | Vind op skills.sh een skill voor je werk, beoordeel en gebruik hem. Pas hem zo nodig aan; zelf schrijven is extra. | Collega bevestigt één resultaat en noemt één beperking. |
 | Shipper | Maak een kleine HTML-rapportage. Gebruik de UI-reviewskill en laat één wijziging controleren. Publiceren via Pages is extra. | Werkende lokale pagina, bevestigde reviewbevinding en test of controle. |
@@ -19,6 +20,8 @@ Red team: alleen op oefenmateriaal, met medeweten van de collega. Gebruik een we
 ## Demo en eindcheck
 
 Drie demo's: twee duo's en één trio voor zeven deelnemers. Per demo kort resultaat en bewijs, daarna één vraag. Ook een onvoltooid resultaat met een goede analyse is welkom.
+
+Laat bij het product zien voor wie het is, welke testvragen beter werden en door welke stap.
 
 Iedereen kan individueel aanwijzen:
 

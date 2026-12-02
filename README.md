@@ -89,13 +89,14 @@ Er zijn geen losse modelaccounts of API-sleutels nodig. `.env` is optioneel voor
 | --- | --- | --- |
 | `exercises/ex00_start/` | Git-opfrisser (`GIT_OPFRISSER.md`) en eerste opdracht met Copilot | 0 |
 | `llm.py`, `fixtures/` | Standaard simulatie; optionele live modelverbinding via `.env` | 3 |
-| `exercises/ex02_context/` | Modellen vergelijken in Copilot, CSV-datastroom en JSON controleren | 2 |
+| `exercises/product/` | Eén product voor een publiek, elk blok uitgebreid (`PRODUCT.md`, werkblad, begrippen) | 2 t/m 7 |
+| `exercises/ex02_context/` | Bouwstenen: CSV-datastroom en JSON controleren | 2 |
 | `exercises/ex03_agent/` | Bouw je eigen SQL-agent (`agent.py`), tools met read-only grens (`tools.py`) | 3 |
 | `evals/evals.py` | 8 gewone vragen en 5 moeilijke gevallen, inclusief prompt injection | 3 |
 | `exercises/ex04_opdrachtkaart/` | Opdrachtkaart, projectregels, skills.sh en gezamenlijke skill-review | 4 |
 | `exercises/ex05_review/` | Werkende maar foute code reviewen en herstellen | 5 |
 | `exercises/ex06_sprint/` | Drie tracks en drie extra keuzes | 6 |
-| `exercises/ex07_rag/` | RAG: zoeken in de FAQ (`data/faq`) en antwoorden mét bron | 3 (optioneel) / 6 |
+| `exercises/ex07_rag/` | RAG: zoeken in de FAQ (`data/faq`) en antwoorden mét bron; route B van productversie 2 | 3 / 6 |
 | `solutions/` | Uitwerkingen. Eerst zelf proberen! | |
 | `traces/` | Uitgewerkte agent-trace, stap voor stap | 3 |
 | `data/` | `warmtewinkel.db` (SQLite) en het script dat hem genereert | |

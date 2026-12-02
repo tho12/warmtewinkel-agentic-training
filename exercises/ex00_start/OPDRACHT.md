@@ -1,6 +1,6 @@
 # Eerste opdracht met Copilot in VS Code
 
-Na de gezamenlijke setup werk je op je eigen laptop of in een duo. Vanochtend zijn er geen scores of claims.
+Na de gezamenlijke setup werk je in een duo op één laptop, zodat jullie de AI credits van Copilot Free delen. Wissel halverwege wie typt. Vanochtend zijn er geen scores of claims.
 
 Open je eigen fork via **File → Open Folder**. Open Copilot Chat en kies **Agent**.
 Houd handmatige goedkeuringen aan. Bekijk voorgestelde commando's vóór je ze toestaat.
@@ -10,7 +10,7 @@ Geef deze opdracht:
 
 > Onderzoek `data/warmtewinkel.db`. Hoeveel orders zijn geannuleerd? Gebruik alleen leestoegang en wijzig geen bestanden. Toon de uitgevoerde SQL-query en het resultaat. Kun je de database niet openen? Meld dat.
 
-Vergelijk daarna met je buur:
+Vergelijk daarna met een ander duo:
 
 1. Hebben jullie hetzelfde getal en dezelfde query?
 2. Waar zie je het resultaat van de tool die de query uitvoerde?

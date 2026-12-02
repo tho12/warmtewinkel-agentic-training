@@ -462,3 +462,25 @@ show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   }
   render();
 })();
+
+// ---------- Verdieping: links heen en terug ----------
+(function () {
+  const stack = [];
+  const find = (id) => slides.findIndex((s) => s.dataset.scriptId === id || s.id === id);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-go]"); if (!a) return;
+    e.preventDefault();
+    if (a.hasAttribute("data-back") && stack.length) { show(stack.pop()); return; }
+    const i = find(a.dataset.go); if (i < 0) return;
+    if (!a.hasAttribute("data-back")) stack.push(current);
+    show(i);
+  });
+  function fromHash() {
+    const h = location.hash.slice(1);
+    if (!h) return;
+    const i = isNaN(Number(h)) ? find(h) : Number(h) - 1;
+    if (i >= 0 && i !== current) show(i);
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+})();

@@ -55,3 +55,7 @@ git revert <commit>      # wel gecommit; <commit> = de code uit git log --onelin
 
 Groene tests geven alleen zekerheid over wat ze daadwerkelijk controleren.
 Gevonden? Claim `bug-caught`. Onafhankelijke test geschreven? Claim `independent-test`.
+
+## 6. Daarna: jullie eigen product
+
+Pas dezelfde vier vragen toe op jullie product. Zie het onderdeel Review in [`exercises/product/PRODUCT.md`](../product/PRODUCT.md): controleer één getal of bewering tegen de bron, schrijf één controle die blijft draaien, en laat een ander duo het product testen.
