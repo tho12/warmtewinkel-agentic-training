@@ -433,7 +433,7 @@ Vragen die kunnen komen bij deze slide:
 
 ## Slide 25 · Jullie bouwen iets voor een echt publiek
 
-*Leg de rode draad uit: één product, elk blok een versie erbij, steeds dezelfde drie testvragen. Laat elk duo binnen een paar minuten een publiek en product kiezen; een eigen idee mag.*
+*Leg de rode draad uit: één product, elk blok een versie erbij, steeds dezelfde testvragen (vóór versie 2 komt er één bij). Laat elk duo binnen een paar minuten een publiek en product kiezen; een eigen idee mag.*
 
 Nu gaan jullie bouwen. De rest van de dag werkt elk duo aan één product voor een echt publiek bij WarmteWinkel. Elk blok komt er iets bij. Zo zien jullie zelf wat de volgende stappen opleveren, in plaats van dat ik het vertel.
 
@@ -796,7 +796,7 @@ Vragen die kunnen komen:
 
 Stap vier: werd het beter?
 
-Stel dezelfde drie testvragen en vul de kolom versie 2 in. Zoek bij elk antwoord de bron op in de map faq. Staat het daar echt? Een bron die niet bestaat, is verzonnen.
+Draai je product en zoek het antwoord op al je testvragen, ook de vierde die we net toevoegden. Vul de kolom versie 2 in. Zoek bij elk antwoord de bron op in de map faq. Staat het daar echt? Een bron die niet bestaat, is verzonnen.
 
 Leg het vast: git add, git commit, versie 2.
 
@@ -1042,7 +1042,7 @@ Vragen die kunnen komen:
 
 Stap twee: blijft het kloppen, ook voor een ander?
 
-Kies één regel die altijd moet gelden voor jullie product. De kaart geeft voorbeelden. Laat Copilot er een test van maken. Je draait hem zelf: py min m pytest product.
+Kies een testvraag die nu goed gaat, bijvoorbeeld die over T-1042. Laat Copilot er een automatische test van maken. Waarom? Een testvraag stel je met de hand. Een test draait vanzelf, bij elke wijziging. Zo merk je het als de sprint straks iets kapotmaakt wat al goed ging. Dit is de stap van testvragen naar een eval-set. Je draait hem zelf: py min m pytest product.
 
 Wissel dan van duo. Het andere duo gebruikt jullie product met hun eigen testvraag. Wat ging er mis?
 

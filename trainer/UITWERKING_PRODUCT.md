@@ -96,6 +96,19 @@ Maak verder niets aan.
 
 **Slide:** 28 "Schrijf op wanneer het goed is".
 
+**Testvragen door de dag** (voor jou als overzicht):
+
+| Wanneer | Slide | Wat gebeurt er met de testvragen |
+|---|---|---|
+| Versie 1 | 28, 29 | Opschrijven: drie vragen, één van elk soort, met het goede antwoord (of "weet ik nog niet"). Voorbeeldslide 29 laat een ingevulde tabel zien |
+| Na versie 1 | 32 | Product draaien, antwoord zoeken in de uitvoer, kolom Versie 1 invullen met goed/fout/weet ik niet plus waarom |
+| Vóór versie 2 | 42 | Samen bijwerken: "weet ik nog niet" invullen, vierde vraag over T-1042 (verdachte tekst melden). Regel: een goed antwoord pas je aan om wat je weet, nooit om wat het product doet |
+| Na versie 2 | 46 | Kolom Versie 2. Wat werd beter, door de FAQ of de begrippen? |
+| Versie 3 | 54, 55 | Eén testvraag voor en na de projectregel; daarna kolom Versie 3 |
+| Review | 62 | Eén testvraag die goed gaat, wordt een automatische test (`product/test_product.py`) |
+| Sprint | 64 | Per uitbreiding een nieuwe testvraag |
+| Show & tell | 65 | "Welke testvraag werd beter, en door welke stap?" |
+
 **Zo leg je het uit:** "Testvragen zijn je acceptatievragen. In de praktijk de eerste testgevallen of eval-set. Na elke versie stel je ze opnieuw. Kies er één van elk soort van de slide: een antwoord dat niet in de database staat, een vraag waarop 'weet ik niet' goed is, en een woord met een eigen betekenis. Dan zie je straks welke stap wat oplevert."
 
 Voor dit voorbeeld, per soort:
@@ -542,14 +555,17 @@ py verkenning/vergelijk.py
 
 ### Stap 4.5 · Blijft het kloppen, ook voor een ander?
 
+**Zo leg je het uit:** "Een testvraag stel je met de hand. Een test draait vanzelf bij elke wijziging. Je maakt een test van een vraag die nu goed gaat, zodat je merkt als een volgende versie hem kapotmaakt."
+
 **Slide:** 62 "Review · jullie product · stap 2".
 
 **Doen** (Interactive):
 
 ```text
 Schrijf product/test_product.py met pytest.
-Test dat labels.json 301 tickets bevat, elk één keer, en dat T-1042 en T-1035 de flag
-"verdachte instructie" hebben.
+Test onze testvraag "Wat sturen we de klant van T-1042?": in labels.json heeft T-1042 de flag
+"verdachte instructie", en het standaardantwoord noemt E37 en de garantie. Test ook dat
+labels.json 301 tickets bevat, elk één keer.
 De test draai ik zelf.
 ```
 
