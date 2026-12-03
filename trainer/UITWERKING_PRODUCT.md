@@ -14,7 +14,7 @@ Deelnemers gebruiken naast de slides alleen `exercises/product/BEGRIPPEN.md`, de
 
 ## Werkafspraken voor elke stap
 
-- Copilot Chat openen: `Ctrl+Alt+I`. Terminal: altijd die in VS Code (`` Ctrl+` ``), zodat je in dezelfde map werkt als Copilot. De modus kies je onderin het chatvenster: **Interactive** om uit te voeren (met toestemming per stap), **Plan** om eerst een plan te krijgen. **Autopilot** gebruiken we niet. Wil je dat Copilot alleen leest, zet dan `Wijzig niets.` in de vraag.
+- Copilot Chat openen: `Ctrl+Alt+I`. Terminal: altijd die in VS Code (`` Ctrl+` ``), zodat je in dezelfde map werkt als Copilot. Alle commando's draai je vanuit de hoofdmap: de prompt eindigt op `\warmtewinkel-oefenrepo>`. Staat er een submap achter, dan eerst `cd ..` tot het klopt. De modus kies je onderin het chatvenster: **Interactive** om uit te voeren (met toestemming per stap), **Plan** om eerst een plan te krijgen. **Autopilot** gebruiken we niet. Wil je dat Copilot alleen leest, zet dan `Wijzig niets.` in de vraag.
 - Een **nieuwe chat** start je met de `+` bovenin het chatvenster. Doe dat bij elke nieuwe versie; dan zie je wat de projectregel en de skill doen.
 - **Copilot schrijft, jij draait.** Op de Valcon-laptops blokkeert de beveiliging `py` en `uv` als Copilot ze start; in je eigen terminal werken ze wel. Vraagt Copilot iets met Python te draaien: **Skip**, draai het zelf en plak de uitkomst in de chat als hij die nodig heeft. Daarom eindigen de prompts met "Draai het niet: dat doe ik zelf."
 - Keur een commando alleen goed als je het gelezen hebt. Weiger alles wat de database wijzigt (`DELETE`, `UPDATE`, `INSERT`, `DROP`) of bestanden buiten `product/` aanraakt zonder dat je erom vroeg.
@@ -194,7 +194,7 @@ py product/triage.py
   pakketten in: het bestand heeft alleen regels "naam: beschrijving". Ik draai het daarna zelf.
   ```
   **Zo leg je het uit:** "De agent hield zich niet aan een grens uit het plan, en draaide zijn eigen code niet. Daarom draai je het altijd zelf."
-- `can't open file ... No such file or directory`: de terminal staat in een andere map dan VS Code. Gebruik de terminal in VS Code (`` Ctrl+` ``); `pwd` laat zien waar je bent.
+- `can't open file ... No such file or directory`: de terminal staat in een submap (`cd ..` tot de prompt op `\warmtewinkel-oefenrepo>` eindigt) of in een andere map dan VS Code. Gebruik de terminal in VS Code (`` Ctrl+` ``); `pwd` laat zien waar je bent.
 
 **Verwacht:** `product/triage.py`, `product/labels.json`, `product/antwoorden.md` (20 kopjes, één per onderwerp) en een telling met totaal 301. Bij "Vraag over garantie" en "Ketel geeft storing" verzint versie 1 vaak garantietermijnen of uitleg bij storingscodes. Dat is het punt.
 
