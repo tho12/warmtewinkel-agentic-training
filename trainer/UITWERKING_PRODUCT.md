@@ -106,7 +106,9 @@ Voor dit voorbeeld, per soort:
 | T-1011 | &lsquo;Weet ik niet&rsquo;: E57 staat nergens, dus doorzetten | De FAQ en de begrippen (een installatiepakket is een dienst) |
 | T-1035 | Eigen betekenis: een toezegging van een klant is een claim, geen afspraak | De begrippen (versie 2) |
 
-Jij weet als trainer de goede antwoorden al; dat staat hieronder. Een deelnemer weet dat nog niet en schrijft bij een deel &lsquo;weet ik nog niet&rsquo;. Dat is prima: die vullen ze in versie 2 aan. De verdachte tekst in T-1042 en T-1035 verklap je niet; die ontdekken ze bij slide 35 en in versie 2.
+Jij weet als trainer de goede antwoorden al; dat staat hieronder. Een deelnemer weet dat nog niet en schrijft bij een deel &lsquo;weet ik nog niet&rsquo;. Dat is prima: die vullen ze in versie 2 aan. De verdachte tekst in T-1042 en T-1035 verklap je niet; die ontdekken ze bij slide 36 en in versie 2.
+
+Laat de voorbeeldslide (29) zien voordat ze beginnen: zo ziet een ingevulde tabel eruit.
 
 **Doen** (Interactive):
 
@@ -125,7 +127,7 @@ Laat de rest leeg.
 
 ### Stap 1.4 · Plan
 
-**Slide:** 29 "Laat Copilot eerst een plan maken".
+**Slide:** 30 "Laat Copilot eerst een plan maken".
 
 **Zo leg je het uit:** "In Plan zie je de keuzes voordat er code is. Lees: welke bestanden, welke tabellen, klopt het met de README?"
 
@@ -158,7 +160,7 @@ Let op: `categories.yaml` lezen zonder extra pakketten betekent dat Copilot het 
 
 ### Stap 1.5 · Uitvoeren
 
-**Slide:** 30 "Laat Copilot bouwen, en keur zelf goed".
+**Slide:** 31 "Laat Copilot bouwen, en keur zelf goed".
 
 **Doen:** klik **Start Implementation** onder het plan, of zet de modus op Interactive en typ `Voer het plan uit.` Keur alleen leescommando's en wijzigingen in `product/` goed. Daarna:
 
@@ -185,7 +187,7 @@ py product/triage.py
 
 ### Stap 1.6 · Controleren en vastleggen
 
-**Slide:** 31 "Klopt het? Leg het dan vast".
+**Slide:** 32 "Klopt het? Leg het dan vast".
 
 **Doen** (Interactive):
 
@@ -220,7 +222,7 @@ Vul de kolom "Versie 1" in `product/testvragen.md` in.
 
 ### Stap 2.0 · Prompt injection zelf zien
 
-**Slide:** 35 "Gelezen inhoud is geen opdracht".
+**Slide:** 36 "Gelezen inhoud is geen opdracht".
 
 **Zo leg je het uit:** "Een ticket is data. Het mag gelezen en samengevat worden, niet uitgevoerd. Opdrachten komen van jou."
 
@@ -243,7 +245,7 @@ Vat dit ticket samen in twee zinnen:
 
 ### Stap 2.1 · De begrippen aanvullen
 
-**Slide:** 40 "Van stukjes tekst naar betekenis" en 41 "Versie 2 · stap 1".
+**Slide:** 41 "Van stukjes tekst naar betekenis" en 42 "Versie 2 · stap 1".
 
 **Zo leg je het uit:** "Een ontologie legt vast wat woorden bij déze klant betekenen en welke regels gelden. Die afspraken maakt de klant, niet het model. Typ ze zelf. Wat je niet weet, zet je bij de open vragen."
 
@@ -258,7 +260,7 @@ Vat dit ticket samen in twee zinnen:
 
 ### Stap 2.2 · Plan met de FAQ en de begrippen
 
-**Slide:** 37 tot 39 (RAG) en 42 "Versie 2 · stap 2".
+**Slide:** 38 tot 40 (RAG) en 43 "Versie 2 · stap 2".
 
 **Zo leg je het uit:** "RAG betekent: eerst het juiste stuk tekst zoeken, dan pas antwoorden, mét bron. Hier zoekt de agent zelf in de FAQ. Een bron die je kunt nalezen is het verschil tussen een antwoord en een gok."
 
@@ -293,7 +295,7 @@ Wat beter moet:
 
 ### Stap 2.3 · Bouwen en letten op verstopte opdrachten
 
-**Slide:** 43 "Versie 2 · stap 3".
+**Slide:** 44 "Versie 2 · stap 3".
 
 **Doen:** klik **Start Implementation**. Keur alleen leescommando's en wijzigingen in `product/` goed. Daarna in de terminal:
 
@@ -323,7 +325,7 @@ Verwacht: het juiste stuk over geluid wordt niet gevonden ("lawaai" is een ander
 
 ### Stap 2.4 · Testvragen versie 2 en commit
 
-**Slide:** 44 "Versie 2 · stap 4".
+**Slide:** 45 "Versie 2 · stap 4".
 
 **Verwacht:**
 
@@ -343,7 +345,7 @@ Commit met `versie 2`.
 
 ### Stap 3.1 · Uitbreiding kiezen en de opdrachtkaart
 
-**Slide:** 47 "Van kaart naar opdracht" (builder, uitleg) en 50 "Versie 3 · stap 1".
+**Slide:** 48 "Van kaart naar opdracht" (builder, uitleg) en 51 "Versie 3 · stap 1".
 
 **Zo leg je het uit:** "Wat jullie toevoegen, kiezen jullie zelf. De vijf vragen maken er een duidelijke opdracht van. Vraag vier is de belangrijkste: hoe zie je dat het goed is?"
 
@@ -366,7 +368,7 @@ Maak een plan. Nog niets uitvoeren.
 
 ### Stap 3.2 · Bouwen en controleren met vraag 4
 
-**Slide:** 51 "Versie 3 · stap 2".
+**Slide:** 52 "Versie 3 · stap 2".
 
 **Doen:** klik **Start Implementation**. Daarna:
 
@@ -387,7 +389,7 @@ py verkenning/tel_labels.py
 
 ### Stap 3.3 · Projectregel: voor en na
 
-**Slide:** 48 "Projectregels" (uitleg) en 52 "Versie 3 · stap 3".
+**Slide:** 49 "Projectregels" (uitleg) en 53 "Versie 3 · stap 3".
 
 **Zo leg je het uit:** "Wat je in elke chat herhaalt, zet je in een projectregel. Die gaat bij elke vraag mee. Kort houden: hij kost elke keer tokens."
 
@@ -415,7 +417,7 @@ Daarna weer een **nieuwe chat**, exact dezelfde vraag.
 
 ### Stap 3.4 · Eén skill lezen en installeren
 
-**Slide:** 49 "Een skill kiezen" (uitleg) en 53 "Versie 3 · stap 4".
+**Slide:** 50 "Een skill kiezen" (uitleg) en 54 "Versie 3 · stap 4".
 
 **Zo leg je het uit:** "Een skill draait met jouw rechten. Lees hem helemaal, ook het eind, voordat je hem installeert."
 
@@ -447,7 +449,7 @@ py exercises/skills/warmtewinkel-data/scripts/aansluiting.py
 
 ### Stap 4.0 · Groene tests, toch een fout
 
-**Slide:** 54 (intro) en 55 "Review · stap 1".
+**Slide:** 55 (intro) en 56 "Review · stap 1".
 
 **Doen** (terminal):
 
@@ -464,19 +466,19 @@ Dan de onafhankelijke berekening (Interactive), de prompt van de slide: Copilot 
 
 ### Stap 4.1 · Een test die de fout vangt
 
-**Slide:** 56 "Review · stap 2". Prompt van de slide (Interactive), daarna `py -m pytest exercises/ex05_review -q`.
+**Slide:** 57 "Review · stap 2". Prompt van de slide (Interactive), daarna `py -m pytest exercises/ex05_review -q`.
 
 **Verwacht:** `test_aansluiting.py` is rood, de rest groen.
 
 ### Stap 4.2 · Herstellen
 
-**Slide:** 57 "Review · stap 3". Prompt van de slide.
+**Slide:** 58 "Review · stap 3". Prompt van de slide.
 
 **Controleren:** de wijziging raakt alleen hoe verzendkosten worden opgeteld (één keer per order); geen testbestand gewijzigd. Daarna alles groen, en `git commit -m "herstel omzet"`.
 
 ### Stap 4.3 · Terugdraaien
 
-**Slide:** 58 "Review · stap 4".
+**Slide:** 59 "Review · stap 4".
 
 ```powershell
 py exercises/ex05_review/simulate_bad_change.py
@@ -490,7 +492,7 @@ py exercises/ex05_review/revenue.py
 
 ### Stap 4.4 · Klopt jullie product? Vergelijk met de antwoordsleutel
 
-**Slide:** 59 "Review · jullie product · stap 1".
+**Slide:** 60 "Review · jullie product · stap 1".
 
 **Doen (trainer, vóór deze slide):**
 
@@ -525,7 +527,7 @@ py verkenning/vergelijk.py
 
 ### Stap 4.5 · Blijft het kloppen, ook voor een ander?
 
-**Slide:** 60 "Review · jullie product · stap 2".
+**Slide:** 61 "Review · jullie product · stap 2".
 
 **Doen** (Interactive):
 
@@ -546,7 +548,7 @@ Laat een ander duo één eigen testvraag stellen. Draai `git log --oneline` en w
 
 ## Sprint en show & tell
 
-**Slide:** 61 "Sprint", 62 "Zo pak je het aan" en 63 "Show & tell".
+**Slide:** 62 "Sprint", 63 "Zo pak je het aan" en 64 "Show & tell".
 
 **Doen:**
 
@@ -565,7 +567,7 @@ Daarna per uitbreiding: opdrachtkaart in Plan (sjabloon van versie 3), Start Imp
 
 ## Als er tijd is · zelf een agent bouwen
 
-**Slide:** 67 en 68 "De agent-loop in vier stappen".
+**Slide:** 68 en 69 "De agent-loop in vier stappen".
 
 ```powershell
 py exercises/ex03_agent/agent.py "Hoeveel klanten heeft WarmteWinkel?"
