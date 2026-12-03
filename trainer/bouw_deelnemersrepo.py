@@ -3,6 +3,7 @@
 Copilot leest in Agent-modus alles in de geopende map. Daarom krijgen deelnemers een schone
 repo zonder trainermateriaal, oplossingen en antwoordsleutel:
 
+- slides/: het deck uit docs/, zonder trainernotities;
 - niet mee: trainer/, docs/, tests/, .github/, deelnemers/, de generatoren in data/;
 - solutions/ alleen in de branch 'oplossingen', niet in 'main';
 - de tabel ticket_labels gaat uit de database. Met --met-antwoordsleutel komt hij als
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -67,6 +69,19 @@ def antwoordsleutel(doel: Path) -> None:
         w.writerows(rijen)
 
 
+SLIDEBESTANDEN = ("index.html", "deck.css", "deck.js", "faq.js", "glossary.js", "tokenizer.js")
+
+
+def slides_zonder_notities(map_: Path) -> None:
+    """Kopieer het deck naar slides/, zonder trainernotities: daarin staan antwoorden."""
+    map_.mkdir(parents=True, exist_ok=True)
+    for naam in SLIDEBESTANDEN:
+        tekst = (ROOT / "docs" / naam).read_text(encoding="utf-8")
+        if naam == "index.html":
+            tekst = re.sub(r'<aside class="notes">.*?</aside>', "", tekst, flags=re.S)
+        (map_ / naam).write_text(tekst, encoding="utf-8")
+
+
 def bouw(doel: Path, met_antwoordsleutel: bool = False, met_oplossingen: bool = False) -> None:
     """Schrijf de deelnemersversie naar doel. Laat een eventuele .git-map staan."""
     doel.mkdir(parents=True, exist_ok=True)
@@ -84,6 +99,7 @@ def bouw(doel: Path, met_antwoordsleutel: bool = False, met_oplossingen: bool = 
     (doel / "pyproject.toml").write_text(PYPROJECT, encoding="utf-8")
     (doel / "uv.lock").unlink(missing_ok=True)
     database_zonder_antwoordsleutel(doel / "data/warmtewinkel.db")
+    slides_zonder_notities(doel / "slides")
     if met_antwoordsleutel:
         antwoordsleutel(doel / ANTWOORDSLEUTEL)
     if met_oplossingen:

@@ -47,3 +47,11 @@ def test_geen_uv_of_extra_pakketten(tmp_path):
     pyproject = (tmp_path / "pyproject.toml").read_text(encoding="utf-8")
     assert "dependencies" not in pyproject and "testpaths" in pyproject
     assert (tmp_path / "exercises/ex02_context/toon_ticket.py").exists()
+
+
+def test_slides_zonder_trainernotities(tmp_path):
+    bouw_mod.bouw(tmp_path)
+    deck = (tmp_path / "slides/index.html").read_text(encoding="utf-8")
+    assert 'class="slide' in deck and 'class="notes"' not in deck
+    for naam in bouw_mod.SLIDEBESTANDEN:
+        assert (tmp_path / "slides" / naam).exists()
